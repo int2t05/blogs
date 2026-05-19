@@ -1,0 +1,7 @@
+# Theme: Landscape
+# Override these via _config.landscape.yml in site root.
+
+# Enable tag page generation
+tag_generator:
+  enable: true
+  per_page: 10

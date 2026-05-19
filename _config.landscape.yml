@@ -1,0 +1,20 @@
+# Theme override configuration
+# Overrides settings from themes/landscape/_config.yml
+
+# Navigation menu items
+menu:
+  Home: /
+  About: /about/
+  Tags: /tags/
+
+# Footer text (supports HTML)
+footer: ''
+
+# Post excerpt length (auto-truncate after N characters, 0 = unlimited)
+excerpt_length: 200
+
+# Social links (optional, displayed in footer or about page)
+social:
+  GitHub: https://github.com
+  # Twitter: https://twitter.com
+  # Email: mailto:example@example.com

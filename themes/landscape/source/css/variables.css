@@ -1,0 +1,70 @@
+/* ═══════════════════════════════════════════════
+   Design Tokens — Single source of truth
+   No hex values in any other CSS file.
+   ═══════════════════════════════════════════════ */
+
+:root {
+  /* ── Colors: Light mode ── */
+  --color-canvas:            #faf9f5;
+  --color-surface-card:      #efe9de;
+  --color-primary:           #cc785c;
+  --color-primary-rgb:       204, 120, 92;
+  --color-ink:               #141413;
+  --color-body:              #3d3d3a;
+  --color-muted:             #6c6a64;
+  --color-hairline:          #e6dfd8;
+
+  /* ── Surface darks (code blocks, etc.) ── */
+  --color-surface-dark-soft: #1f1e1b;
+
+  /* ── Typography: Font stacks ── */
+  --font-display: "Tiempos Headline", "Cormorant Garamond", "EB Garamond", Garamond, serif;
+  --font-body:    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-code:    "JetBrains Mono", "Fira Code", Consolas, monospace;
+
+  /* ── Typography: Scale ── */
+  --text-h1:      36px;
+  --text-h2:      28px;
+  --text-h3:      22px;
+  --text-body:    16px;
+  --text-caption: 13px;
+  --text-code:    14px;
+
+  --weight-normal: 400;
+  --weight-medium: 500;
+
+  --leading-tight:   1.15;
+  --leading-snug:    1.2;
+  --leading-relaxed: 1.3;
+  --leading-body:    1.6;
+
+  /* ── Spacing (4px base) ── */
+  --spacing-xs:  4px;
+  --spacing-sm:  8px;
+  --spacing-md:  16px;
+  --spacing-lg:  24px;
+  --spacing-xl:  32px;
+  --spacing-2xl: 48px;
+
+  /* ── Border radius ── */
+  --rounded-sm:   4px;
+  --rounded-md:   8px;
+  --rounded-lg:  12px;
+  --rounded-full: 9999px;
+
+  /* ── Layout ── */
+  --content-max-width: 720px;
+}
+
+/* ── Dark mode overrides ── */
+html[data-theme="dark"] {
+  --color-canvas:            #181715;
+  --color-surface-card:      #252320;
+  --color-primary:           #cc785c;
+  --color-primary-rgb:       204, 120, 92;
+  --color-ink:               #faf9f5;
+  --color-body:              #a09d96;
+  --color-muted:             #8e8b82;
+  --color-hairline:          #2a2825;
+  --color-surface-dark-soft: #12110e;
+}
