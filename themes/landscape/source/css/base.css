@@ -1,6 +1,7 @@
-/* ═══════════════════════════
-   Reset & Base Typography
-   ═══════════════════════════ */
+/* ═══════════════════════════════════════════════
+   基础样式 — Reset、排版、布局工具
+   所有颜色通过 var(--color-xxx) 引用，不在本文件写死色值
+   ═══════════════════════════════════════════════ */
 
 *,
 *::before,
@@ -20,7 +21,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ── Typography cascade ── */
+/* ── 排版层级 ── */
 h1, h2, h3 {
   font-family: var(--font-display);
   font-weight: var(--weight-normal);
@@ -80,7 +81,7 @@ hr {
   color: var(--color-ink);
 }
 
-/* ── Layout utilities ── */
+/* ── 布局工具 ── */
 .container {
   max-width: var(--content-max-width);
   margin: 0 auto;
@@ -104,7 +105,7 @@ main.container {
   border: 0;
 }
 
-/* ── Footer ── */
+/* ── 页脚 ── */
 .site-footer {
   margin-top: var(--spacing-2xl);
   padding: var(--spacing-xl) 0;
@@ -115,4 +116,48 @@ main.container {
 
 .site-footer p {
   margin: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   响应式断点
+   ═══════════════════════════════════════════════ */
+
+/* 平板及以下：缩小标题、减小间距 */
+@media (max-width: 768px) {
+  :root {
+    --text-h1: 28px;
+    --text-h2: 24px;
+    --text-h3: 20px;
+    --text-body: 15px;
+  }
+
+  .container {
+    padding: 0 var(--spacing-md);
+  }
+
+  main.container {
+    padding-top: var(--spacing-xl);
+    padding-bottom: var(--spacing-xl);
+  }
+}
+
+/* 中等屏幕：居中过渡 */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .container {
+    padding: 0 var(--spacing-lg);
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   无障碍：尊重用户运动偏好
+   ═══════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

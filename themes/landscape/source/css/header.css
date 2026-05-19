@@ -1,6 +1,6 @@
-/* ═══════════════════════
-   Header / Navigation
-   ═══════════════════════ */
+/* ═══════════════════════════════════════════════
+   头部导航 + 主题切换按钮
+   ═══════════════════════════════════════════════ */
 
 .site-header {
   position: sticky;
@@ -18,12 +18,14 @@
   padding-bottom: var(--spacing-lg);
 }
 
+/* ── 站点标题 ── */
 .site-title {
   font-family: var(--font-display);
   font-size: var(--text-h3);
   font-weight: var(--weight-normal);
   color: var(--color-ink);
   text-decoration: none;
+  flex-shrink: 0;
 }
 
 .site-title:hover {
@@ -31,6 +33,7 @@
   color: var(--color-primary);
 }
 
+/* ── 导航菜单 ── */
 .site-nav {
   display: flex;
   gap: var(--spacing-lg);
@@ -52,7 +55,8 @@
   text-decoration: none;
 }
 
-/* ── Theme toggle ── */
+/* ── 主题切换按钮 ── */
+/* 36px 圆形，发丝边框，悬停变珊瑚色 */
 .theme-toggle {
   display: flex;
   align-items: center;
@@ -76,10 +80,41 @@
   border-color: var(--color-primary);
 }
 
-/* Show moon (☾) in light mode → click to go dark */
+/* 浅色模式：显示月亮图标（☾）→ 点击切换到深色 */
 html[data-theme="light"] .theme-toggle-light { display: inline; }
 html[data-theme="light"] .theme-toggle-dark  { display: none; }
 
-/* Show sun (☀) in dark mode → click to go light */
+/* 深色模式：显示太阳图标（☀）→ 点击切换到浅色 */
 html[data-theme="dark"] .theme-toggle-light { display: none; }
 html[data-theme="dark"] .theme-toggle-dark  { display: inline; }
+
+/* ═══════════════════════════════════════════════
+   响应式
+   ═══════════════════════════════════════════════ */
+
+/* 移动端：减小头部内边距，标题缩小，导航间距收窄 */
+@media (max-width: 768px) {
+  .site-header .container {
+    padding-top: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+  }
+
+  .site-title {
+    font-size: 20px;
+  }
+
+  .site-nav {
+    gap: var(--spacing-md);
+  }
+
+  .site-nav a {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+
+  .theme-toggle {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+}

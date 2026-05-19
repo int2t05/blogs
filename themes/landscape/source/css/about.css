@@ -1,11 +1,12 @@
-/* ═══════════════════════════════
-   About Page — Profile
-   ═══════════════════════════════ */
+/* ═══════════════════════════════════════════════
+   关于页面 — 个人资料卡片
+   ═══════════════════════════════════════════════ */
 
 .about-profile {
   margin-bottom: var(--spacing-2xl);
 }
 
+/* 头像：120px 圆形裁剪 */
 .about-avatar {
   width: 120px;
   height: 120px;
@@ -27,6 +28,7 @@
   max-width: 560px;
 }
 
+/* 社交链接 */
 .about-social {
   display: flex;
   flex-wrap: wrap;

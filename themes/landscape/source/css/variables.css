@@ -1,10 +1,10 @@
 /* ═══════════════════════════════════════════════
-   Design Tokens — Single source of truth
-   No hex values in any other CSS file.
+   设计令牌 — 唯一真相来源
+   所有颜色在此定义，其他 CSS 文件不写死任何色值
    ═══════════════════════════════════════════════ */
 
 :root {
-  /* ── Colors: Light mode ── */
+  /* ── 颜色：浅色模式（暖色调奶油画布） ── */
   --color-canvas:            #faf9f5;
   --color-surface-card:      #efe9de;
   --color-primary:           #cc785c;
@@ -14,16 +14,16 @@
   --color-muted:             #6c6a64;
   --color-hairline:          #e6dfd8;
 
-  /* ── Surface darks (code blocks, etc.) ── */
+  /* ── 深色表面（代码块背景） ── */
   --color-surface-dark-soft: #1f1e1b;
-  --color-code-text:        #e0dcd0;
+  --color-code-text:         #e0dcd0;
 
-  /* ── Typography: Font stacks ── */
+  /* ── 字体栈 ── */
   --font-display: "Tiempos Headline", "Cormorant Garamond", "EB Garamond", Garamond, serif;
   --font-body:    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-code:    "JetBrains Mono", "Fira Code", Consolas, monospace;
 
-  /* ── Typography: Scale ── */
+  /* ── 排版层级 ── */
   --text-h1:      36px;
   --text-h2:      28px;
   --text-h3:      22px;
@@ -39,7 +39,7 @@
   --leading-relaxed: 1.3;
   --leading-body:    1.6;
 
-  /* ── Spacing (4px base) ── */
+  /* ── 间距（4px 基准） ── */
   --spacing-xs:  4px;
   --spacing-sm:  8px;
   --spacing-md:  16px;
@@ -47,17 +47,17 @@
   --spacing-xl:  32px;
   --spacing-2xl: 48px;
 
-  /* ── Border radius ── */
+  /* ── 圆角 ── */
   --rounded-sm:   4px;
   --rounded-md:   8px;
   --rounded-lg:  12px;
   --rounded-full: 9999px;
 
-  /* ── Layout ── */
+  /* ── 布局 ── */
   --content-max-width: 720px;
 }
 
-/* ── Dark mode overrides ── */
+/* ── 深色模式覆盖（珊瑚色保持不变） ── */
 html[data-theme="dark"] {
   --color-canvas:            #181715;
   --color-surface-card:      #252320;

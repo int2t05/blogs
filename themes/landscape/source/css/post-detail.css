@@ -1,8 +1,8 @@
-/* ═══════════════════════════════
-   Post Detail — Article & Code
-   ═══════════════════════════════ */
+/* ═══════════════════════════════════════════════
+   文章详情 — 排版、代码块、图片、表格
+   ═══════════════════════════════════════════════ */
 
-/* ── Article header ── */
+/* ── 文章头部 ── */
 .post-header {
   margin-bottom: var(--spacing-2xl);
 }
@@ -21,7 +21,7 @@
   color: var(--color-muted);
 }
 
-/* ── Article body ── */
+/* ── 文章正文 ── */
 .post-body {
   font-family: var(--font-body);
   font-size: var(--text-body);
@@ -52,12 +52,13 @@
   text-decoration: underline;
 }
 
+/* 加粗文本：使用 medium 字重 + 墨水色，增强可读性 */
 .post-body strong {
   font-weight: var(--weight-medium);
   color: var(--color-ink);
 }
 
-/* ── Images ── */
+/* ── 图片：响应式 + 防止布局偏移 ── */
 .post-body img {
   max-width: 100%;
   height: auto;
@@ -65,7 +66,8 @@
   margin: var(--spacing-lg) 0;
 }
 
-/* ── Code blocks (Hexo highlight.js output) ── */
+/* ── 代码块（Hexo highlight.js 输出） ── */
+/* 深色表面 + 水平滚动，永不分行 */
 .post-body figure.highlight {
   margin: var(--spacing-lg) 0;
   border-radius: var(--rounded-md);
@@ -79,6 +81,7 @@
   margin: 0;
 }
 
+/* 行号列：不可选中、静音色 */
 .post-body figure.highlight .gutter {
   width: 40px;
   text-align: right;
@@ -104,7 +107,8 @@
   margin: 0;
 }
 
-/* ── Inline code ── */
+/* ── 内联代码 ── */
+/* 浅色模式：卡片表面背景 + 珊瑚色文字 */
 .post-body :not(pre) > code {
   font-family: var(--font-code);
   font-size: 0.9em;
@@ -114,12 +118,13 @@
   border-radius: var(--rounded-sm);
 }
 
+/* 深色模式：分割线色背景，珊瑚色保持不变 */
 html[data-theme="dark"] .post-body :not(pre) > code {
   background: var(--color-hairline);
   color: var(--color-primary);
 }
 
-/* ── Tables ── */
+/* ── 表格 ── */
 .post-body table {
   width: 100%;
   border-collapse: collapse;
@@ -134,12 +139,14 @@ html[data-theme="dark"] .post-body :not(pre) > code {
   border: 1px solid var(--color-hairline);
 }
 
+/* 表头：卡片表面背景 */
 .post-body thead th {
   background: var(--color-surface-card);
   font-weight: var(--weight-medium);
   color: var(--color-ink);
 }
 
+/* 斑马纹 */
 .post-body tbody tr:nth-child(even) {
   background: var(--color-surface-card);
 }
@@ -148,7 +155,7 @@ html[data-theme="dark"] .post-body tbody tr:nth-child(even) {
   background: rgba(var(--color-primary-rgb), 0.04);
 }
 
-/* ── Blockquotes ── */
+/* ── 引用块 ── */
 .post-body blockquote {
   margin: var(--spacing-lg) 0;
   padding-left: var(--spacing-md);
@@ -160,7 +167,7 @@ html[data-theme="dark"] .post-body tbody tr:nth-child(even) {
   margin-bottom: 0;
 }
 
-/* ── Lists ── */
+/* ── 列表 ── */
 .post-body ul,
 .post-body ol {
   margin: var(--spacing-md) 0;
@@ -171,7 +178,7 @@ html[data-theme="dark"] .post-body tbody tr:nth-child(even) {
   margin-bottom: var(--spacing-xs);
 }
 
-/* ── Post footer ── */
+/* ── 文章页脚：标签 + 上下篇导航 ── */
 .post-footer {
   margin-top: var(--spacing-2xl);
   padding-top: var(--spacing-xl);
@@ -192,9 +199,7 @@ html[data-theme="dark"] .post-body tbody tr:nth-child(even) {
   align-self: center;
 }
 
-/* Reuse .tag-badge from post-list.css */
-
-/* ── Prev / Next navigation ── */
+/* ── 上一篇 / 下一篇 ── */
 .post-nav {
   display: flex;
   justify-content: space-between;
@@ -219,4 +224,39 @@ html[data-theme="dark"] .post-body tbody tr:nth-child(even) {
   font-weight: var(--weight-medium);
   color: var(--color-muted);
   margin-bottom: 2px;
+}
+
+/* ═══════════════════════════════════════════════
+   响应式
+   ═══════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .post-header {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  /* 表格在小屏幕上减小字号 */
+  .post-body table {
+    font-size: var(--text-caption);
+  }
+
+  .post-body th,
+  .post-body td {
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+
+  /* 代码块行号列缩窄 */
+  .post-body figure.highlight .gutter {
+    width: 32px;
+  }
+
+  /* 上下篇导航：移动端堆叠 */
+  .post-nav {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .post-nav a {
+    max-width: 100%;
+  }
 }

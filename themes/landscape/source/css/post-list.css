@@ -1,8 +1,8 @@
-/* ═══════════════════════════════
-   Post List — Cards & Tag Filter
-   ═══════════════════════════════ */
+/* ═══════════════════════════════════════════════
+   文章列表 — 卡片、标签筛选、分页
+   ═══════════════════════════════════════════════ */
 
-/* ── Tag filter bar ── */
+/* ── 标签筛选栏 ── */
 .tag-filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -29,13 +29,14 @@
   border-color: var(--color-muted);
 }
 
+/* 激活态：珊瑚色背景 + 白色文字（始终白色，不随主题变化） */
 .tag-filter-btn.active {
   background: var(--color-primary);
   color: #fff;
   border-color: var(--color-primary);
 }
 
-/* ── Post card ── */
+/* ── 文章卡片 ── */
 .post-card {
   background: var(--color-surface-card);
   border-radius: var(--rounded-lg);
@@ -44,6 +45,7 @@
   transition: background 0.2s;
 }
 
+/* 悬停：轻微背景变化，无阴影（层次来自表面颜色对比） */
 .post-card:hover {
   background: var(--color-hairline);
 }
@@ -87,7 +89,7 @@ html[data-theme="dark"] .post-card:hover {
   line-height: var(--leading-body);
 }
 
-/* ── Tag badges on cards ── */
+/* ── 标签徽章 ── */
 .post-card-tags {
   display: flex;
   flex-wrap: wrap;
@@ -113,7 +115,7 @@ html[data-theme="dark"] .post-card:hover {
   text-decoration: none;
 }
 
-/* ── Pagination ── */
+/* ── 分页 ── */
 .pagination {
   display: flex;
   justify-content: space-between;
@@ -134,4 +136,31 @@ html[data-theme="dark"] .post-card:hover {
 .pagination a:hover {
   color: var(--color-primary);
   text-decoration: none;
+}
+
+/* ═══════════════════════════════════════════════
+   响应式
+   ═══════════════════════════════════════════════ */
+
+/* 移动端：减小卡片内边距、标签栏自动换行 */
+@media (max-width: 768px) {
+  .post-card {
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .post-card-title {
+    font-size: var(--text-h3);
+  }
+
+  .tag-filter-bar {
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .pagination {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    align-items: flex-start;
+  }
 }

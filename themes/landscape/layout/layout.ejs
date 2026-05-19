@@ -3,14 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="<%= theme.dark_mode ? theme.dark_mode.meta_color || '#181715' : '#faf9f5' %>">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="<%= config.description %>">
   <title><%= page.title ? page.title + ' — ' + config.title : config.title %></title>
   <script>
-    /* Prevent theme flash — must run before paint */
+    /* 防止主题闪烁 — 必须在 CSS 加载前执行 */
     (function(){
       var t; try { t = localStorage.getItem('theme'); } catch(e) {}
-      document.documentElement.dataset.theme = t
-        || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var theme = t || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+      /* 同步更新 theme-color，避免浏览器工具栏颜色闪烁 */
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = theme === 'dark' ? '#181715' : '#faf9f5';
     })();
   </script>
   <link rel="stylesheet" href="/css/variables.css">
