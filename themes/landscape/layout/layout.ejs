@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="<%= theme.dark_mode ? theme.dark_mode.meta_color || '#181715' : '#faf9f5' %>">
   <title><%= page.title ? page.title + ' — ' + config.title : config.title %></title>
+  <script>
+    /* Prevent theme flash — must run before paint */
+    (function(){
+      var t; try { t = localStorage.getItem('theme'); } catch(e) {}
+      document.documentElement.dataset.theme = t
+        || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
   <link rel="stylesheet" href="/css/variables.css">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/header.css">
@@ -25,6 +33,10 @@
           <% } %>
         </ul>
       </nav>
+      <button class="theme-toggle" aria-label="Toggle theme">
+        <span class="theme-toggle-icon theme-toggle-light" aria-hidden="true">&#x263E;</span>
+        <span class="theme-toggle-icon theme-toggle-dark" aria-hidden="true">&#x2600;</span>
+      </button>
     </div>
   </header>
 

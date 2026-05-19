@@ -1,15 +1,4 @@
-/**
- * Theme initialization — runs before paint to prevent flash.
- * Reads: localStorage.theme → prefers-color-scheme → light fallback.
- */
-(function initTheme() {
-  var stored = null;
-  try { stored = localStorage.getItem('theme'); } catch (e) { /* localStorage unavailable */ }
-  var theme = stored
-    || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  document.documentElement.dataset.theme = theme;
-})();
-
+/* ── Theme toggle ── */
 function toggleTheme() {
   var current = document.documentElement.dataset.theme;
   var next = current === 'dark' ? 'light' : 'dark';
@@ -47,16 +36,20 @@ function initTagFilter() {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
+  /* Tag filter — only on pages with the filter bar */
   var filterBar = document.querySelector('.tag-filter-bar');
-  if (!filterBar) return;
+  if (filterBar) {
+    filterBar.addEventListener('click', function(e) {
+      var btn = e.target.closest('.tag-filter-btn');
+      if (!btn) return;
+      filterByTag(btn.dataset.tag);
+    });
+    initTagFilter();
+  }
 
-  /* Click handler for filter buttons */
-  filterBar.addEventListener('click', function(e) {
-    var btn = e.target.closest('.tag-filter-btn');
-    if (!btn) return;
-    filterByTag(btn.dataset.tag);
-  });
-
-  /* Apply initial filter from URL */
-  initTagFilter();
+  /* Theme toggle — present on all pages */
+  var toggleBtn = document.querySelector('.theme-toggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', toggleTheme);
+  }
 });
