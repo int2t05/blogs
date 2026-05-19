@@ -5,11 +5,14 @@
   "scripts": {
     "build": "hexo generate",
     "clean": "hexo clean",
-    "deploy": "hexo deploy",
+    "deploy": "wrangler pages deploy public/",
     "server": "hexo server"
   },
   "hexo": {
     "version": "8.1.2"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
   },
   "dependencies": {
     "hexo": "^8.0.0",
