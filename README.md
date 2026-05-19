@@ -1,6 +1,6 @@
 # Blog
 
-基于 [Hexo](https://hexo.io/) 构建的个人博客，自定义主题，部署在 Vercel。
+基于 [Hexo](https://hexo.io/) 构建的个人博客，自定义主题。
 
 ## 快速开始
 
@@ -55,9 +55,7 @@ excerpt: 文章摘要，显示在首页卡片中。
 │       └── js/
 │           └── main.js        # 主题切换 + 标签筛选（~2KB）
 ├── _config.yml            # Hexo 站点配置
-├── _config.landscape.yml  # 主题配置（菜单、摘要长度）
-└── .github/workflows/     # CI/CD
-    └── deploy.yml         # 推送 main → 构建 → 部署
+└── _config.landscape.yml  # 主题配置（菜单、摘要长度）
 ```
 
 ## 特性
@@ -78,22 +76,6 @@ excerpt: 文章摘要，显示在首页卡片中。
 | JS 大小 | < 5KB |
 | CSS 大小 | < 15KB |
 | FCP | < 1s |
-
-## 部署
-
-推送至 `main` 分支自动触发 GitHub Actions → Hexo 构建 → Vercel 部署。
-
-手动部署：
-
-```bash
-npm run build     # 生成 public/ 目录
-npm run deploy    # 需要 Vercel 项目配置
-```
-
-### 前置条件
-
-1. GitHub 仓库 Settings → Secrets → 添加 `VERCEL_TOKEN`、`VERCEL_ORG_ID`、`VERCEL_PROJECT_ID`
-2. Vercel 中创建项目并关联仓库
 
 ## 设计文档
 

@@ -5,14 +5,10 @@
   "scripts": {
     "build": "hexo generate",
     "clean": "hexo clean",
-    "deploy": "vercel deploy --prod",
     "server": "hexo server"
   },
   "hexo": {
     "version": "8.1.2"
-  },
-  "devDependencies": {
-    "vercel": "^41.0.0"
   },
   "dependencies": {
     "hexo": "^8.0.0",
