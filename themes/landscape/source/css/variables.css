@@ -16,6 +16,7 @@
 
   /* ── Surface darks (code blocks, etc.) ── */
   --color-surface-dark-soft: #1f1e1b;
+  --color-code-text:        #e0dcd0;
 
   /* ── Typography: Font stacks ── */
   --font-display: "Tiempos Headline", "Cormorant Garamond", "EB Garamond", Garamond, serif;

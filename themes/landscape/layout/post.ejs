@@ -1,8 +1,45 @@
-<!-- M3 stub — post detail -->
+<!-- Post detail article -->
 <article>
-  <h1><%= page.title %></h1>
-  <time datetime="<%= date(page.date, 'YYYY-MM-DD') %>" style="color: var(--color-muted); font-size: var(--text-caption); display: block; margin-bottom: var(--spacing-xl);">
-    <%= date(page.date, 'YYYY-MM-DD') %>
-  </time>
-  <%- page.content %>
+  <header class="post-header">
+    <h1 class="post-title"><%= page.title %></h1>
+    <time class="post-meta" datetime="<%= date(page.date, 'YYYY-MM-DD') %>">
+      <%= date(page.date, 'YYYY-MM-DD') %>
+    </time>
+  </header>
+
+  <div class="post-body">
+    <%- page.content %>
+  </div>
+
+  <footer class="post-footer">
+    <!-- Tags -->
+    <% if (page.tags && page.tags.length) { %>
+    <div class="post-footer-tags">
+      <span class="tag-label">Tags:</span>
+      <% page.tags.each(function(tag){ %>
+        <a class="tag-badge" href="/?tag=<%= encodeURIComponent(tag.name) %>"><%= tag.name %></a>
+      <% }); %>
+    </div>
+    <% } %>
+
+    <!-- Prev / Next navigation -->
+    <nav class="post-nav">
+      <span>
+        <% if (page.prev) { %>
+          <a href="<%= url_for(page.prev.path) %>">
+            <span class="post-nav-label">← Prev</span>
+            <%= page.prev.title %>
+          </a>
+        <% } %>
+      </span>
+      <span>
+        <% if (page.next) { %>
+          <a href="<%= url_for(page.next.path) %>" style="text-align: right;">
+            <span class="post-nav-label">Next →</span>
+            <%= page.next.title %>
+          </a>
+        <% } %>
+      </span>
+    </nav>
+  </footer>
 </article>

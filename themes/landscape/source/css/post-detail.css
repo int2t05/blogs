@@ -1,0 +1,222 @@
+/* ═══════════════════════════════
+   Post Detail — Article & Code
+   ═══════════════════════════════ */
+
+/* ── Article header ── */
+.post-header {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.post-title {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: var(--weight-normal);
+  line-height: var(--leading-tight);
+  color: var(--color-ink);
+  margin: 0 0 var(--spacing-sm);
+}
+
+.post-meta {
+  font-size: var(--text-caption);
+  color: var(--color-muted);
+}
+
+/* ── Article body ── */
+.post-body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-body);
+}
+
+.post-body h2 {
+  margin-top: var(--spacing-2xl);
+  margin-bottom: var(--spacing-md);
+}
+
+.post-body h3 {
+  margin-top: var(--spacing-xl);
+  margin-bottom: var(--spacing-sm);
+}
+
+.post-body p {
+  margin: 0 0 var(--spacing-md);
+}
+
+.post-body a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.post-body a:hover {
+  text-decoration: underline;
+}
+
+.post-body strong {
+  font-weight: var(--weight-medium);
+  color: var(--color-ink);
+}
+
+/* ── Images ── */
+.post-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--rounded-sm);
+  margin: var(--spacing-lg) 0;
+}
+
+/* ── Code blocks (Hexo highlight.js output) ── */
+.post-body figure.highlight {
+  margin: var(--spacing-lg) 0;
+  border-radius: var(--rounded-md);
+  overflow-x: auto;
+  background: var(--color-surface-dark-soft);
+}
+
+.post-body figure.highlight table {
+  width: 100%;
+  border: none;
+  margin: 0;
+}
+
+.post-body figure.highlight .gutter {
+  width: 40px;
+  text-align: right;
+}
+
+.post-body figure.highlight .gutter pre {
+  color: var(--color-muted);
+  padding: var(--spacing-md) var(--spacing-sm);
+  user-select: none;
+}
+
+.post-body figure.highlight .code pre {
+  color: var(--color-code-text);
+  padding: var(--spacing-md) var(--spacing-md) var(--spacing-md) 0;
+  margin: 0;
+}
+
+.post-body figure.highlight pre {
+  font-family: var(--font-code);
+  font-size: var(--text-code);
+  line-height: var(--leading-body);
+  overflow-x: auto;
+  margin: 0;
+}
+
+/* ── Inline code ── */
+.post-body :not(pre) > code {
+  font-family: var(--font-code);
+  font-size: 0.9em;
+  background: var(--color-surface-card);
+  color: var(--color-primary);
+  padding: 2px 6px;
+  border-radius: var(--rounded-sm);
+}
+
+html[data-theme="dark"] .post-body :not(pre) > code {
+  background: var(--color-hairline);
+  color: var(--color-primary);
+}
+
+/* ── Tables ── */
+.post-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--spacing-lg) 0;
+  font-size: var(--text-body);
+}
+
+.post-body th,
+.post-body td {
+  text-align: left;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--color-hairline);
+}
+
+.post-body thead th {
+  background: var(--color-surface-card);
+  font-weight: var(--weight-medium);
+  color: var(--color-ink);
+}
+
+.post-body tbody tr:nth-child(even) {
+  background: var(--color-surface-card);
+}
+
+html[data-theme="dark"] .post-body tbody tr:nth-child(even) {
+  background: rgba(var(--color-primary-rgb), 0.04);
+}
+
+/* ── Blockquotes ── */
+.post-body blockquote {
+  margin: var(--spacing-lg) 0;
+  padding-left: var(--spacing-md);
+  border-left: 3px solid var(--color-primary);
+  color: var(--color-muted);
+}
+
+.post-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Lists ── */
+.post-body ul,
+.post-body ol {
+  margin: var(--spacing-md) 0;
+  padding-left: var(--spacing-lg);
+}
+
+.post-body li {
+  margin-bottom: var(--spacing-xs);
+}
+
+/* ── Post footer ── */
+.post-footer {
+  margin-top: var(--spacing-2xl);
+  padding-top: var(--spacing-xl);
+  border-top: 1px solid var(--color-hairline);
+}
+
+.post-footer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xl);
+}
+
+.post-footer-tags .tag-label {
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  color: var(--color-muted);
+  align-self: center;
+}
+
+/* Reuse .tag-badge from post-list.css */
+
+/* ── Prev / Next navigation ── */
+.post-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.post-nav a {
+  font-size: var(--text-body);
+  color: var(--color-muted);
+  text-decoration: none;
+  max-width: 45%;
+}
+
+.post-nav a:hover {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.post-nav .post-nav-label {
+  display: block;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  color: var(--color-muted);
+  margin-bottom: 2px;
+}
