@@ -18,7 +18,7 @@ date: 2026-05-19
 
 ## 关于这个博客
 
-基于 **Hexo** 静态网站生成器构建，自定义主题，部署在 **Cloudflare Pages**。
+基于 **Hexo** 静态网站生成器构建，自定义主题，部署在 **Vercel**。
 
 所有内容使用 Markdown 编写，Git 管理版本，推送即发布。没有数据库，没有后台 CMS，没有 JavaScript 框架。
 

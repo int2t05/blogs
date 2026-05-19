@@ -1,6 +1,6 @@
 # Blog
 
-基于 [Hexo](https://hexo.io/) 构建的个人博客，自定义主题，部署在 Cloudflare Pages。
+基于 [Hexo](https://hexo.io/) 构建的个人博客，自定义主题，部署在 Vercel。
 
 ## 快速开始
 
@@ -81,19 +81,19 @@ excerpt: 文章摘要，显示在首页卡片中。
 
 ## 部署
 
-推送至 `main` 分支自动触发 GitHub Actions → Hexo 构建 → Cloudflare Pages 部署。
+推送至 `main` 分支自动触发 GitHub Actions → Hexo 构建 → Vercel 部署。
 
 手动部署：
 
 ```bash
 npm run build     # 生成 public/ 目录
-npm run deploy    # 需要 CLOUDFLARE_API_TOKEN 环境变量
+npm run deploy    # 需要 Vercel 项目配置
 ```
 
 ### 前置条件
 
-1. GitHub 仓库 Settings → Secrets → 添加 `CLOUDFLARE_API_TOKEN`
-2. Cloudflare Pages 中创建项目 `blog`
+1. GitHub 仓库 Settings → Secrets → 添加 `VERCEL_TOKEN`、`VERCEL_ORG_ID`、`VERCEL_PROJECT_ID`
+2. Vercel 中创建项目并关联仓库
 
 ## 设计文档
 

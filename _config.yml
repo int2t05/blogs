@@ -13,7 +13,7 @@ timezone: Asia/Shanghai
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: https://blog.pages.dev
+url: https://blog.vercel.app
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
@@ -100,6 +100,6 @@ theme: landscape
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
-## Deployed via GitHub Actions + Cloudflare Pages — see .github/workflows/deploy.yml
+## Deployed via GitHub Actions + Vercel — see .github/workflows/deploy.yml
 deploy:
   type: ''

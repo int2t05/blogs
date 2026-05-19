@@ -15,7 +15,9 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - run: npx hexo generate
-      - uses: cloudflare/wrangler-action@v3
+      - uses: amondnet/vercel-action@v25
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          command: pages deploy public/ --project-name=blog --branch=main
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          vercel-args: '--prod'
