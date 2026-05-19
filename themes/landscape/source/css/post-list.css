@@ -1,0 +1,137 @@
+/* ═══════════════════════════════
+   Post List — Cards & Tag Filter
+   ═══════════════════════════════ */
+
+/* ── Tag filter bar ── */
+.tag-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.tag-filter-btn {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  color: var(--color-muted);
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--rounded-full);
+  padding: var(--spacing-xs) var(--spacing-md);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  line-height: 1.4;
+}
+
+.tag-filter-btn:hover {
+  color: var(--color-ink);
+  border-color: var(--color-muted);
+}
+
+.tag-filter-btn.active {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+/* ── Post card ── */
+.post-card {
+  background: var(--color-surface-card);
+  border-radius: var(--rounded-lg);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+  transition: background 0.2s;
+}
+
+.post-card:hover {
+  background: var(--color-hairline);
+}
+
+html[data-theme="dark"] .post-card:hover {
+  background: var(--color-hairline);
+}
+
+.post-card.hidden {
+  display: none;
+}
+
+.post-card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-normal);
+  line-height: var(--leading-snug);
+  margin: 0 0 var(--spacing-xs);
+}
+
+.post-card-title a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.post-card-title a:hover {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.post-card-date {
+  display: block;
+  font-size: var(--text-caption);
+  color: var(--color-muted);
+  margin-bottom: var(--spacing-md);
+}
+
+.post-card-excerpt {
+  color: var(--color-body);
+  margin-bottom: var(--spacing-md);
+  line-height: var(--leading-body);
+}
+
+/* ── Tag badges on cards ── */
+.post-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
+.tag-badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  color: var(--color-muted);
+  background: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--rounded-full);
+  padding: 2px var(--spacing-sm);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tag-badge:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  text-decoration: none;
+}
+
+/* ── Pagination ── */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--spacing-2xl);
+  padding-top: var(--spacing-xl);
+  border-top: 1px solid var(--color-hairline);
+}
+
+.pagination a {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.pagination a:hover {
+  color: var(--color-primary);
+  text-decoration: none;
+}

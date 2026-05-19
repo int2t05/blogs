@@ -1,24 +1,45 @@
-<!-- M2 stub — homepage post list with tag filter -->
-<h1><%= __('Posts') %></h1>
+<!-- Tag filter bar — built from site.tags -->
+<div class="tag-filter-bar">
+  <button class="tag-filter-btn active" data-tag="">All</button>
+  <% site.tags.each(function(tag){ %>
+    <button class="tag-filter-btn" data-tag="<%= tag.name %>"><%= tag.name %></button>
+  <% }); %>
+</div>
+
+<!-- Post cards -->
 <% page.posts.each(function(post){ %>
-  <article style="margin-bottom: 3rem;">
-    <h2><a href="<%= url_for(post.path) %>"><%= post.title %></a></h2>
-    <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>" style="color: var(--color-muted); font-size: var(--text-caption);">
+  <article class="post-card"
+           data-tags="<%= post.tags.map(t => t.name).join(',') %>"
+           data-permalink="<%= url_for(post.path) %>">
+    <h2 class="post-card-title">
+      <a href="<%= url_for(post.path) %>"><%= post.title %></a>
+    </h2>
+    <time class="post-card-date" datetime="<%= date(post.date, 'YYYY-MM-DD') %>">
       <%= date(post.date, 'YYYY-MM-DD') %>
     </time>
     <% if (post.excerpt) { %>
-      <p><%= post.excerpt %></p>
+      <p class="post-card-excerpt"><%= post.excerpt %></p>
     <% } %>
+    <div class="post-card-tags">
+      <% post.tags.each(function(tag){ %>
+        <a class="tag-badge" href="/?tag=<%= encodeURIComponent(tag.name) %>"><%= tag.name %></a>
+      <% }); %>
+    </div>
   </article>
 <% }); %>
 
+<!-- Pagination -->
 <% if (page.prev || page.next) { %>
 <nav class="pagination">
-  <% if (page.prev) { %>
-    <a href="<%= url_for(page.prev_link) %>">← <%= __('Newer') %></a>
-  <% } %>
-  <% if (page.next) { %>
-    <a href="<%= url_for(page.next_link) %>"><%= __('Older') %> →</a>
-  <% } %>
+  <span>
+    <% if (page.prev) { %>
+      <a href="<%= url_for(page.prev_link) %>">← Newer</a>
+    <% } %>
+  </span>
+  <span>
+    <% if (page.next) { %>
+      <a href="<%= url_for(page.next_link) %>">Older →</a>
+    <% } %>
+  </span>
 </nav>
 <% } %>
