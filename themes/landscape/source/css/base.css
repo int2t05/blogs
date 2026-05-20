@@ -163,10 +163,10 @@ main.container {
 }
 
 /* ═══════════════════════════════════════════════
-   文章页三列布局（桌面端内嵌侧边栏）
+   文章页三列布局 — 流动自适应
+   宽屏：三列内嵌    中屏：侧边栏缩窄    窄屏：按钮+面板
    ═══════════════════════════════════════════════ */
 
-/* 覆盖 .container 的窄宽度限制 */
 main:has(.post-layout) {
   max-width: 100%;
   padding: var(--spacing-2xl) var(--spacing-lg);
@@ -174,10 +174,38 @@ main:has(.post-layout) {
 
 .post-layout {
   display: grid;
-  grid-template-columns: 200px 1fr 200px;
+  grid-template-columns: minmax(160px, 200px) minmax(560px, 800px) minmax(160px, 200px);
   gap: var(--spacing-xl);
-  max-width: 1280px;
+  max-width: 1320px;
   margin: 0 auto;
+}
+
+/* 中屏：侧边栏缩窄，让出更多空间给正文 */
+@media (max-width: 1200px) {
+  .post-layout {
+    grid-template-columns: minmax(120px, 160px) minmax(520px, 720px) minmax(120px, 160px);
+    gap: var(--spacing-md);
+  }
+  .post-sidebar {
+    font-size: 15px;
+  }
+}
+
+/* 窄屏：三列变单列，侧边栏隐藏，启用浮动按钮 */
+@media (max-width: 960px) {
+  main:has(.post-layout) {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+  .post-layout {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+  }
+  .post-sidebar {
+    display: none;
+  }
+  .sidebar-float-btn {
+    display: flex;
+  }
 }
 
 .post-sidebar {
@@ -204,7 +232,7 @@ main:has(.post-layout) {
   width: 100%;
 }
 
-/* ── 浮动按钮（仅移动端显示） ── */
+/* ── 浮动按钮（窄屏显示） ── */
 
 .sidebar-float-btn {
   display: none;
@@ -385,24 +413,6 @@ main:has(.post-layout) {
   display: block;
 }
 
-/* ═══════════════════════════════════════════════
-   移动端：隐藏内嵌侧边栏，启用浮动按钮 + 面板
-   ═══════════════════════════════════════════════ */
-
-@media (max-width: 1200px) {
-  .post-layout {
-    grid-template-columns: 1fr;
-    padding: 0 var(--spacing-md);
-  }
-
-  .post-sidebar {
-    display: none;
-  }
-
-  .sidebar-float-btn {
-    display: flex;
-  }
-}
 
 /* ═══════════════════════════════════════════════
    Tags 页面
