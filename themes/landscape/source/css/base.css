@@ -201,7 +201,7 @@ main:has(.post-layout),
 
 .post-sidebar {
   position: sticky;
-  top: calc(var(--spacing-lg) + var(--spacing-md) + 42px);
+  top: calc(var(--spacing-lg) + var(--spacing-md) + 58px);
   align-self: start;
   max-height: calc(100vh - var(--spacing-2xl) * 2);
   overflow-y: auto;
@@ -225,29 +225,26 @@ main:has(.post-layout),
   min-width: 0; /* 防止 grid 子元素撑开列宽导致横向滚动 */
 }
 
-/* ── 浮动按钮（窄屏显示，顶部两角） ── */
+/* ── 浮动按钮（窄屏显示，屏幕左右居中） ── */
 
 .sidebar-float-btn {
   display: none;
   position: fixed;
-  top: 60px; /* sticky header 下方 */
-  min-width: 44px;
-  min-height: 34px;
-  border-radius: 17px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
   background: var(--color-surface-card);
   border: 1px solid var(--color-hairline);
   color: var(--color-body);
-  font-size: 12px;
-  font-weight: var(--weight-medium);
   cursor: pointer;
-  z-index: 101; /* 高于 sticky header (z-index: 100) */
+  z-index: 101;
   align-items: center;
-  gap: 4px;
-  padding: 6px 12px;
+  justify-content: center;
+  padding: 0;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
   transition: background 0.15s, color 0.15s;
-  white-space: nowrap;
-  letter-spacing: 0.02em;
 }
 
 .sidebar-float-btn:active {
@@ -260,7 +257,7 @@ main:has(.post-layout),
 .sidebar-float-btn-right { right: 10px; }
 
 .float-btn-icon {
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1;
   opacity: 0.7;
 }
@@ -482,7 +479,7 @@ main:has(.post-layout),
 
 .author-card {
   text-align: center;
-  padding: var(--spacing-2xl) 0 var(--spacing-lg);
+  padding: 0 0 var(--spacing-md);
 }
 
 .author-avatar {
@@ -702,7 +699,7 @@ figure.highlight:hover .code-copy-btn,
 /* ── 右侧边栏 ── */
 .home-sidebar {
   position: sticky;
-  top: calc(var(--spacing-md) * 2 + 42px); /* sticky header 下方 */
+  top: calc(var(--spacing-md) * 2 + 58px); /* fixed header 下方 */
   max-height: calc(100vh - var(--spacing-2xl));
   overflow-y: auto;
 }
@@ -917,6 +914,6 @@ figure.highlight:hover .code-copy-btn,
   }
 
   .author-card {
-    padding: var(--spacing-xl) 0 var(--spacing-md);
+    padding: 0 0 var(--spacing-sm);
   }
 }

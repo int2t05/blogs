@@ -53,7 +53,9 @@
         <span class="theme-toggle-icon theme-toggle-dark" aria-hidden="true">&#x2600;</span>
       </button>
     </div>
+    <button class="header-fold-btn" aria-label="Collapse header">&#x25B2;</button>
   </header>
+  <button class="header-expand-tab" aria-label="Expand header" aria-hidden="true">&#x25BC;</button>
 
   <main class="container<% if (page.layout === 'post') { %> main--post<% } else if (page.__index) { %> main--wide<% } %>">
     <%- body %>
