@@ -69,13 +69,18 @@
 }
 
 /* ── 代码块（Hexo highlight.js 输出） ── */
-/* 深色表面 + 水平滚动，永不分行 */
 .post-body figure.highlight {
-  position: relative; /* 为 .code-copy-btn 提供定位上下文 */
+  position: relative;
   margin: var(--spacing-lg) 0;
   border-radius: var(--rounded-md);
   overflow-x: auto;
-  background: var(--color-surface-dark-soft);
+  background: var(--color-surface-code);
+  border-left: 3px solid var(--color-hairline);
+  transition: border-color 0.15s;
+}
+
+.post-body figure.highlight:hover {
+  border-left-color: var(--color-primary);
 }
 
 .post-body figure.highlight table {
@@ -84,21 +89,9 @@
   margin: 0;
 }
 
-/* 行号列：不可选中、静音色 */
-.post-body figure.highlight .gutter {
-  width: 40px;
-  text-align: right;
-}
-
-.post-body figure.highlight .gutter pre {
-  color: var(--color-muted);
-  padding: var(--spacing-md) var(--spacing-sm);
-  user-select: none;
-}
-
 .post-body figure.highlight .code pre {
   color: var(--color-code-text);
-  padding: var(--spacing-md) var(--spacing-md) var(--spacing-md) 0;
+  padding: var(--spacing-md);
   margin: 0;
 }
 
@@ -251,11 +244,6 @@ html[data-theme="dark"] .post-body tbody tr:nth-child(even) {
   .post-body th,
   .post-body td {
     padding: var(--spacing-xs) var(--spacing-sm);
-  }
-
-  /* 代码块行号列缩窄 */
-  .post-body figure.highlight .gutter {
-    width: 32px;
   }
 
   /* 上下篇导航：移动端堆叠 */

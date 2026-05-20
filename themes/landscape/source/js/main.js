@@ -57,7 +57,7 @@ var timer;
 box.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){var q=box.value.trim().toLowerCase();$$('.post-card').forEach(function(card){var t=(card.querySelector('.post-card-title')||{}).textContent||'',m=!q||t.toLowerCase().indexOf(q)!==-1;card.hidden=!m;});},200);});
 }
 function initCodeCopy(){
-$$('figure.highlight').forEach(function(b){var btn=document.createElement('button');btn.className='code-copy-btn';btn.textContent='Copy';btn.addEventListener('click',function(){var t=(b.querySelector('pre')||{}).textContent||'';navigator.clipboard.writeText(t).then(function(){btn.textContent='Copied!';btn.classList.add('copied');setTimeout(function(){btn.textContent='Copy';btn.classList.remove('copied');},1500);}).catch(function(){});});b.appendChild(btn);});
+$$('figure.highlight').forEach(function(b){var btn=document.createElement('button');btn.className='code-copy-btn';var lang=b.getAttribute('data-lang')||'Code';btn.textContent=lang;btn.setAttribute('aria-label','Copy '+lang+' code');btn.addEventListener('click',function(){var t=(b.querySelector('.code pre')||b.querySelector('pre code')||b.querySelector('pre')||{}).textContent||'';navigator.clipboard.writeText(t).then(function(){btn.textContent='Copied!';btn.classList.add('copied');setTimeout(function(){btn.textContent=lang;btn.classList.remove('copied');},1500);}).catch(function(){});});b.appendChild(btn);});
 }
 function isEditing(){var e=document.activeElement;return e&&(e.tagName==='INPUT'||e.tagName==='TEXTAREA');}
 function initKeyboard(){

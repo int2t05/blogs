@@ -562,26 +562,29 @@ main:has(.post-layout),
   top: var(--spacing-sm);
   right: var(--spacing-sm);
   padding: 4px 10px;
-  font-family: var(--font-body);
-  font-size: 11px;
+  font-family: var(--font-code);
+  font-size: 10px;
   font-weight: var(--weight-medium);
-  color: var(--color-muted);
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.12);
+  letter-spacing: 0.03em;
+  color: var(--color-primary);
+  background: rgba(var(--color-primary-rgb), 0.08);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.2);
   border-radius: var(--rounded-sm);
   cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.15s, color 0.15s;
+  opacity: 0.55;
+  transition: opacity 0.15s, color 0.15s, background 0.15s;
 }
 
 figure.highlight:hover .code-copy-btn,
+.code-copy-btn:hover,
 .code-copy-btn.copied {
   opacity: 1;
 }
 
 .code-copy-btn:hover {
   color: #fff;
-  background: rgba(255,255,255,0.15);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 .code-copy-btn.copied {

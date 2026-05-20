@@ -15,9 +15,9 @@
   --color-muted:             #727784;
   --color-hairline:          #dfe1e6;
 
-  /* ── 深色表面（代码块背景） ── */
-  --color-surface-dark-soft: #1e2130;
-  --color-code-text:         #e6edf8;
+  /* ── 代码块表面（浅灰底 + 深墨色文字） ── */
+  --color-surface-code:      #eff0f3;
+  --color-code-text:         #3b3e48;
 
   /* ── 字体栈 ── */
   --font-display: "Tiempos Headline", "Cormorant Garamond", "EB Garamond", Garamond, serif;
@@ -68,5 +68,6 @@ html[data-theme="dark"] {
   --color-body:              #b0b3bc;
   --color-muted:             #858994;
   --color-hairline:          #2c2e36;
-  --color-surface-dark-soft: #131418;
+  --color-surface-code:      #1c1e23;
+  --color-code-text:         #cdd2db;
 }
