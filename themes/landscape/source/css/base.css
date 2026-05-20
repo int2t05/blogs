@@ -1,7 +1,4 @@
-/* ═══════════════════════════════════════════════
-   基础样式 — Reset、排版、布局工具
-   所有颜色通过 var(--color-xxx) 引用，不在本文件写死色值
-   ═══════════════════════════════════════════════ */
+/* Reset + typography + layout tools */
 
 *,
 *::before,
@@ -118,9 +115,7 @@ main.container {
   margin: 0;
 }
 
-/* ═══════════════════════════════════════════════
-   响应式断点
-   ═══════════════════════════════════════════════ */
+/* Responsive breakpoints */
 
 /* 平板及以下：缩小标题、减小间距 */
 @media (max-width: 768px) {
@@ -148,9 +143,7 @@ main.container {
   }
 }
 
-/* ═══════════════════════════════════════════════
-   无障碍：尊重用户运动偏好
-   ═══════════════════════════════════════════════ */
+/* prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -162,10 +155,7 @@ main.container {
   }
 }
 
-/* ═══════════════════════════════════════════════
-   文章页三列布局 — 流动自适应
-   宽屏：三列内嵌    中屏：侧边栏缩窄    窄屏：按钮+面板
-   ═══════════════════════════════════════════════ */
+/* Post 3-col layout */
 
 main:has(.post-layout),
 .main--post,
@@ -351,9 +341,7 @@ main:has(.post-layout),
   color: var(--color-muted);
 }
 
-/* ═══════════════════════════════════════════════
-   侧边面板（移动端滑入式）
-   ═══════════════════════════════════════════════ */
+/* Sidebar panels (mobile slide-in) */
 
 .sidebar-panel {
   position: fixed;
@@ -426,9 +414,7 @@ main:has(.post-layout),
 }
 
 
-/* ═══════════════════════════════════════════════
-   Tags 页面
-   ═══════════════════════════════════════════════ */
+/* Tags page */
 
 .tag-cloud {
   text-align: center;
@@ -466,18 +452,14 @@ main:has(.post-layout),
   margin-bottom: var(--spacing-xl);
 }
 
-/* ═══════════════════════════════════════════════
-   移动端浮动按钮可见性（必须在 base 规则之后以覆盖 display:none）
-   ═══════════════════════════════════════════════ */
+/* Mobile float buttons — must come after base to override display:none */
 @media (max-width: 960px) {
   .sidebar-float-btn {
     display: flex;
   }
 }
 
-/* ═══════════════════════════════════════════════
-   个人信息区 — 头像、作者名、简介
-   ═══════════════════════════════════════════════ */
+/* Author card */
 
 .author-card {
   text-align: center;
@@ -674,19 +656,13 @@ figure.highlight:hover .code-copy-btn,
 }
 
 /* ── 文章卡片键盘焦点 ── */
-.post-card:focus {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-}
-
+.post-card:focus,
 .post-card.focused {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
-/* ═══════════════════════════════════════════════
-   主页两栏布局 — 左博客列表 / 右侧边栏
-   ═══════════════════════════════════════════════ */
+/* Homepage 2-col: posts + sidebar */
 
 .home-layout {
   display: grid;
@@ -803,5 +779,122 @@ figure.highlight:hover .code-copy-btn,
 
   .tag-filter-sidebar .tag-count {
     display: none; /* 窄屏隐藏文章计数 */
+  }
+}
+
+/* Archives */
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: var(--weight-normal);
+  color: var(--color-ink);
+  margin: 0 0 var(--spacing-2xl);
+}
+
+.archive-year {
+  font-size: var(--text-h2);
+  color: var(--color-ink);
+  margin: var(--spacing-xl) 0 var(--spacing-md);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.archive-month {
+  font-size: var(--text-h3);
+  font-weight: var(--weight-medium);
+  color: var(--color-muted);
+  margin: var(--spacing-md) 0 var(--spacing-sm);
+  text-transform: none;
+}
+
+.archive-item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.archive-item time {
+  font-family: var(--font-code);
+  font-size: var(--text-caption);
+  color: var(--color-muted);
+  flex-shrink: 0;
+  min-width: 90px;
+}
+
+.archive-item a {
+  color: var(--color-body);
+  text-decoration: none;
+}
+
+.archive-item a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* Mobile: header shrink, 44px touch, tighter spacing */
+
+@media (max-width: 768px) {
+  /* 减小 header 高度 */
+  .site-header .container {
+    flex-wrap: wrap;
+    padding: var(--spacing-sm) var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+
+  .site-title {
+    font-size: 18px;
+  }
+
+  /* 导航横排可滚动 */
+  .site-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: var(--spacing-xs);
+    padding-bottom: var(--spacing-xs);
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-nav a {
+    padding: 6px 14px;
+    font-size: 13px;
+    white-space: nowrap;
+    min-height: 44px; /* 触摸目标 */
+    display: flex;
+    align-items: center;
+  }
+
+  /* 触摸目标最小 44px */
+  .theme-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .post-card {
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .pagination {
+    padding: var(--spacing-md) 0;
+  }
+
+  .pagination a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .author-card {
+    padding: var(--spacing-xl) 0 var(--spacing-md);
   }
 }

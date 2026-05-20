@@ -10,6 +10,12 @@
   "hexo": {
     "version": "8.1.2"
   },
+  "devDependencies": {
+    "hexo-generator-feed": "^4.0.0",
+    "hexo-generator-sitemap": "^3.0.0",
+    "hexo-filter-copywriting": "^1.1.0",
+    "hexo-filter-nofollow": "^2.0.0"
+  },
   "dependencies": {
     "hexo": "^8.0.0",
     "hexo-generator-archive": "^2.0.0",

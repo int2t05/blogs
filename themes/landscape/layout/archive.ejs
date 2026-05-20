@@ -1,0 +1,24 @@
+<h1 class="page-title">Archives</h1>
+
+<%
+var posts = site.posts.sort('date', -1);
+var curYear = '', curMonth = '';
+posts.each(function(post){
+  var y = date(post.date, 'YYYY');
+  var m = date(post.date, 'MM');
+  if (y !== curYear) {
+    curYear = y;
+    curMonth = '';
+%>
+  <h2 class="archive-year"><%= y %></h2>
+<% }
+  if (m !== curMonth) {
+    curMonth = m;
+%>
+  <h3 class="archive-month"><%= date(post.date, 'MMMM') %></h3>
+<% } %>
+  <div class="archive-item">
+    <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+    <a href="<%- url_for(post.path) %>"><%= post.title %></a>
+  </div>
+<% }); %>

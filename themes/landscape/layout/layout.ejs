@@ -4,7 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f5f7">
-  <meta name="description" content="<%= config.description %>">
+  <meta name="description" content="<%= page.excerpt ? page.excerpt : config.description %>">
+  <meta property="og:title" content="<%= page.title ? page.title + ' — ' + config.title : config.title %>">
+  <meta property="og:description" content="<%= page.excerpt ? page.excerpt : config.description %>">
+  <meta property="og:type" content="<%= page.layout === 'post' ? 'article' : 'website' %>">
+  <meta property="og:url" content="<%= config.url + '/' + (page.path || '') %>">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="<%= page.title ? page.title + ' — ' + config.title : config.title %>">
+  <meta name="twitter:description" content="<%= page.excerpt ? page.excerpt : config.description %>">
+  <link rel="canonical" href="<%= config.url + '/' + (page.path || '') %>">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/favicon.ico">
   <title><%= page.title ? page.title + ' — ' + config.title : config.title %></title>

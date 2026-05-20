@@ -102,3 +102,23 @@ theme: landscape
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
   type: ''
+
+# ── RSS / Atom Feed ──
+feed:
+  type: atom
+  path: /atom.xml
+  limit: 20
+
+# ── Sitemap ──
+sitemap:
+  path: /sitemap.xml
+
+# ── Nofollow ──
+nofollow:
+  enable: true
+  exclude:
+    - localhost
+
+# ── Copywriting (中英文空格 + 标点规范) ──
+copywriting:
+  enable: true
