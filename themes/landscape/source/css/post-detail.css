@@ -27,6 +27,8 @@
   font-size: var(--text-body);
   line-height: var(--leading-body);
   color: var(--color-body);
+  overflow-wrap: break-word; /* 长 URL/代码字符串自动换行，防止横向滚动 */
+  word-break: break-word;
 }
 
 .post-body h2 {
@@ -116,6 +118,8 @@
   color: var(--color-primary);
   padding: 2px 6px;
   border-radius: var(--rounded-sm);
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 /* 深色模式：分割线色背景，珊瑚色保持不变 */
@@ -126,7 +130,10 @@ html[data-theme="dark"] .post-body :not(pre) > code {
 
 /* ── 表格 ── */
 .post-body table {
+  display: block;
   width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-collapse: collapse;
   margin: var(--spacing-lg) 0;
   font-size: var(--text-body);

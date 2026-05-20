@@ -87,6 +87,8 @@ html[data-theme="dark"] .post-card:hover {
   color: var(--color-body);
   margin-bottom: var(--spacing-md);
   line-height: var(--leading-body);
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 /* ── 标签徽章 ── */

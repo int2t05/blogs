@@ -167,7 +167,8 @@ main.container {
    宽屏：三列内嵌    中屏：侧边栏缩窄    窄屏：按钮+面板
    ═══════════════════════════════════════════════ */
 
-main:has(.post-layout) {
+main:has(.post-layout),
+.main--post {
   max-width: 100%;
   padding: var(--spacing-2xl) var(--spacing-lg);
 }
@@ -193,7 +194,8 @@ main:has(.post-layout) {
 
 /* 窄屏：三列变单列，侧边栏隐藏，启用浮动按钮 */
 @media (max-width: 960px) {
-  main:has(.post-layout) {
+  main:has(.post-layout),
+  .main--post {
     padding: var(--spacing-xl) var(--spacing-md);
   }
   .post-layout {
@@ -202,9 +204,6 @@ main:has(.post-layout) {
   }
   .post-sidebar {
     display: none;
-  }
-  .sidebar-float-btn {
-    display: flex;
   }
 }
 
@@ -215,6 +214,7 @@ main:has(.post-layout) {
   max-height: calc(100vh - var(--spacing-2xl) * 2);
   overflow-y: auto;
   font-size: 17px;
+  min-width: 0; /* 防止侧边栏内容撑开 grid 列 */
 }
 
 .post-sidebar .sidebar-heading {
@@ -230,38 +230,48 @@ main:has(.post-layout) {
   max-width: 800px;
   margin: 0 auto;
   width: 100%;
+  min-width: 0; /* 防止 grid 子元素撑开列宽导致横向滚动 */
 }
 
-/* ── 浮动按钮（窄屏显示） ── */
+/* ── 浮动按钮（窄屏显示，顶部两角） ── */
 
 .sidebar-float-btn {
   display: none;
   position: fixed;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 34px;
-  height: 34px;
-  border-radius: var(--rounded-full);
+  top: 60px; /* sticky header 下方 */
+  min-width: 44px;
+  min-height: 34px;
+  border-radius: 17px;
   background: var(--color-surface-card);
   border: 1px solid var(--color-hairline);
   color: var(--color-body);
-  font-size: 14px;
+  font-size: 12px;
+  font-weight: var(--weight-medium);
   cursor: pointer;
-  z-index: 99;
+  z-index: 101; /* 高于 sticky header (z-index: 100) */
   align-items: center;
-  justify-content: center;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-  transition: background 0.15s;
+  gap: 4px;
+  padding: 6px 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
 }
 
-.sidebar-float-btn:hover {
+.sidebar-float-btn:active {
   background: var(--color-primary);
   color: #fff;
   border-color: var(--color-primary);
 }
 
-.sidebar-float-btn-left  { left:  var(--spacing-sm); }
-.sidebar-float-btn-right { right: var(--spacing-sm); }
+.sidebar-float-btn-left  { left:  10px; }
+.sidebar-float-btn-right { right: 10px; }
+
+.float-btn-icon {
+  font-size: 13px;
+  line-height: 1;
+  opacity: 0.7;
+}
 
 /* ── TOC ── */
 .post-toc .toc-list,
@@ -452,4 +462,13 @@ main:has(.post-layout) {
 
 .tag-posts h2 {
   margin-bottom: var(--spacing-xl);
+}
+
+/* ═══════════════════════════════════════════════
+   移动端浮动按钮可见性（必须在 base 规则之后以覆盖 display:none）
+   ═══════════════════════════════════════════════ */
+@media (max-width: 960px) {
+  .sidebar-float-btn {
+    display: flex;
+  }
 }
