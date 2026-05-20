@@ -1,0 +1,30 @@
+<!-- 标签云 -->
+<div class="tag-cloud">
+  <h2>Tags</h2>
+  <% site.tags.each(function(tag){ %>
+    <a class="tag-cloud-item" href="<%= url_for(tag.path) %>">
+      <%= tag.name %> (<%= tag.posts.length %>)
+    </a>
+  <% }); %>
+</div>
+
+<!-- 按标签列出文章 -->
+<% if (page.tag) { %>
+<div class="tag-posts">
+  <h2>Tag: <%= page.tag %></h2>
+  <% page.posts.each(function(post){ %>
+    <article class="post-card"
+             data-permalink="<%= url_for(post.path) %>">
+      <h2 class="post-card-title">
+        <a href="<%= url_for(post.path) %>"><%= post.title %></a>
+      </h2>
+      <time class="post-card-date" datetime="<%= date(post.date, 'YYYY-MM-DD') %>">
+        <%= date(post.date, 'YYYY-MM-DD') %>
+      </time>
+      <% if (post.excerpt) { %>
+        <p class="post-card-excerpt"><%= post.excerpt %></p>
+      <% } %>
+    </article>
+  <% }); %>
+</div>
+<% } %>

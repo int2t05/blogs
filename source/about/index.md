@@ -4,7 +4,6 @@ date: 2026-05-19
 ---
 
 <div class="about-profile">
-  <img class="about-avatar" src="/images/avatar.jpg" alt="Avatar">
   <h2 class="about-name">Author</h2>
   <p class="about-bio">
     开发者、写作者。关注前端技术、设计系统、静态网站工具链。

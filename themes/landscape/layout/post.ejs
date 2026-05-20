@@ -1,45 +1,119 @@
-<!-- Post detail article -->
-<article>
-  <header class="post-header">
-    <h1 class="post-title"><%= page.title %></h1>
-    <time class="post-meta" datetime="<%= date(page.date, 'YYYY-MM-DD') %>">
-      <%= date(page.date, 'YYYY-MM-DD') %>
-    </time>
-  </header>
+<!-- 移动端浮动按钮 -->
+<button class="sidebar-float-btn sidebar-float-btn-left" aria-label="相关文章" title="相关文章">&#x2190;</button>
+<button class="sidebar-float-btn sidebar-float-btn-right" aria-label="目录" title="目录">&#x2192;</button>
 
-  <div class="post-body">
-    <%- page.content %>
+<!-- 移动端面板：相关文章 -->
+<aside class="sidebar-panel sidebar-panel-left">
+  <div class="sidebar-panel-header">
+    <span>相关文章</span>
+    <button class="sidebar-panel-close" aria-label="关闭">&times;</button>
+  </div>
+  <nav class="sidebar-panel-body" id="related-posts-mobile"></nav>
+</aside>
+
+<!-- 移动端面板：TOC -->
+<aside class="sidebar-panel sidebar-panel-right">
+  <div class="sidebar-panel-header">
+    <span>目录</span>
+    <button class="sidebar-panel-close" aria-label="关闭">&times;</button>
+  </div>
+  <nav class="sidebar-panel-body" id="toc-mobile"></nav>
+</aside>
+
+<!-- 三列布局 -->
+<div class="post-layout">
+
+  <!-- 左侧边栏：相关文章（桌面端内嵌） -->
+  <aside class="post-sidebar post-sidebar-left">
+    <h4 class="sidebar-heading">相关文章</h4>
+    <%
+    var related = [];
+    var currentTags = [];
+    if (page.tags) page.tags.each(function(t) { currentTags.push(t.name); });
+
+    site.posts.each(function(p) {
+      if (p._id === page._id) return;
+      var score = 0;
+      if (p.tags && p.tags.length) {
+        p.tags.each(function(t) {
+          if (currentTags.indexOf(t.name) > -1) score++;
+        });
+      }
+      if (score > 0) related.push({ post: p, score: score });
+    });
+
+    related.sort(function(a, b) {
+      if (a.score !== b.score) return b.score - a.score;
+      return b.post.date - a.post.date;
+    });
+    %>
+    <% if (related.length) { %>
+      <ol class="related-list">
+        <% for (var i = 0; i < Math.min(5, related.length); i++) { var rp = related[i].post; %>
+          <li><a href="<%- url_for(rp.path) %>"><%= rp.title %></a></li>
+        <% } %>
+      </ol>
+    <% } else { %>
+      <p class="sidebar-empty">暂无相关文章</p>
+    <% } %>
+  </aside>
+
+  <!-- 中间正文 -->
+  <div class="post-body-wrapper">
+    <article>
+      <header class="post-header">
+        <h1 class="post-title"><%= page.title %></h1>
+        <time class="post-meta" datetime="<%= date(page.date, 'YYYY-MM-DD') %>">
+          <%= date(page.date, 'YYYY-MM-DD') %>
+        </time>
+      </header>
+
+      <div class="reading-indicator-container">
+        <div class="reading-indicator" aria-hidden="true"></div>
+      </div>
+
+      <div class="post-body">
+        <%- page.content %>
+      </div>
+
+      <footer class="post-footer">
+        <% if (page.tags && page.tags.length) { %>
+        <div class="post-footer-tags">
+          <span class="tag-label">Tags:</span>
+          <% page.tags.each(function(tag){ %>
+            <a class="tag-badge" href="/tags/<%= encodeURIComponent(tag.name) %>/"><%= tag.name %></a>
+          <% }); %>
+        </div>
+        <% } %>
+
+        <nav class="post-nav">
+          <span>
+            <% if (page.prev) { %>
+              <a href="<%= url_for(page.prev.path) %>">
+                <span class="post-nav-label">← Prev</span>
+                <%= page.prev.title %>
+              </a>
+            <% } %>
+          </span>
+          <span>
+            <% if (page.next) { %>
+              <a href="<%= url_for(page.next.path) %>" style="text-align: right;">
+                <span class="post-nav-label">Next →</span>
+                <%= page.next.title %>
+              </a>
+            <% } %>
+          </span>
+        </nav>
+      </footer>
+    </article>
   </div>
 
-  <footer class="post-footer">
-    <!-- Tags -->
-    <% if (page.tags && page.tags.length) { %>
-    <div class="post-footer-tags">
-      <span class="tag-label">Tags:</span>
-      <% page.tags.each(function(tag){ %>
-        <a class="tag-badge" href="/?tag=<%= encodeURIComponent(tag.name) %>"><%= tag.name %></a>
-      <% }); %>
-    </div>
-    <% } %>
-
-    <!-- Prev / Next navigation -->
-    <nav class="post-nav">
-      <span>
-        <% if (page.prev) { %>
-          <a href="<%= url_for(page.prev.path) %>">
-            <span class="post-nav-label">← Prev</span>
-            <%= page.prev.title %>
-          </a>
-        <% } %>
-      </span>
-      <span>
-        <% if (page.next) { %>
-          <a href="<%= url_for(page.next.path) %>" style="text-align: right;">
-            <span class="post-nav-label">Next →</span>
-            <%= page.next.title %>
-          </a>
-        <% } %>
-      </span>
+  <!-- 右侧边栏：TOC（桌面端内嵌） -->
+  <aside class="post-sidebar post-sidebar-right">
+    <h4 class="sidebar-heading">目录</h4>
+    <nav class="post-toc" id="toc-desktop">
+      <%- toc(page.content, { class: 'toc-list', list_number: false, min_depth: 2, max_depth: 3 }) %>
     </nav>
-  </footer>
-</article>
+  </aside>
+
+</div>

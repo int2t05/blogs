@@ -1,22 +1,23 @@
 /* ═══════════════════════════════════════════════
    设计令牌 — 唯一真相来源
    所有颜色在此定义，其他 CSS 文件不写死任何色值
+   方案 B：石板 + 靛蓝（蓝灰调）
    ═══════════════════════════════════════════════ */
 
 :root {
-  /* ── 颜色：浅色模式（暖色调奶油画布） ── */
-  --color-canvas:            #faf9f5;
-  --color-surface-card:      #efe9de;
-  --color-primary:           #cc785c;
-  --color-primary-rgb:       204, 120, 92;
-  --color-ink:               #141413;
-  --color-body:              #3d3d3a;
-  --color-muted:             #6c6a64;
-  --color-hairline:          #e6dfd8;
+  /* ── 颜色：浅色模式（蓝灰底 + 靛蓝点缀） ── */
+  --color-canvas:            #f4f5f7;
+  --color-surface-card:      #eaecf0;
+  --color-primary:           #5b7ab8;
+  --color-primary-rgb:       91, 122, 184;
+  --color-ink:               #1a1c20;
+  --color-body:              #454952;
+  --color-muted:             #727784;
+  --color-hairline:          #dfe1e6;
 
   /* ── 深色表面（代码块背景） ── */
-  --color-surface-dark-soft: #1f1e1b;
-  --color-code-text:         #e0dcd0;
+  --color-surface-dark-soft: #1e2130;
+  --color-code-text:         #e6edf8;
 
   /* ── 字体栈 ── */
   --font-display: "Tiempos Headline", "Cormorant Garamond", "EB Garamond", Garamond, serif;
@@ -57,15 +58,15 @@
   --content-max-width: 720px;
 }
 
-/* ── 深色模式覆盖（珊瑚色保持不变） ── */
+/* ── 深色模式覆盖 ── */
 html[data-theme="dark"] {
-  --color-canvas:            #181715;
-  --color-surface-card:      #252320;
-  --color-primary:           #cc785c;
-  --color-primary-rgb:       204, 120, 92;
-  --color-ink:               #faf9f5;
-  --color-body:              #a09d96;
-  --color-muted:             #8e8b82;
-  --color-hairline:          #2a2825;
-  --color-surface-dark-soft: #12110e;
+  --color-canvas:            #181a1f;
+  --color-surface-card:      #22242b;
+  --color-primary:           #7d9ad4;
+  --color-primary-rgb:       125, 154, 212;
+  --color-ink:               #eceef2;
+  --color-body:              #b0b3bc;
+  --color-muted:             #858994;
+  --color-hairline:          #2c2e36;
+  --color-surface-dark-soft: #131418;
 }

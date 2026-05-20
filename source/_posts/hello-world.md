@@ -55,13 +55,6 @@ hexo server
 hexo generate
 ```
 
-## 图片支持
-
-支持本地图片和外部 URL 图片：
-
-- 本地图片: `![](/images/example.jpg)`
-- 外部图片: `![](https://example.com/photo.jpg)`
-
 ## 接下来
 
 1. 完善主题设计 — 基于 Claude 设计语言

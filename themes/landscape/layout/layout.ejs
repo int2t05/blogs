@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f5">
+  <meta name="theme-color" content="#f4f5f7">
   <meta name="description" content="<%= config.description %>">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/favicon.ico">
@@ -16,7 +16,7 @@
       document.documentElement.dataset.theme = theme;
       /* 同步更新 theme-color，避免浏览器工具栏颜色闪烁 */
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = theme === 'dark' ? '#181715' : '#faf9f5';
+      if (meta) meta.content = theme === 'dark' ? '#181a1f' : '#f4f5f7';
     })();
   </script>
   <link rel="stylesheet" href="/css/variables.css">
