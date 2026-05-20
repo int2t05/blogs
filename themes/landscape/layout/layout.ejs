@@ -55,13 +55,13 @@
     </div>
   </header>
 
-  <main class="container<% if (page.layout === 'post') { %> main--post<% } else if (!page.layout || page.layout === 'index') { %> main--wide<% } %>">
+  <main class="container<% if (page.layout === 'post') { %> main--post<% } else if (page.__index) { %> main--wide<% } %>">
     <%- body %>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; <%= date(Date.now(), 'YYYY') %> <%= config.author %>. Powered by <a href="https://hexo.io/">Hexo</a>.</p>
+      <p>&copy; <%= date(Date.now(), 'YYYY') %> <%= config.author %></p>
     </div>
   </footer>
 

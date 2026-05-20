@@ -138,7 +138,7 @@ social:
 
 ### 发现 RSS 链接
 
-博客 `<head>` 不含 `<link rel="alternate" type="application/atom+xml">` 自动发现标签，但主页个人信息区已放置 RSS 链接，RSS 阅读器直接输入博客域名即可自动发现 `/atom.xml`。
+博客 `<head>` 含 `<link rel="alternate" type="application/atom+xml">` 自动发现标签，RSS 阅读器直接输入博客域名即可自动发现 `/atom.xml`。主页个人信息区也放置了 RSS 链接。
 
 ### 配置
 

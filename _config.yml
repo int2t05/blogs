@@ -7,7 +7,7 @@ title: 二途序
 subtitle: ''
 description: 'Personal blog — thoughts, notes, and experiments.'
 keywords: blog, tech, personal
-author: Author
+author: int2t
 language: zh-CN
 timezone: Asia/Shanghai
 
@@ -29,6 +29,7 @@ category_dir: categories
 code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
+  - 404.html
 
 # Writing
 new_post_name: :title.md # File name of new posts
@@ -71,7 +72,7 @@ tag_map:
 
 # Metadata elements
 ## https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta
-meta_generator: true
+meta_generator: false
 
 # Date / Time format
 ## Hexo uses Moment.js to parse and display date
