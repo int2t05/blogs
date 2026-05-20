@@ -75,18 +75,18 @@
   border-radius: var(--rounded-md);
   overflow-x: auto;
   background: var(--color-surface-code);
-  border-left: 3px solid var(--color-hairline);
-  transition: border-color 0.15s;
 }
 
-.post-body figure.highlight:hover {
-  border-left-color: var(--color-primary);
-}
-
+/* 去掉 table/td 的默认边框，只留背景区域 */
 .post-body figure.highlight table {
   width: 100%;
   border: none;
   margin: 0;
+}
+
+.post-body figure.highlight td {
+  border: none;
+  padding: 0;
 }
 
 .post-body figure.highlight .code pre {
@@ -102,6 +102,37 @@
   overflow-x: auto;
   margin: 0;
 }
+
+/* ── 语法高亮颜色 ── */
+/* 浅色模式 */
+.post-body figure.highlight .keyword   { color: #8250df; }
+.post-body figure.highlight .string    { color: #0a3069; }
+.post-body figure.highlight .comment   { color: #6e7781; font-style: italic; }
+.post-body figure.highlight .number    { color: #0550ae; }
+.post-body figure.highlight .literal   { color: #0550ae; }
+.post-body figure.highlight .attr      { color: #0550ae; }
+.post-body figure.highlight .punctuation { color: #57606a; }
+.post-body figure.highlight .built_in  { color: #8250df; }
+.post-body figure.highlight .function  { color: #8250df; }
+.post-body figure.highlight .type      { color: #116329; }
+.post-body figure.highlight .params    { color: #57606a; }
+.post-body figure.highlight .meta      { color: #6e7781; }
+.post-body figure.highlight .tag       { color: #116329; }
+
+/* 深色模式 */
+html[data-theme="dark"] .post-body figure.highlight .keyword   { color: #d2a8ff; }
+html[data-theme="dark"] .post-body figure.highlight .string    { color: #a5d6ff; }
+html[data-theme="dark"] .post-body figure.highlight .comment   { color: #8b949e; font-style: italic; }
+html[data-theme="dark"] .post-body figure.highlight .number    { color: #a5d6ff; }
+html[data-theme="dark"] .post-body figure.highlight .literal   { color: #79c0ff; }
+html[data-theme="dark"] .post-body figure.highlight .attr      { color: #79c0ff; }
+html[data-theme="dark"] .post-body figure.highlight .punctuation { color: #8b949e; }
+html[data-theme="dark"] .post-body figure.highlight .built_in  { color: #d2a8ff; }
+html[data-theme="dark"] .post-body figure.highlight .function  { color: #d2a8ff; }
+html[data-theme="dark"] .post-body figure.highlight .type      { color: #7ee787; }
+html[data-theme="dark"] .post-body figure.highlight .params    { color: #8b949e; }
+html[data-theme="dark"] .post-body figure.highlight .meta      { color: #8b949e; }
+html[data-theme="dark"] .post-body figure.highlight .tag       { color: #7ee787; }
 
 /* ── 内联代码 ── */
 /* 浅色模式：卡片表面背景 + 珊瑚色文字 */

@@ -281,15 +281,16 @@ main:has(.post-layout),
   margin-bottom: var(--spacing-xs);
 }
 
-.post-toc .toc-list .toc-link {
+.post-toc .toc-list .toc-list-link {
   color: var(--color-muted);
   text-decoration: none;
   transition: color 0.15s;
 }
 
-.post-toc .toc-list .toc-link:hover,
-.post-toc .toc-list .toc-link.active {
+.post-toc .toc-list .toc-list-link:hover,
+.post-toc .toc-list .toc-list-link.active {
   color: var(--color-primary);
+  text-decoration: none;
 }
 
 /* ── 阅读位置指示器 ── */
@@ -335,6 +336,16 @@ main:has(.post-layout),
 .related-list li {
   margin-bottom: var(--spacing-sm);
   line-height: var(--leading-snug);
+}
+
+.related-list a {
+  color: var(--color-body);
+  text-decoration: none;
+}
+
+.related-list a:hover {
+  color: var(--color-primary);
+  text-decoration: none;
 }
 
 .sidebar-empty {

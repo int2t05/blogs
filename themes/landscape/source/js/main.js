@@ -15,7 +15,7 @@ var m=location.search.match(/[?&]tag=([^&]*)/);
 if(m)filterByTag(decodeURIComponent(m[1]));
 }
 function initTOCHighlight(){
-var hs=$$('.post-body h2, .post-body h3'),ls=$$('.toc-link');
+var hs=$$('.post-body h2, .post-body h3'),ls=$$('.toc-list-link');
 var ob=new IntersectionObserver(function(e){e.forEach(function(x){if(!x.isIntersecting)return;var id=x.target.id;ls.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+id);});});},{rootMargin:'-80px 0px -80% 0px'});
 hs.forEach(function(h){ob.observe(h);});
 }
@@ -54,10 +54,10 @@ function initSearch(){
 var box=document.getElementById('search-box');
 if(!box)return;
 var timer;
-box.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){var q=box.value.trim().toLowerCase();$$('.post-card').forEach(function(card){var t=(card.querySelector('.post-card-title')||{}).textContent||'',m=!q||t.toLowerCase().indexOf(q)!==-1;card.hidden=!m;});},200);});
+box.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){var q=box.value.trim().toLowerCase();$$('.post-card').forEach(function(card){if(!q){card.hidden=false;return;}var title=(card.querySelector('.post-card-title')||{}).textContent||'';var tags=card.dataset.tags||'';var excerpt=(card.querySelector('.post-card-excerpt')||{}).textContent||'';var haystack=(title+' '+tags+' '+excerpt).toLowerCase();card.hidden=haystack.indexOf(q)===-1;});},200);});
 }
 function initCodeCopy(){
-$$('figure.highlight').forEach(function(b){var btn=document.createElement('button');btn.className='code-copy-btn';var lang=b.getAttribute('data-lang')||'Code';btn.textContent=lang;btn.setAttribute('aria-label','Copy '+lang+' code');btn.addEventListener('click',function(){var t=(b.querySelector('.code pre')||b.querySelector('pre code')||b.querySelector('pre')||{}).textContent||'';navigator.clipboard.writeText(t).then(function(){btn.textContent='Copied!';btn.classList.add('copied');setTimeout(function(){btn.textContent=lang;btn.classList.remove('copied');},1500);}).catch(function(){});});b.appendChild(btn);});
+$$('figure.highlight').forEach(function(b){var btn=document.createElement('button');btn.className='code-copy-btn';var lang=b.getAttribute('data-lang')||'Code';btn.textContent=lang;btn.setAttribute('aria-label','Copy '+lang+' code');btn.addEventListener('click',function(){var pre=(b.querySelector('.code pre')||b.querySelector('pre code')||b.querySelector('pre')||{});var t=pre.innerText||'';navigator.clipboard.writeText(t).then(function(){btn.textContent='Copied!';btn.classList.add('copied');setTimeout(function(){btn.textContent=lang;btn.classList.remove('copied');},1500);}).catch(function(){});});b.appendChild(btn);});
 }
 function isEditing(){var e=document.activeElement;return e&&(e.tagName==='INPUT'||e.tagName==='TEXTAREA');}
 function initKeyboard(){
