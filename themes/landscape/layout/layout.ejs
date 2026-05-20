@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="/css/about.css">
 </head>
 <body>
+  <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container">
       <a class="site-title" href="/"><%= config.title %></a>
@@ -46,7 +47,7 @@
     </div>
   </header>
 
-  <main class="container<% if (page.layout === 'post') { %> main--post<% } %>">
+  <main class="container<% if (page.layout === 'post') { %> main--post<% } else if (!page.layout || page.layout === 'index') { %> main--wide<% } %>">
     <%- body %>
   </main>
 
@@ -55,6 +56,22 @@
       <p>&copy; <%= date(Date.now(), 'YYYY') %> <%= config.author %>. Powered by <a href="https://hexo.io/">Hexo</a>.</p>
     </div>
   </footer>
+
+  <!-- 快捷键面板 -->
+  <div class="shortcut-panel" id="shortcut-panel" aria-hidden="true">
+    <div class="shortcut-panel-overlay"></div>
+    <div class="shortcut-panel-card">
+      <h3>Keyboard Shortcuts</h3>
+      <ul class="shortcut-list">
+        <li><kbd>j</kbd> <span>Next article / card</span></li>
+        <li><kbd>k</kbd> <span>Previous article / card</span></li>
+        <li><kbd>Enter</kbd> <span>Open selected</span></li>
+        <li><kbd>/</kbd> <span>Focus search</span></li>
+        <li><kbd>?</kbd> <span>Toggle this panel</span></li>
+        <li><kbd>Esc</kbd> <span>Close panel</span></li>
+      </ul>
+    </div>
+  </div>
 
   <script src="/js/main.js"></script>
 </body>

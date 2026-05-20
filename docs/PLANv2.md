@@ -57,7 +57,7 @@ M1 (3-4h)          M2 (2-3h)           M3 (1-2h)
 ## 4. M2 — 主页改造 + 阅读交互（P1）
 
 **验收标准：**
-- 主页顶部显示头像、作者名、简介、功能导航栏（Home/Tags/Archives/About/RSS）
+- 主页顶部显示头像、作者名、简介
 - 标题搜索框输入文字实时过滤文章卡片，清空恢复全部显示
 - 页面顶部阅读进度条随滚动更新宽度
 - 每个 `<pre>` 代码块右上角出现复制按钮，点击复制全文
@@ -70,9 +70,9 @@ M1 (3-4h)          M2 (2-3h)           M3 (1-2h)
 
 | # | 文件 | 操作 | 作用 |
 |---|------|------|------|
-| 1 | `themes/landscape/layout/index.ejs` | 修改 | 顶部插入个人信息区：头像 `<img>`、作者名 `<h2>`、简介 `<p>`，数据从 `theme.author` 读取。功能导航栏 `<nav>` 五个链接。个人信息区下方放搜索 `<input type="search">`。置顶排序：`page.posts` 按 `sticky` 优先、`date` 降序排列。 |
+| 1 | `themes/landscape/layout/index.ejs` | 修改 | 顶部插入个人信息区：头像 `<img>`、作者名 `<h2>`、简介 `<p>`，数据从 `theme.author` 读取。个人信息区下方放搜索 `<input type="search">`。置顶排序：`page.posts` 按 `sticky` 优先、`date` 降序排列。 |
 | 2 | `_config.landscape.yml` | 修改 | 新增 `author` 配置节：`name`、`avatar` 路径、`bio` 文本、`social` 链接对象（GitHub/RSS 等）。所有个人信息从此配置读取，一处修改全局生效。 |
-| 3 | `themes/landscape/source/css/base.css` | 修改 | 追加：`.author-card` 个人信息区居中卡片样式、`.author-avatar` 圆形头像、`.author-nav` 导航栏横排按钮、`.search-box` 搜索框样式、`.progress-bar` 进度条（已在 M1 加容器，此处补样式）、`.code-copy-btn` 复制按钮定位（absolute 于 `<pre>` 右上角）、`.shortcut-panel` 快捷键面板遮罩+列表样式。 |
+| 3 | `themes/landscape/source/css/base.css` | 修改 | 追加：`.author-card` 个人信息区居中卡片样式、`.author-avatar` 圆形头像、`.search-box` 搜索框样式、`.progress-bar` 进度条（已在 M1 加容器，此处补样式）、`.code-copy-btn` 复制按钮定位（absolute 于 `<pre>` 右上角）、`.shortcut-panel` 快捷键面板遮罩+列表样式。 |
 | 4 | `themes/landscape/source/js/main.js` | 修改 | 追加：搜索过滤逻辑（`keyup` + 200ms 防抖，匹配 `.post-card` 内标题 `textContent`，toggle `.hidden`）、进度条更新（`scroll` throttle 更新 `--progress-width` CSS 变量）、复制按钮（遍历 `<pre>` 注入 `<button>`，`navigator.clipboard.writeText()` + 1.5s ✓ 反馈）、键盘导航（首页 `j`/`k` 移动 `tabindex` 焦点到 `.post-card` + `Enter` 跳转 `data-permalink`；文章页 `j`/`k` 点击上一篇/下一篇链接；全局 `/` 和 `?` 快捷键；搜索框聚焦时 `document.activeElement` 检查跳过）。 |
 
 ---
@@ -149,7 +149,7 @@ npm install --save-dev \
 
 ### M2 验收
 
-- [ ] 主页顶部显示头像、作者名、简介、导航栏
+- [ ] 主页顶部显示头像、作者名、简介
 - [ ] 搜索框输入文字过滤文章卡片，清空恢复
 - [ ] 代码块右上角复制按钮，点击复制内容，显示 ✓
 - [ ] 页面顶部阅读进度条随滚动变化

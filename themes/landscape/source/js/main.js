@@ -1,235 +1,85 @@
-/**
- * 主题切换、标签筛选、TOC 高亮、阅读指示器、面板交互
- * 全部原生 JS，零依赖。总大小控制在 4KB 以内。
- */
-
-/* ═══════════════════════════════════════════════
-   主题切换
-   ═══════════════════════════════════════════════ */
-
-function toggleTheme() {
-  var current = document.documentElement.dataset.theme;
-  var next = current === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = next;
-  try { localStorage.setItem('theme', next); } catch (e) {}
-
-  var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) {
-    meta.content = next === 'dark' ? '#181a1f' : '#f4f5f7';
-  }
+var $=document.querySelector.bind(document),$$=function(s){return document.querySelectorAll(s);};
+function toggleTheme(){
+var c=document.documentElement.dataset.theme,n=c==='dark'?'light':'dark';
+document.documentElement.dataset.theme=n;
+localStorage.setItem('theme',n);
+$('meta[name="theme-color"]').content=n==='dark'?'#181a1f':'#f4f5f7';
 }
-
-/* ═══════════════════════════════════════════════
-   标签筛选（首页）
-   ═══════════════════════════════════════════════ */
-
-function filterByTag(tag) {
-  var cards = document.querySelectorAll('.post-card');
-  var buttons = document.querySelectorAll('.tag-filter-btn');
-
-  cards.forEach(function(card) {
-    if (!tag || card.dataset.tags.split(',').indexOf(tag) !== -1) {
-      card.classList.remove('hidden');
-    } else {
-      card.classList.add('hidden');
-    }
-  });
-
-  buttons.forEach(function(btn) {
-    btn.classList.toggle('active', btn.dataset.tag === tag);
-  });
-
-  var url = tag ? '/?tag=' + encodeURIComponent(tag) : '/';
-  try { history.pushState(null, '', url); } catch (e) {}
+function filterByTag(t){
+$$('.post-card').forEach(function(c){c.hidden=t&&c.dataset.tags.split(',').indexOf(t)===-1;});
+$$('.tag-filter-btn').forEach(function(b){b.classList.toggle('active',b.dataset.tag===t);});
+try{history.pushState(null,'',t?'/?tag='+encodeURIComponent(t):'/');}catch(e){}
 }
-
-function initTagFilter() {
-  var match = window.location.search.match(/[?&]tag=([^&]*)/);
-  var activeTag = match ? decodeURIComponent(match[1]) : '';
-  filterByTag(activeTag);
+function initTagFilter(){
+var m=location.search.match(/[?&]tag=([^&]*)/);
+if(m)filterByTag(decodeURIComponent(m[1]));
 }
-
-/* ═══════════════════════════════════════════════
-   TOC 高亮（IntersectionObserver 监听 h2/h3）
-   ═══════════════════════════════════════════════ */
-
-function initTOCHighlight() {
-  var headings = document.querySelectorAll('.post-body h2, .post-body h3');
-  var tocLinks = document.querySelectorAll('.toc-link');
-  if (!headings.length || !tocLinks.length) return;
-
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (!entry.isIntersecting) return;
-      var id = entry.target.id;
-      tocLinks.forEach(function(link) {
-        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
-      });
-    });
-  }, { rootMargin: '-80px 0px -80% 0px' });
-
-  headings.forEach(function(h) { observer.observe(h); });
+function initTOCHighlight(){
+var hs=$$('.post-body h2, .post-body h3'),ls=$$('.toc-link');
+var ob=new IntersectionObserver(function(e){e.forEach(function(x){if(!x.isIntersecting)return;var id=x.target.id;ls.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+id);});});},{rootMargin:'-80px 0px -80% 0px'});
+hs.forEach(function(h){ob.observe(h);});
 }
-
-/* ═══════════════════════════════════════════════
-   阅读位置指示器（单 Observer + 多 threshold）
-   ═══════════════════════════════════════════════ */
-
-function initReadingIndicator() {
-  var indicator = document.querySelector('.reading-indicator');
-  if (!indicator) return;
-
-  var body = document.querySelector('.post-body');
-  if (!body) return;
-
-  /* 将正文按 h2 分成逻辑区域 */
-  var regions = [];
-  var children = body.children;
-  var currentRegion = [];
-  for (var i = 0; i < children.length; i++) {
-    var el = children[i];
-    if (el.tagName === 'H2' && currentRegion.length) {
-      regions.push(currentRegion);
-      currentRegion = [];
-    }
-    if (el.tagName === 'P' || el.tagName === 'UL' || el.tagName === 'OL' || el.tagName === 'BLOCKQUOTE' || el.tagName === 'H3' || el.tagName === 'H2') {
-      currentRegion.push(el);
-    }
-  }
-  if (currentRegion.length) regions.push(currentRegion);
-
-  if (!regions.length) return;
-
-  var thresholds = [];
-  for (var t = 0; t <= 1; t += 0.25) { thresholds.push(t); }
-
-  var activeRegion = -1;
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      var idx = parseInt(entry.target.dataset.regionIdx, 10);
-      if (entry.isIntersecting && entry.intersectionRatio > 0.3) {
-        activeRegion = idx;
-      } else if (idx === activeRegion && !entry.isIntersecting) {
-        activeRegion = -1;
-      }
-    });
-
-    if (activeRegion >= 0 && regions[activeRegion]) {
-      var firstEl = regions[activeRegion][0];
-      var rect = firstEl.getBoundingClientRect();
-      var containerRect = body.parentElement.getBoundingClientRect();
-      var top = rect.top - containerRect.top;
-      indicator.style.transform = 'translateY(' + top + 'px)';
-      indicator.classList.add('visible');
-    } else {
-      indicator.classList.remove('visible');
-    }
-  }, { threshold: thresholds });
-
-  regions.forEach(function(region, idx) {
-    var wrapper = document.createElement('div');
-    wrapper.dataset.regionIdx = idx;
-    wrapper.style.position = 'absolute';
-    wrapper.style.top = '0';
-    wrapper.style.left = '0';
-    wrapper.style.width = '100%';
-    wrapper.style.height = '0';
-    wrapper.style.pointerEvents = 'none';
-    /* 放在 region 最后元素之后 */
-    var last = region[region.length - 1];
-    last.parentNode.insertBefore(wrapper, last.nextSibling);
-    observer.observe(wrapper);
-  });
+function initReadingIndicator(){
+var ind=$('.reading-indicator'),body=$('.post-body');
+if(!ind||!body)return;
+var hs=body.querySelectorAll('h2');
+var t;window.addEventListener('scroll',function(){
+if(t)return;
+requestAnimationFrame(function(){
+var st=window.scrollY+120,a=null;
+for(var i=hs.length-1;i>=0;i--){if(hs[i].getBoundingClientRect().top+window.scrollY<=st){a=hs[i];break;}}
+if(a){var cr=body.parentElement.getBoundingClientRect();ind.style.transform='translateY('+(a.getBoundingClientRect().top-cr.top)+'px)';ind.classList.add('visible');}
+else ind.classList.remove('visible');
+t=false;
+});
+t=true;
+},{passive:true});
 }
-
-/* ═══════════════════════════════════════════════
-   侧边浮动面板
-   ═══════════════════════════════════════════════ */
-
-function initSidebarPanels() {
-  /* 将桌面端侧边栏内容复制到移动端面板 */
-  var desktopLeft = document.querySelector('.post-sidebar-left');
-  var mobileLeft = document.getElementById('related-posts-mobile');
-  if (desktopLeft && mobileLeft) {
-    mobileLeft.innerHTML = desktopLeft.innerHTML;
-  }
-
-  var desktopRight = document.querySelector('.post-sidebar-right');
-  var mobileRight = document.getElementById('toc-mobile');
-  if (desktopRight && mobileRight) {
-    mobileRight.innerHTML = desktopRight.innerHTML;
-  }
-
-  var overlay = document.querySelector('.sidebar-overlay');
-  if (!overlay) {
-    overlay = document.createElement('div');
-    overlay.className = 'sidebar-overlay';
-    document.body.appendChild(overlay);
-  }
-
-  var panels = {
-    left: document.querySelector('.sidebar-panel-left'),
-    right: document.querySelector('.sidebar-panel-right')
-  };
-
-  var buttons = {
-    left: document.querySelector('.sidebar-float-btn-left'),
-    right: document.querySelector('.sidebar-float-btn-right')
-  };
-
-  function open(panel) {
-    panel.classList.add('open');
-    overlay.classList.add('visible');
-  }
-
-  function close(panel) {
-    panel.classList.remove('open');
-    overlay.classList.remove('visible');
-  }
-
-  function closeAll() {
-    if (panels.left) panels.left.classList.remove('open');
-    if (panels.right) panels.right.classList.remove('open');
-    overlay.classList.remove('visible');
-  }
-
-  if (buttons.left && panels.left) {
-    buttons.left.addEventListener('click', function() { open(panels.left); });
-    panels.left.querySelector('.sidebar-panel-close').addEventListener('click', function() { close(panels.left); });
-  }
-
-  if (buttons.right && panels.right) {
-    buttons.right.addEventListener('click', function() { open(panels.right); });
-    panels.right.querySelector('.sidebar-panel-close').addEventListener('click', function() { close(panels.right); });
-  }
-
-  overlay.addEventListener('click', closeAll);
+function initSidebarPanels(){
+var d=$('.post-sidebar-left'),m=document.getElementById('related-posts-mobile');
+if(d&&m)m.innerHTML=d.innerHTML;
+d=$('.post-sidebar-right'),m=document.getElementById('toc-mobile');
+if(d&&m)m.innerHTML=d.innerHTML;
+var o=document.createElement('div');o.className='sidebar-overlay';document.body.appendChild(o);
+function s(btn,panel){if(!btn||!panel)return;btn.addEventListener('click',function(){panel.classList.add('open');o.classList.add('visible');});panel.querySelector('.sidebar-panel-close').addEventListener('click',function(){panel.classList.remove('open');o.classList.remove('visible');});}
+s($('.sidebar-float-btn-left'),$('.sidebar-panel-left'));
+s($('.sidebar-float-btn-right'),$('.sidebar-panel-right'));
+o.addEventListener('click',function(){var pl=$('.sidebar-panel-left'),pr=$('.sidebar-panel-right');if(pl)pl.classList.remove('open');if(pr)pr.classList.remove('open');o.classList.remove('visible');});
 }
-
-/* ═══════════════════════════════════════════════
-   页面初始化
-   ═══════════════════════════════════════════════ */
-
-document.addEventListener('DOMContentLoaded', function() {
-  /* 主题切换 */
-  var toggleBtn = document.querySelector('.theme-toggle');
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', toggleTheme);
-  }
-
-  /* 标签筛选 */
-  var filterBar = document.querySelector('.tag-filter-bar');
-  if (filterBar) {
-    filterBar.addEventListener('click', function(e) {
-      var btn = e.target.closest('.tag-filter-btn');
-      if (!btn) return;
-      filterByTag(btn.dataset.tag);
-    });
-    initTagFilter();
-  }
-
-  /* 文章页功能 */
-  initTOCHighlight();
-  initReadingIndicator();
-  initSidebarPanels();
+function initProgressBar(){
+var bar=document.getElementById('progress-bar'),t;
+window.addEventListener('scroll',function(){if(t)return;requestAnimationFrame(function(){var h=document.documentElement.scrollHeight-window.innerHeight;if(h>0)bar.style.width=(window.scrollY/h*100)+'%';t=false;});t=true;},{passive:true});
+}
+function initSearch(){
+var box=document.getElementById('search-box');
+if(!box)return;
+var timer;
+box.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){var q=box.value.trim().toLowerCase();$$('.post-card').forEach(function(card){var t=(card.querySelector('.post-card-title')||{}).textContent||'',m=!q||t.toLowerCase().indexOf(q)!==-1;card.hidden=!m;});},200);});
+}
+function initCodeCopy(){
+$$('figure.highlight').forEach(function(b){var btn=document.createElement('button');btn.className='code-copy-btn';btn.textContent='Copy';btn.addEventListener('click',function(){var t=(b.querySelector('pre')||{}).textContent||'';navigator.clipboard.writeText(t).then(function(){btn.textContent='Copied!';btn.classList.add('copied');setTimeout(function(){btn.textContent='Copy';btn.classList.remove('copied');},1500);}).catch(function(){});});b.appendChild(btn);});
+}
+function isEditing(){var e=document.activeElement;return e&&(e.tagName==='INPUT'||e.tagName==='TEXTAREA');}
+function initKeyboard(){
+var isPost=!!$('.post-layout'),sb=document.getElementById('search-box'),panel=document.getElementById('shortcut-panel');
+document.addEventListener('keydown',function(e){
+if(isEditing()&&e.key!=='Escape')return;
+if(e.key==='?'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();if(panel){panel.classList.toggle('open');panel.setAttribute('aria-hidden',!panel.classList.contains('open'));}return;}
+if(e.key==='Escape'&&panel&&panel.classList.contains('open')){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');return;}
+if(e.key==='/'&&!e.ctrlKey&&!e.metaKey){if(sb){e.preventDefault();sb.focus();}return;}
+if(isPost){var prev=$('.post-nav a[href]:first-of-type'),next=$('.post-nav span:last-of-type a[href]');if(e.key==='j'&&next){e.preventDefault();next.click();}else if(e.key==='k'&&prev){e.preventDefault();prev.click();}return;}
+var cards=Array.from($$('.post-card:not([hidden])'));
+if(!cards.length)return;
+var idx=cards.indexOf(document.activeElement);
+if(e.key==='j'||e.key==='k'){e.preventDefault();var dir=e.key==='j'?1:-1,ni=idx===-1?0:(idx+dir+cards.length)%cards.length;cards.forEach(function(c){c.classList.remove('focused');});cards[ni].focus();cards[ni].classList.add('focused');}
+else if(e.key==='Enter'&&idx>=0){e.preventDefault();var u=cards[idx].dataset.permalink;if(u)location.href=u;}
+});
+var o=panel&&panel.querySelector('.shortcut-panel-overlay');
+if(o)o.addEventListener('click',function(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');});
+}
+document.addEventListener('DOMContentLoaded',function(){
+var tb=$('.theme-toggle');if(tb)tb.addEventListener('click',toggleTheme);
+var fb=$('.tag-filter-bar, .tag-filter-sidebar');
+if(fb){fb.addEventListener('click',function(e){var btn=e.target.closest('.tag-filter-btn');if(btn)filterByTag(btn.dataset.tag);});initTagFilter();}
+initTOCHighlight();initReadingIndicator();initSidebarPanels();initCodeCopy();initProgressBar();initSearch();initKeyboard();
 });

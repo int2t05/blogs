@@ -180,7 +180,6 @@ html[data-theme="dark"] {
 | 2 | **相关文章推荐** | 手写 | 纯 EJS 模板匹配标签交集排序，放在文章页左侧或底部 |
 | 3 | **左右侧边栏布局** | 手写 | CSS Grid 三列布局：侧边栏 240px / 正文 720px / 侧边栏 240px，`< 1200px` 自动隐藏 |
 | 4 | **主页个人信息区** | 手写 | 头像 + 标语 + 社交链接，`_config.landscape.yml` 配置数据源 |
-| 5 | **主页功能导航栏** | 手写 | 横向图标按钮：Home / Tags / Archives / About / RSS，在个人信息区下方 |
 | 6 | **标题搜索** | 手写 | `<input>` + EJS 注入 `data-title` 属性的帖子列表，`keyup` 过滤，< 1KB JS |
 | 7 | **Tags 页面完善** | 手写 | 创建 `tag.ejs` 模板，生成 `/tags/` 和 `/tags/<name>/` 页面 |
 | 8 | **视觉风格切换** | 手写 | 更新 `variables.css` 色板 + 字体栈 |
@@ -394,13 +393,6 @@ author:
   <img class="author-avatar" src="<%= theme.author.avatar %>" alt="<%= theme.author.name %>">
   <h2 class="author-name"><%= theme.author.name %></h2>
   <p class="author-bio"><%= theme.author.bio %></p>
-  <nav class="author-nav">
-    <a href="/">Home</a>
-    <a href="/tags/">Tags</a>
-    <a href="/archives/">Archives</a>
-    <a href="/about/">About</a>
-    <a href="/atom.xml">RSS</a>
-  </nav>
 </div>
 ```
 
@@ -560,7 +552,7 @@ hexo-filter-nofollow        # 外链 nofollow
 └──  6. 文章阅读位置指示器（IntersectionObserver，< 300B）
 
 阶段 2 — 主页 + 交互 (2-3h)
-├──  7. 主页个人信息区 + 功能导航栏
+├──  7. 主页个人信息区
 ├──  8. 标题搜索（< 1KB JS）
 ├──  9. 阅读时间（hexo-wordcount）
 ├── 10. 阅读进度条（scroll 事件，~300B）

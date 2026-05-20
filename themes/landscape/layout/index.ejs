@@ -1,45 +1,96 @@
-<!-- Tag filter bar — built from site.tags -->
-<div class="tag-filter-bar">
-  <button class="tag-filter-btn active" data-tag="">All</button>
-  <% site.tags.each(function(tag){ %>
-    <button class="tag-filter-btn" data-tag="<%= tag.name %>"><%= tag.name %></button>
-  <% }); %>
-</div>
+<!-- Author card -->
+<% if (theme.author) { %>
+<section class="author-card">
+  <% if (theme.author.avatar) { %>
+    <img class="author-avatar" src="<%= theme.author.avatar %>" alt="<%= theme.author.name %>" width="72" height="72">
+  <% } %>
+  <h2 class="author-name"><%= theme.author.name %></h2>
+  <% if (theme.author.bio) { %>
+    <p class="author-bio"><%= theme.author.bio %></p>
+  <% } %>
+</section>
 
-<!-- Post cards -->
-<% page.posts.each(function(post){ %>
-  <article class="post-card"
-           data-tags="<%= post.tags.map(t => t.name).join(',') %>"
-           data-permalink="<%= url_for(post.path) %>">
-    <h2 class="post-card-title">
-      <a href="<%= url_for(post.path) %>"><%= post.title %></a>
-    </h2>
-    <time class="post-card-date" datetime="<%= date(post.date, 'YYYY-MM-DD') %>">
-      <%= date(post.date, 'YYYY-MM-DD') %>
-    </time>
-    <% if (post.excerpt) { %>
-      <p class="post-card-excerpt"><%= post.excerpt %></p>
+<div class="author-social">
+  <%
+    var icons = { GitHub: '&#x25C6;', Email: '&#x2709;', RSS: '&#x21BB;' };
+    if (theme.social) {
+      for (var label in theme.social) {
+        var url = theme.social[label];
+        var display = url.replace('https://', '').replace('mailto:', '');
+  %>
+      <a class="social-link" href="<%= url %>">
+        <span class="social-icon"><%- icons[label] || '&#x25CF;' %></span>
+        <span><%= display %></span>
+      </a>
+  <%  }
+    } %>
+  <a class="social-link" href="/atom.xml">
+    <span class="social-icon"><%- icons.RSS %></span>
+    <span>/atom.xml</span>
+  </a>
+</div>
+<% } %>
+
+<!-- 两栏主体：左博客列表 / 右侧边栏 -->
+<div class="home-layout">
+
+  <!-- 左栏：博客列表 -->
+  <div class="home-posts">
+
+    <!-- Post cards -->
+    <% page.posts.each(function(post){ %>
+      <article class="post-card"
+               data-tags="<%= post.tags.map(t => t.name).join(',') %>"
+               data-permalink="<%= url_for(post.path) %>"
+               tabindex="0">
+        <h2 class="post-card-title">
+          <a href="<%= url_for(post.path) %>"><%= post.title %></a>
+        </h2>
+        <time class="post-card-date" datetime="<%= date(post.date, 'YYYY-MM-DD') %>">
+          <%= date(post.date, 'YYYY-MM-DD') %>
+        </time>
+        <% if (post.excerpt) { %>
+          <p class="post-card-excerpt"><%= post.excerpt %></p>
+        <% } %>
+        <div class="post-card-tags">
+          <% post.tags.each(function(tag){ %>
+            <a class="tag-badge" href="/?tag=<%= encodeURIComponent(tag.name) %>"><%= tag.name %></a>
+          <% }); %>
+        </div>
+      </article>
+    <% }); %>
+
+    <!-- Pagination -->
+    <% if (page.prev || page.next) { %>
+    <nav class="pagination">
+      <span>
+        <% if (page.prev) { %>
+          <a href="<%= url_for(page.prev_link) %>">← Newer</a>
+        <% } %>
+      </span>
+      <span>
+        <% if (page.next) { %>
+          <a href="<%= url_for(page.next_link) %>">Older →</a>
+        <% } %>
+      </span>
+    </nav>
     <% } %>
-    <div class="post-card-tags">
-      <% post.tags.each(function(tag){ %>
-        <a class="tag-badge" href="/?tag=<%= encodeURIComponent(tag.name) %>"><%= tag.name %></a>
+
+  </div>
+
+  <!-- 右栏：快速检索 -->
+  <aside class="home-sidebar">
+    <!-- Search box -->
+    <input type="search" class="search-box" id="search-box" placeholder="Search articles..." aria-label="Search articles">
+
+    <!-- Tag filter -->
+    <h4 class="sidebar-heading">Tags</h4>
+    <div class="tag-filter-sidebar" id="tag-filter-sidebar">
+      <button class="tag-filter-btn active" data-tag="">All</button>
+      <% site.tags.each(function(tag){ %>
+        <button class="tag-filter-btn" data-tag="<%= tag.name %>"><%= tag.name %><span class="tag-count"><%= tag.posts.length %></span></button>
       <% }); %>
     </div>
-  </article>
-<% }); %>
+  </aside>
 
-<!-- Pagination -->
-<% if (page.prev || page.next) { %>
-<nav class="pagination">
-  <span>
-    <% if (page.prev) { %>
-      <a href="<%= url_for(page.prev_link) %>">← Newer</a>
-    <% } %>
-  </span>
-  <span>
-    <% if (page.next) { %>
-      <a href="<%= url_for(page.next_link) %>">Older →</a>
-    <% } %>
-  </span>
-</nav>
-<% } %>
+</div>

@@ -1,11 +1,12 @@
 # Theme override configuration
 # Overrides settings from themes/landscape/_config.yml
 
-# Navigation menu items
+# Navigation menu items (displayed in site header)
 menu:
   Home: /
-  About: /about/
   Tags: /tags/
+  Archives: /archives/
+  About: /about/
 
 # Footer text (supports HTML)
 footer: ''
@@ -13,8 +14,14 @@ footer: ''
 # Post excerpt length (auto-truncate after N characters, 0 = unlimited)
 excerpt_length: 200
 
-# Social links (optional, displayed in footer or about page)
+# Author info (displayed in homepage hero card)
+# avatar 支持本地路径或图床 URL，无需将图片放入项目
+author:
+  name: int2t
+  avatar: https://s3.uuu.ovh/2026/05/20/vkm97FVI.jpg
+  bio: 个人技术博客 — 记录思考、笔记与实验
+
+# Social links (displayed below author card on homepage)
 social:
-  GitHub: https://github.com
-  # Twitter: https://twitter.com
-  # Email: mailto:example@example.com
+  GitHub: https://github.com/int2t05
+  Email: mailto:2103859514@qq.com

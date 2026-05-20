@@ -71,6 +71,7 @@
 /* ── 代码块（Hexo highlight.js 输出） ── */
 /* 深色表面 + 水平滚动，永不分行 */
 .post-body figure.highlight {
+  position: relative; /* 为 .code-copy-btn 提供定位上下文 */
   margin: var(--spacing-lg) 0;
   border-radius: var(--rounded-md);
   overflow-x: auto;
