@@ -156,26 +156,27 @@ html[data-theme="dark"] .theme-toggle-dark  { display: inline; }
 
 @media (max-width: 768px) {
   .site-header .container {
-    padding-top: var(--spacing-md);
-    padding-bottom: var(--spacing-md);
+    padding-top: var(--spacing-sm);
+    padding-bottom: var(--spacing-sm);
   }
 
   .site-title {
-    font-size: 20px;
+    font-size: 17px;
   }
 
   .site-nav {
-    gap: var(--spacing-md);
+    gap: var(--spacing-sm);
   }
 
   .site-nav a {
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 0;
   }
 
   .theme-toggle {
-    width: 32px;
-    height: 32px;
-    font-size: 14px;
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+    flex-shrink: 0;
   }
 }

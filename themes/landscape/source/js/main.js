@@ -80,8 +80,15 @@ if(o)o.addEventListener('click',function(){panel.classList.remove('open');panel.
 function initHeaderFold(){
 var foldBtn=$('.header-fold-btn'),expandTab=$('.header-expand-tab'),header=$('.site-header');
 if(!foldBtn||!header)return;
-foldBtn.addEventListener('click',function(){header.classList.add('folded');});
-if(expandTab)expandTab.addEventListener('click',function(){header.classList.remove('folded');});
+/* 恢复折叠状态（禁用过渡避免刷新动画） */
+try{if(localStorage.getItem('headerFolded')){
+header.style.transition='none';
+header.classList.add('folded');
+header.offsetHeight; /* 强制重排，立即应用折叠态 */
+header.style.transition='';
+}}catch(e){}
+foldBtn.addEventListener('click',function(){header.classList.add('folded');try{localStorage.setItem('headerFolded','1');}catch(e){}});
+if(expandTab)expandTab.addEventListener('click',function(){header.classList.remove('folded');try{localStorage.removeItem('headerFolded');}catch(e){}});
 }
 document.addEventListener('DOMContentLoaded',function(){
 var tb=$('.theme-toggle');if(tb)tb.addEventListener('click',toggleTheme);

@@ -856,15 +856,15 @@ figure.highlight:hover .code-copy-btn,
 /* Mobile: header shrink, 44px touch, tighter spacing */
 
 @media (max-width: 768px) {
-  /* 减小 header 高度 */
+  /* 减小 header 高度，不换行 */
   .site-header .container {
-    flex-wrap: wrap;
-    padding: var(--spacing-sm) var(--spacing-md);
-    gap: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    gap: var(--spacing-xs);
   }
 
   .site-title {
-    font-size: 18px;
+    font-size: 17px;
+    flex-shrink: 0;
   }
 
   /* 导航横排可滚动 */
@@ -872,8 +872,7 @@ figure.highlight:hover .code-copy-btn,
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    gap: var(--spacing-xs);
-    padding-bottom: var(--spacing-xs);
+    gap: 2px;
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
@@ -883,10 +882,10 @@ figure.highlight:hover .code-copy-btn,
   }
 
   .site-nav a {
-    padding: 6px 14px;
-    font-size: 13px;
+    padding: 4px 10px;
+    font-size: 11px;
     white-space: nowrap;
-    min-height: 44px; /* 触摸目标 */
+    min-height: 36px;
     display: flex;
     align-items: center;
   }
