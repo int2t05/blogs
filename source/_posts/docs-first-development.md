@@ -2,6 +2,7 @@
 title: 文档先行
 date: 2026-05-20
 tags:
+  - blog
   - workflow
   - project
 categories: tech

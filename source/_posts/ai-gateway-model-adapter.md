@@ -2,6 +2,7 @@
 title: 模型适配层
 date: 2026-05-07
 tags:
+  - blog
   - ai
   - api
 categories: tech
