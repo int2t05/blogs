@@ -7,6 +7,7 @@ $('meta[name="theme-color"]').content=n==='dark'?'#181a1f':'#f4f5f7';
 }
 function filterByTag(t){
 $$('.post-card').forEach(function(c){c.hidden=t&&c.dataset.tags.split(',').indexOf(t)===-1;});
+$$('.archive-item').forEach(function(c){c.hidden=t&&c.dataset.tags.split(',').indexOf(t)===-1;});
 $$('.tag-filter-btn').forEach(function(b){b.classList.toggle('active',b.dataset.tag===t);});
 try{history.pushState(null,'',t?'/?tag='+encodeURIComponent(t):'/');}catch(e){}
 }

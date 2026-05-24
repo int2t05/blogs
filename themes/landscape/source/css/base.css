@@ -853,6 +853,14 @@ figure.highlight:hover .code-copy-btn,
   text-decoration: underline;
 }
 
+.archive-item.hidden {
+  display: none;
+}
+
+.archive-filter-bar {
+  margin-bottom: var(--spacing-xl);
+}
+
 /* Mobile: header shrink, 44px touch, tighter spacing */
 
 @media (max-width: 768px) {
