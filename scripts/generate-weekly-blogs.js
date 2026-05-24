@@ -105,6 +105,7 @@ title: <标题>
 date: ${todayStr()}
 tags:
   - news
+  - 等等你认为可以加上的tag...
 categories: tech
 excerpt: <一句话摘要，吸引读者>
 ---
@@ -134,6 +135,7 @@ title: <标题>
 date: ${todayStr()}
 tags:
   - github
+  - 等等你认为可以加上的tag...
 categories: tech
 excerpt: <一句话摘要，吸引读者>
 ---

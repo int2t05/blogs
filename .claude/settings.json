@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:thysrael.github.io)",
+      "WebFetch(domain:int2t05.github.io)",
+      "mcp__firecrawl-mcp__firecrawl_scrape"
+    ]
+  }
+}
