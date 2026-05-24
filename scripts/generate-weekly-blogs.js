@@ -266,4 +266,5 @@ async function main() {
   console.log('\n=== Done ===');
 }
 
-main();
+// Only run when executed directly, not when loaded as a Hexo plugin
+if (require.main === module) main();
