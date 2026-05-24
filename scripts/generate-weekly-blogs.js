@@ -109,7 +109,7 @@ categories: tech
 excerpt: <一句话摘要，吸引读者>
 ---
 
-注意：frontmatter 中的 tags 必须包含 news。正文用 markdown 写，二级标题用 ##。`;
+注意：frontmatter 中的 tags 必须包含 news。正文用 markdown 写。**重要：frontmatter 已包含标题，正文不要重复写一级标题 #，直接从引言或第一段开始写。** 二级标题用 ##。`;
     }
   },
   github: {
@@ -138,7 +138,7 @@ categories: tech
 excerpt: <一句话摘要，吸引读者>
 ---
 
-注意：frontmatter 中的 tags 必须包含 github。正文用 markdown 写，二级标题用 ##。`;
+注意：frontmatter 中的 tags 必须包含 github。正文用 markdown 写。**重要：frontmatter 已包含标题，正文不要重复写一级标题 #，直接从引言或第一段开始写。** 二级标题用 ##。`;
     }
   }
 };
