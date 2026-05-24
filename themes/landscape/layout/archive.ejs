@@ -13,7 +13,7 @@ var curYear = '', curMonth = '';
 posts.each(function(post){
   var y = date(post.date, 'YYYY');
   var m = date(post.date, 'MM');
-  var tagNames = post.tags.map(function(t){ return t.name; }).join(',');
+  var tags = []; post.tags.each(function(t){ tags.push(t.name); }); var tagNames = tags.join(',');
   if (y !== curYear) {
     curYear = y;
     curMonth = '';

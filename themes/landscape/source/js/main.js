@@ -9,7 +9,7 @@ function filterByTag(t){
 $$('.post-card').forEach(function(c){c.hidden=t&&c.dataset.tags.split(',').indexOf(t)===-1;});
 $$('.archive-item').forEach(function(c){c.hidden=t&&c.dataset.tags.split(',').indexOf(t)===-1;});
 $$('.tag-filter-btn').forEach(function(b){b.classList.toggle('active',b.dataset.tag===t);});
-try{history.pushState(null,'',t?'/?tag='+encodeURIComponent(t):'/');}catch(e){}
+try{history.pushState(null,'',location.pathname+(t?'?tag='+encodeURIComponent(t):''));}catch(e){}
 }
 function initTagFilter(){
 var m=location.search.match(/[?&]tag=([^&]*)/);
