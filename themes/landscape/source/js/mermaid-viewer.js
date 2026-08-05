@@ -35,7 +35,9 @@
     const target = viewer.querySelector('.mermaid-content');
     if (!source || !target || viewer.dataset.rendered) return;
     viewer.dataset.rendered = '1';
-    loadMermaid().then((mermaid) => {
+    loadMermaid().then((mod) => {
+      // v11 的 mermaid.esm.min.mjs 只 export default，命名空间需解构
+      const mermaid = mod.default || mod;
       mermaid.initialize({ startOnLoad: false, theme: currentTheme() });
       const id = 'mermaid-' + Math.random().toString(36).slice(2, 8);
       return mermaid.render(id, source.textContent);
