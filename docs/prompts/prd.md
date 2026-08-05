@@ -13,6 +13,6 @@
 整个代码架构尽量架构模块化 可重构性 考虑之后的需求添加
 
 # 前端要求
-参考claude设计D:\Projects\blogs\docs\ui.md
+参考claude设计docs/ui.md
 有深浅样式切换
 性能要求要极致

@@ -4,7 +4,7 @@
 
 # 任务描述
 本项目是一个个人博客 我需要开发一个github工作流 完成的任务如下：
-目标：在每周日生成两篇博客md在github远程仓库下 ，博客格式参考C:\Users\int2t\Desktop\Projects\Personal\blogs\source\_posts下
+目标：在每周日生成两篇博客md在github远程仓库下 ，博客格式参考本项目 source/_posts 下
 
 1.一篇是ai新闻总结 
 关于最新一周ai新闻的总结和提炼 要求包括技术思考 不要泛泛而谈 要给出源新闻链接

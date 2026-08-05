@@ -41,6 +41,27 @@ sticky: true   # 置顶（可选）
 ![](https://your-image-host/example.jpg)
 ```
 
+### 高级语法
+
+```markdown
+<!-- Mermaid 图表：自动渲染，支持拖拽/缩放/全屏 -->
+```mermaid
+flowchart TD
+    A[开始] --> B{判断}
+    B -->|是| C[处理]
+    B -->|否| D[跳过]
+```
+<!-- 数学公式：行内与块级 -->
+行内公式 $E = mc^2$，块级公式：
+$$ \int_0^1 x^2 dx = \frac{1}{3} $$
+<!-- 告警块 -->
+> [!NOTE] 普通提示
+> [!WARNING] 注意警告
+<!-- 任务列表 -->
+- [x] 已完成
+- [ ] 待办
+```
+
 ## 自定义主题
 
 主题位于 `themes/landscape/`，基于 Hexo 默认 landscape 深度定制。
@@ -92,7 +113,13 @@ social:
 │       │   ├── post-detail.css  # 文章排版 + 代码块 + 表格
 │       │   └── about.css        # 关于页面
 │       └── js/
-│           └── main.js          # 所有交互逻辑（< 6KB）
+│           ├── main.js          # 基础交互（主题/标签/TOC/进度条/复制/键盘/图片放大）
+│           ├── search-core.js   # 搜索匹配纯函数（node 可单测）
+│           ├── search.js        # header 全站搜索 + 下拉面板
+│           ├── mermaid-viewer.js# 图表渲染 + 拖拽/缩放/全屏（按需加载）
+│           └── katex-render.js  # 数学公式渲染（按需加载）
+├── scripts/                     # 构建期脚本（搜索索引/内容增强/vendor 复制）
+├── tests/                       # 算法与内容增强单测（node --test）
 ├── _config.yml
 ├── _config.landscape.yml
 └── package.json
@@ -109,19 +136,24 @@ social:
 
 ## 特性
 
+- **全站搜索** — header 搜索框，标题/标签/摘要多关键词 AND 匹配，命中高亮，键盘导航
+- **Mermaid 图表** — 代码块自动渲染，拖拽平移、滚轮缩放（0.25x–4x）、全屏，按需加载
+- **数学公式** — 行内 `$…$` 与块级 `$$…$$`，KaTeX 渲染，按需加载
+- **任务列表** — `- [ ]` / `- [x]` 可点击勾选（纯前端展示）
+- **告警块** — GitHub 风格 `> [!NOTE]` / `[!TIP]` / `[!WARNING]` / `[!DANGER]`
+- **图片点击放大** — 全屏遮罩查看，放大后可拖拽/缩放
 - **RSS 订阅** — `/atom.xml`，支持任意 RSS 阅读器
 - **靛蓝色板** — 石板冷灰底色 + 靛蓝点缀，浅色/深色模式
 - **三列文章布局** — 左相关文章 / 中正文 / 右 TOC 大纲，宽屏自适应
 - **TOC 高亮** — IntersectionObserver 跟踪当前阅读位置
 - **相关文章** — 标签交集计分排序
 - **作者卡片** — 头像 + 简介 + 社交链接，数据驱动
-- **搜索** — 实时过滤文章卡片，200ms 防抖
 - **阅读进度条** — 页面顶部 2px 色条
 - **代码复制** — 代码块右上角一键复制
 - **键盘导航** — `j`/`k` 浏览文章，`/` 搜索，`?` 快捷键面板
 - **移动端** — 浮动面板、横滚导航、44px 触摸目标
 - **SEO** — Open Graph、Twitter Card、canonical URL
-- **纯静态** — 零前端框架，JS < 6KB
+- **纯静态** — 零前端框架，基础 JS < 12KB，图表/公式库按需加载
 - **无障碍** — 语义 HTML、prefers-reduced-motion、键盘可操作
 
 ## RSS 订阅
@@ -162,15 +194,18 @@ git push
 
 ## 设计文档
 
-- [PRDv2](docs/PRDv2.md) — 产品需求规格
-- [PLANv2](docs/PLANv2.md) — 实施计划（M1–M3）
+- [PRD](docs/PRD.md) — 产品需求规格（完整，含搜索与 MD 展示增强）
+- [PLAN](docs/PLAN.md) — 实施计划（两轮里程碑全部完成）
+- [TECH](docs/TECH.md) — 技术架构
 - [RESEARCH](docs/RESEARCH.md) — 技术调研
 
 ## 性能目标
 
 | 指标 | 目标 | 现状 |
 |------|------|------|
-| JS 大小 | < 6KB | 6.0KB |
-| CSS 大小 | < 20KB | 18.9KB (base.css) |
-| 运行时依赖 | 0 | 0 |
-| 插件数量 | 4 | 4 |
+| 基础 JS（可读代码，不压缩） | < 25KB | ~23KB（main + search-core + search） |
+| CSS 大小 | < 50KB | ~46KB |
+| 页面基础大小 | < 150KB | ✓ |
+| mermaid / KaTeX | 按需加载 | 仅含图表/公式页面、进入视口才下载 |
+| 运行时框架依赖 | 0 | 0 |
+| 构建期 npm 插件 | 4 | 4 |
