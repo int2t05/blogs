@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="/css/post-list.css">
   <link rel="stylesheet" href="/css/post-detail.css">
   <link rel="stylesheet" href="/css/about.css">
+  <% if (page.hasMath) { %><link rel="stylesheet" href="/js/vendor/katex/katex.min.css"><% } %>
 </head>
 <body>
   <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
@@ -48,6 +49,17 @@
           <% } %>
         </ul>
       </nav>
+
+      <!-- 全站搜索：下拉面板由 search.js 渲染 -->
+      <div class="header-search">
+        <input type="search" class="search-box" id="header-search-input"
+               placeholder="Search…" aria-label="Search site">
+        <div class="search-panel" id="search-panel" hidden>
+          <ul class="search-result-list" id="search-result-list"></ul>
+          <p class="search-result-empty" id="search-result-empty" hidden></p>
+        </div>
+      </div>
+
       <button class="theme-toggle" aria-label="Toggle theme">
         <span class="theme-toggle-icon theme-toggle-light" aria-hidden="true">&#x263E;</span>
         <span class="theme-toggle-icon theme-toggle-dark" aria-hidden="true">&#x2600;</span>
@@ -83,6 +95,15 @@
     </div>
   </div>
 
+  <script src="/js/search-core.js"></script>
+  <script src="/js/search.js"></script>
   <script src="/js/main.js"></script>
+  <% if (page.hasMermaid) { %>
+  <script src="/js/mermaid-viewer.js"></script>
+  <% } %>
+  <% if (page.hasMath) { %>
+  <script src="/js/vendor/katex/katex.min.js"></script>
+  <script src="/js/katex-render.js"></script>
+  <% } %>
 </body>
 </html>
