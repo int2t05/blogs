@@ -15,6 +15,10 @@
   --color-muted:             #727784;
   --color-hairline:          #dfe1e6;
 
+  /* ── 前景文字色（按钮/强调面上的字） ── */
+  --color-on-primary:        #ffffff;
+  --color-on-dark:           #eceef2;
+
   /* ── 代码块表面（浅灰底 + 深墨色文字） ── */
   --color-surface-code:      #eff0f3;
   --color-code-text:         #3b3e48;
@@ -68,6 +72,11 @@ html[data-theme="dark"] {
   --color-body:              #b0b3bc;
   --color-muted:             #858994;
   --color-hairline:          #2c2e36;
+
+  /* ── 前景文字色：深色模式主色变浅，按钮文字须反转为深墨色保对比 ── */
+  --color-on-primary:        #1a1c20;
+  --color-on-dark:           #eceef2;
+
   --color-surface-code:      #1c1e23;
   --color-code-text:         #cdd2db;
 }
