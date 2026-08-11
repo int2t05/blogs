@@ -1,5 +1,5 @@
-// Inject data-lang attribute into <figure class="highlight LANG"> so the
-// copy button can display the language name (JS, Bash, etc.).
+/* 给 <figure class="highlight LANG"> 注入 data-lang 属性，
+ * 供代码块复制按钮显示语言名（JS、Bash 等）。 */
 var LABEL = {
   javascript:'JS', js:'JS', typescript:'TS', ts:'TS',
   bash:'Bash', shell:'Shell', sh:'Shell', zsh:'Zsh',

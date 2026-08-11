@@ -1,6 +1,6 @@
-// Strip <html><head></head><body> wrapper from post.content.
-// Browsers tolerate nested <html> in rendered pages, but RSS readers
-// (Feedly, etc.) reject full HTML docs inside <content> elements.
+/* 剥离 post.content 外层的 <html><head></head><body> 包裹。
+ * 浏览器能容忍嵌套 <html>，但 RSS 阅读器（Feedly 等）会拒绝
+ * <content> 内的完整 HTML 文档。 */
 hexo.extend.filter.register('after_post_render', function(data) {
   const prefix = '<html><head></head><body>';
   const suffix = '</body></html>';

@@ -1,12 +1,12 @@
-// Weekly blog post generator.
-// Fetches daily summary pages from the past 7 days for both sources,
-// then calls OpenAI-compatible API to produce two blog posts in Hexo format.
-//
-// Required env:
-//   OPENAI_API_KEY  - API key for the LLM service
-// Optional env:
-//   OPENAI_BASE_URL - API base URL (default: https://api.openai.com/v1)
-//   OPENAI_MODEL    - Model name (default: gpt-4o)
+/* 周报文章生成器。
+ * 抓取过去 7 天两个来源的每日摘要页，调用 OpenAI 兼容 API 生成
+ * 两篇 Hexo 格式博客文章。
+ *
+ * 必需环境变量：
+ *   OPENAI_API_KEY  - LLM 服务 API 密钥
+ * 可选环境变量：
+ *   OPENAI_BASE_URL - API 基址（默认 https://api.deepseek.com）
+ *   OPENAI_MODEL    - 模型名（默认 deepseek-chat） */
 
 const fs = require('fs');
 const path = require('path');
