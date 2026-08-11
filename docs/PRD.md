@@ -76,9 +76,10 @@
 ### 3.1 主页 (`/`)
 
 - 作者卡片：头像 + 作者名 + 简介 + 社交链接，数据来自 `_config.landscape.yml`
-- 标签筛选栏（侧边栏 + 归档页），点击过滤文章卡片，状态写入 URL `?tag=`
-- 文章卡片列表：标题/日期/标签/摘要
-- 置顶排序（frontmatter `sticky: true`）
+- 单列紧凑卡片列表（标题/日期+标签同行/2 行摘要截断），`max-width 720px`
+- 顶部标签筛选栏：点击过滤文章，**过滤先于分页在数据层发生**（复用 `search.json`，`list-core.js` 纯函数）；状态写入 URL `?tag=&page=`
+- 数字分页（`‹ 1 2 … 7 ›`）：无刷新切换，`pushState`/`popstate` 管理历史；无 JS 时服务端渲染首屏 + 静态 `‹ ›` 兜底
+- 服务端首屏兜底：Hexo 渲染第 1 页保证 SEO 与无 JS 可用，`list.js` 加载后接管
 - 键盘导航：`j`/`k` 移动焦点，`Enter` 打开
 
 ### 3.2 文章页 (`/:year/:month/:day/:title/`)
@@ -108,7 +109,7 @@
 
 ### 3.4 归档页面 (`/archives/`)
 
-按年/月分组展示全部文章 + 标签过滤栏。
+按年/月分组展示全部文章 + 标签过滤栏。标签栏从 `site.tags` 动态生成（非硬编码），过滤后隐藏空年/月标题。
 
 ### 3.5 关于页面 (`/about/`) / 404 页面
 
@@ -126,6 +127,7 @@
 - **行为：** 输入 200ms 防抖，索引首拉后内存缓存；下拉面板展示 标题+日期+标签+摘要，命中词 `<mark>` 高亮（先转义防 XSS）
 - **键盘：** ↑/↓ 导航、Enter 打开、Esc 关闭；输入框聚焦时全局快捷键禁用
 - **实现：** 算法为纯函数（`search-core.js`，node 可单测）；UI 为 `search.js`
+- **共享数据源：** `search.json` 同时供全站搜索（§4.1）与首页列表（§3.1）使用，单一索引零冗余。
 
 ### 4.2 Mermaid 图表
 
@@ -212,6 +214,8 @@
 │       ├── css/                 # variables/base/header/post-list/post-detail/about
 │       └── js/
 │           ├── main.js          # 基础交互 + panzoom 工具 + 图片放大 + 任务列表
+│           ├── list-core.js     # 列表过滤/分页纯函数（node 可单测）
+│           ├── list.js          # 首页列表渲染 + history（按需，仅首页加载）
 │           ├── search-core.js   # 搜索匹配纯函数（node 可单测）
 │           ├── search.js        # header 全站搜索 + 下拉面板
 │           ├── mermaid-viewer.js# 图表渲染 + 拖拽/缩放/全屏（按需）
