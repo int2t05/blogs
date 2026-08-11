@@ -3,7 +3,7 @@ title: 模型适配层
 date: 2026-05-07
 tags:
   - blog
-  - ai
+  - AI
   - api
 categories: tech
 excerpt: 统一 AI 网关不能只靠参数透传。真正稳定的做法，是把每个模型的能力和参数边界写清楚。

@@ -4,7 +4,7 @@ date: 2026-07-05
 tags:
   - github
   - AI
-  - Agent
+  - agent
   - 标准化
   - 开源趋势
   - 工具链

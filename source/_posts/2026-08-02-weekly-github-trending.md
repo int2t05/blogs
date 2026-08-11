@@ -4,8 +4,8 @@ date: 2026-08-02
 tags:
   - github
   - AI
-  - Agent
-  - 开源
+  - agent
+  - open-source
   - 工程化
 categories: tech
 excerpt: 本周 AI 代理不再只是玩具，开发者正用技能、记忆、治理和统一接口把它推向生产级基础设施，一场工程化浪潮正在 GitHub 上演。

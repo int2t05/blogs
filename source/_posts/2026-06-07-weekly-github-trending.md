@@ -7,7 +7,7 @@ tags:
   - 记忆引擎
   - 自进化
   - Token压缩
-  - 开源
+  - open-source
 categories: tech
 excerpt: "本周 GitHub Trending 显示 AI 代理生态全面爆发。自进化代理 Hermes、Token 压缩工具 Headroom、本地记忆系统 MemPalace 等领跑。AI 正从单点工具走向可延续、可自优化的智能基础设施。"
 ---

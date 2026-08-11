@@ -3,12 +3,11 @@ title: AI周报：大模型时代的隐秘战争：从Claude隐写标记到华�
 date: 2026-07-05
 tags:
   - news
-  - AI安全
-  - 大模型
-  - 芯片
-  - 半导体
-  - 蒸馏攻击
-  - 量化
+  - AI safety
+  - LLM
+  - semiconductor
+  - distillation attack
+  - quantization
   - 隐私
 categories: tech
 excerpt: "Anthropic 在 Claude Code 中嵌入隐写标记，并指控阿里发动大规模蒸馏攻击；华为提出“韬定律”，韩国斥资 800 万亿韩元扩建内存产能。本周安全攻防与产业自主同时升温。"

@@ -107,7 +107,8 @@
     void list.offsetWidth; // 重启动画
     list.classList.add('fade-in');
 
-    if (bar) bar.innerHTML = barHTML(tag, ListCore.collectTags(allPosts));
+    // 标签栏限 top 12：与 archive.ejs 一致，长尾单篇标签不进筛选栏
+    if (bar) bar.innerHTML = barHTML(tag, ListCore.collectTags(allPosts).slice(0, 12));
     if (pager) pager.innerHTML = pagerHTML(page, pag.total, tag);
   }
 

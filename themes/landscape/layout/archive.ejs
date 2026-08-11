@@ -1,8 +1,15 @@
 <h1 class="page-title">Archives</h1>
 
+<%
+  /* 标签栏限 top 12：按文章数降序（同数按名字升序），与 list.js collectTags 排序一致。
+   * 长尾单篇标签不进筛选栏——文章仍在 All 下列出，且 /tags/ 页全量可见。 */
+  var topTags = site.tags.toArray().sort(function(a, b){
+    return b.posts.length - a.posts.length || a.name.localeCompare(b.name);
+  }).slice(0, 12);
+%>
 <div class="tag-filter-bar archive-filter-bar">
   <button class="tag-filter-btn active" data-tag="">All</button>
-  <% site.tags.each(function(tag){ %>
+  <% topTags.forEach(function(tag){ %>
     <button class="tag-filter-btn" data-tag="<%= tag.name %>"><%= tag.name %><span class="tag-count"><%= tag.posts.length %></span></button>
   <% }); %>
 </div>

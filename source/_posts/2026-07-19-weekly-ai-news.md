@@ -6,7 +6,7 @@ tags:
   - AI
   - on-device AI
   - quantization
-  - open source
+  - open-source
   - security
   - hardware
 categories: tech

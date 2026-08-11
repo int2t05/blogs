@@ -3,7 +3,7 @@ title: GitHub趋势周报：AI Agent走向工程化，记忆、技能与可用�
 date: 2026-08-09
 tags:
   - github
-  - ai-agent
+  - AI代理
   - agent-memory
   - agent-skills
   - llm-inference

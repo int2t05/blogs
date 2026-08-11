@@ -5,7 +5,7 @@ tags:
   - news
   - AI
   - security
-  - opensource
+  - open-source
   - trust
   - industry
   - supply-chain

@@ -5,7 +5,7 @@ tags:
   - github
   - AI代理
   - MCP
-  - 开源
+  - open-source
   - 工程化
   - Rust
 categories: tech
