@@ -93,7 +93,10 @@
     return location.pathname + '?' + q;
   }
 
-  /* ── 主渲染：filter → paginate → 注入 ── */
+  /* ── 主渲染：filter → paginate → 注入 ──
+   * 数据已在内存（allPosts 预取 search.json），无网络等待。
+   * 不做 fade-in：opacity 0→1 会让列表"消失再出现"产生刷新感，
+   * 与无感切页相悖——内容瞬间替换即"无感"。 */
   function render(tag, page) {
     var filtered = ListCore.filterByTag(allPosts, tag);
     var pag = ListCore.paginate(filtered, page, PER_PAGE);
@@ -103,9 +106,6 @@
     } else {
       list.innerHTML = pag.items.map(cardHTML).join('');
     }
-    list.classList.remove('fade-in');
-    void list.offsetWidth; // 重启动画
-    list.classList.add('fade-in');
 
     // 标签栏限 top 12：与 archive.ejs 一致，长尾单篇标签不进筛选栏
     if (bar) bar.innerHTML = barHTML(tag, ListCore.collectTags(allPosts).slice(0, 12));
@@ -136,7 +136,7 @@
       var tag = tagBtn.dataset.tag;
       pushState(tag, 1); // 切标签回到第 1 页
       render(tag, 1);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo(0, 0);
       return;
     }
     var pageLink = e.target.closest('.pagination-link');
@@ -147,7 +147,7 @@
       var page = parseInt(pageLink.dataset.page, 10) || 1;
       pushState(st.tag, page);
       render(st.tag, page);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo(0, 0);
     }
   }, false);
 

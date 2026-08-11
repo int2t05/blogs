@@ -65,6 +65,7 @@
 
   /* ── 布局 ── */
   --content-max-width: 720px;
+  --list-max-width: 960px;
 }
 
 /* ── 深色模式覆盖 ── */

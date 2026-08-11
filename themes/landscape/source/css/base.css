@@ -90,6 +90,11 @@ main.container {
   padding-bottom: var(--spacing-2xl);
 }
 
+/* 列表页（主页）：宽于正文阅读宽度，宽屏约占视口一半，避免左右大片留白 */
+main.container.main--list {
+  max-width: var(--list-max-width);
+}
+
 /* ── 页脚 ── */
 .site-footer {
   margin-top: var(--spacing-2xl);

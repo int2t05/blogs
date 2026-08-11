@@ -179,16 +179,6 @@
   pointer-events: none;
 }
 
-/* ── 列表切换淡入（HIG Feedback） ── */
-.post-list.fade-in {
-  animation: list-fade 0.15s ease-out;
-}
-
-@keyframes list-fade {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
 /* ── 文章卡片键盘焦点 ── */
 .post-card:focus,
 .post-card.focused {
