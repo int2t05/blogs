@@ -2,9 +2,9 @@
 
 <div class="tag-filter-bar archive-filter-bar">
   <button class="tag-filter-btn active" data-tag="">All</button>
-  <button class="tag-filter-btn" data-tag="blog">Blog</button>
-  <button class="tag-filter-btn" data-tag="news">News</button>
-  <button class="tag-filter-btn" data-tag="github">GitHub</button>
+  <% site.tags.each(function(tag){ %>
+    <button class="tag-filter-btn" data-tag="<%= tag.name %>"><%= tag.name %><span class="tag-count"><%= tag.posts.length %></span></button>
+  <% }); %>
 </div>
 
 <%
