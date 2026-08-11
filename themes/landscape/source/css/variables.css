@@ -19,6 +19,11 @@
   --color-on-primary:        #ffffff;
   --color-on-dark:           #eceef2;
 
+  /* ── 语义色：告警块边框（tip/warning/danger） ── */
+  --color-success:           #2e9e5b;
+  --color-warning:           #d4a017;
+  --color-error:             #c64545;
+
   /* ── 代码块表面（浅灰底 + 深墨色文字） ── */
   --color-surface-code:      #eff0f3;
   --color-code-text:         #3b3e48;
@@ -76,6 +81,11 @@ html[data-theme="dark"] {
   /* ── 前景文字色：深色模式主色变浅，按钮文字须反转为深墨色保对比 ── */
   --color-on-primary:        #1a1c20;
   --color-on-dark:           #eceef2;
+
+  /* ── 语义色：深色模式微调保对比 ── */
+  --color-success:           #4ec07a;
+  --color-warning:           #e0b53e;
+  --color-error:             #d96b6b;
 
   --color-surface-code:      #1c1e23;
   --color-code-text:         #cdd2db;

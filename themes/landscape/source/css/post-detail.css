@@ -342,7 +342,7 @@ html[data-theme="dark"] .post-body tbody tr:nth-child(even) {
 
 .mermaid-toolbar button:hover {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
 }
 
 /* ═══════════════════════════════════════════════
@@ -396,15 +396,15 @@ html[data-theme="dark"] .post-body tbody tr:nth-child(even) {
 }
 
 .alert-tip {
-  border-left-color: #2e9e5b;
+  border-left-color: var(--color-success);
 }
 
 .alert-warning {
-  border-left-color: #d4a017;
+  border-left-color: var(--color-warning);
 }
 
 .alert-danger {
-  border-left-color: #c64545;
+  border-left-color: var(--color-error);
 }
 
 /* ═══════════════════════════════════════════════
