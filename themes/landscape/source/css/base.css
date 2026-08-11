@@ -146,8 +146,7 @@ main.container {
 /* Post 3-col layout */
 
 main:has(.post-layout),
-.main--post,
-.main--wide {
+.main--post {
   max-width: 100%;
   padding: var(--spacing-2xl) var(--spacing-lg);
 }
@@ -174,8 +173,7 @@ main:has(.post-layout),
 /* 窄屏：三列变单列，侧边栏隐藏，启用浮动按钮 */
 @media (max-width: 960px) {
   main:has(.post-layout),
-  .main--post,
-  .main--wide {
+  .main--post {
     padding: var(--spacing-xl) var(--spacing-md);
   }
   .post-layout {
