@@ -97,6 +97,10 @@
 
   <script src="/js/search-core.js"></script>
   <script src="/js/search.js"></script>
+  <% if (page.__index) { %>
+  <script src="/js/list-core.js"></script>
+  <script src="/js/list.js"></script>
+  <% } %>
   <script src="/js/main.js"></script>
   <% if (page.hasMermaid) { %>
   <script src="/js/mermaid-viewer.js"></script>
