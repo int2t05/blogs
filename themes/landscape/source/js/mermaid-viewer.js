@@ -60,17 +60,15 @@
       source.hidden = true; // 渲染完成，源码隐藏（保留在 DOM 供主题重渲染）
       const svgEl = target.firstElementChild;
 
-      // 动态初始缩放：SVG 宽于容器时缩放到容器宽度，窄于容器时保持原尺寸居中
+      // 动态初始尺寸：用 width 控制，不用 transform（panzoom 独占 transform）
+      // SVG 宽于容器时设 width=containerWidth，让 CSS 缩小到容器内，margin:auto 居中
+      // panzoom scale(1) 对应"适配容器"状态；放大时 panzoom 的 transform 接管
       if (svgEl) {
         const svgWidth = svgEl.viewBox?.baseVal?.width || svgEl.getBoundingClientRect().width;
-        const containerWidth = target.clientWidth - 2 * 40; /* padding var(--spacing-lg) */
+        const containerWidth = target.clientWidth - 48; /* padding 24px * 2 */
         if (svgWidth > containerWidth && containerWidth > 0) {
-          const scale = containerWidth / svgWidth;
-          svgEl.style.width = svgWidth + 'px';
+          svgEl.style.width = containerWidth + 'px';
           svgEl.style.height = 'auto';
-          // 用 transform 缩放到容器宽度，panzoom 接管后可放大看原尺寸
-          svgEl.style.transform = `scale(${scale})`;
-          svgEl.style.transformOrigin = 'top center';
         }
         if (window.BlogTools) panzoms.set(viewer, window.BlogTools.initPanzoom(viewer, svgEl));
       }

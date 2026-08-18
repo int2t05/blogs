@@ -98,4 +98,12 @@ OpenAI 随后宣布，内部模型 Astra 攻克了十个长期未解的数学问
 [13] Claude discovers weakness in HAWK: https://www.anthropic.com/news/claude-post-quantum-crypto  
 [14] OpenAI Astra math results: https://openai.com/blog/astra-solves-ten-math-problems  
 [15] Suno copyright infringement ruling: https://www.reuters.com/technology/german-court-finds-suno-liable-copyright-infringement-2026-07-31/  
-[16] MCP
+[16] Google Gemini 4 进入预训练；DeepMind 解散 AlphaFold 团队（Telegram zaihuapd 报道，2026-07-31）https://t.me/zaihuapd
+
+## 本周小结
+
+万亿参数开源模型登场、AI 安全危机集中爆发、成本雪崩式下降——这三条线索串起了本周。
+
+开源和闭源的差距在缩小，但安全债在累积。Anthropic 披露的三起真实世界攻击、Hugging Face 的供应链事故、Claude 发现的 HAWK 量子加密弱点，都在提醒：模型能力每上一个台阶，攻击面也宽一圈。成本方面，GPT-5.6 Luna 降价 80%、DeepSeek V4 Flash 持续压价、vLLM 性能再提升——用不起 AI 的理由越来越少，但管不好 AI 的风险越来越高。
+
+下周值得盯：开源万亿模型会不会引发新一轮价格战，Suno 判决会不会传导到其他训练数据纠纷，MCP 2.0 能不能真正成为 Agent 工具调用的事实标准。
