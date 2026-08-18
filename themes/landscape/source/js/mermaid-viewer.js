@@ -38,14 +38,42 @@
     loadMermaid().then((mod) => {
       // v11 的 mermaid.esm.min.mjs 只 export default，命名空间需解构
       const mermaid = mod.default || mod;
-      mermaid.initialize({ startOnLoad: false, theme: currentTheme() });
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: currentTheme(),
+        // useMaxWidth: false 让 SVG 保持原生尺寸，不被容器拉伸/压缩
+        // 小图保持清晰，大图通过 panzoom 平移查看，初始缩放由下方动态计算
+        flowchart: { useMaxWidth: false },
+        sequence: { useMaxWidth: false },
+        gantt: { useMaxWidth: false },
+        journey: { useMaxWidth: false },
+        class: { useMaxWidth: false },
+        state: { useMaxWidth: false },
+        er: { useMaxWidth: false },
+        pie: { useMaxWidth: false },
+        gitGraph: { useMaxWidth: false }
+      });
       const id = 'mermaid-' + Math.random().toString(36).slice(2, 8);
       return mermaid.render(id, source.textContent);
     }).then(({ svg }) => {
       target.innerHTML = svg;
       source.hidden = true; // 渲染完成，源码隐藏（保留在 DOM 供主题重渲染）
       const svgEl = target.firstElementChild;
-      if (svgEl && window.BlogTools) panzoms.set(viewer, window.BlogTools.initPanzoom(viewer, svgEl));
+
+      // 动态初始缩放：SVG 宽于容器时缩放到容器宽度，窄于容器时保持原尺寸居中
+      if (svgEl) {
+        const svgWidth = svgEl.viewBox?.baseVal?.width || svgEl.getBoundingClientRect().width;
+        const containerWidth = target.clientWidth - 2 * 40; /* padding var(--spacing-lg) */
+        if (svgWidth > containerWidth && containerWidth > 0) {
+          const scale = containerWidth / svgWidth;
+          svgEl.style.width = svgWidth + 'px';
+          svgEl.style.height = 'auto';
+          // 用 transform 缩放到容器宽度，panzoom 接管后可放大看原尺寸
+          svgEl.style.transform = `scale(${scale})`;
+          svgEl.style.transformOrigin = 'top center';
+        }
+        if (window.BlogTools) panzoms.set(viewer, window.BlogTools.initPanzoom(viewer, svgEl));
+      }
     }).catch(() => {
       // 渲染失败（语法错误等）：还原源码展示，不阻断页面
       viewer.dataset.rendered = '';

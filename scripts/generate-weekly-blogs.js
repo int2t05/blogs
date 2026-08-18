@@ -163,26 +163,59 @@ async function callLLM(systemPrompt, userContent) {
       { role: 'user', content: userContent }
     ],
     temperature: 0.7,
-    max_tokens: 8000
+    max_tokens: 12000
   };
 
   console.log(`Calling LLM: ${OPENAI_MODEL} (${userContent.length} chars input)`);
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${OPENAI_API_KEY}`
-    },
-    body: JSON.stringify(body)
-  });
 
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`LLM API error ${res.status}: ${errText.slice(0, 500)}`);
+  // 重试 3 次：LLM 调用偶发超时/限流，且输出截断时 finish_reason='length'
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${OPENAI_API_KEY}`
+      },
+      body: JSON.stringify(body)
+    });
+
+    if (!res.ok) {
+      const errText = await res.text();
+      console.log(`  attempt ${attempt}: HTTP ${res.status}`);
+      if (attempt < 3) {
+        await new Promise(r => setTimeout(r, 2000 * attempt));
+        continue;
+      }
+      throw new Error(`LLM API error ${res.status}: ${errText.slice(0, 500)}`);
+    }
+
+    const data = await res.json();
+    const choice = data.choices[0];
+    const content = choice.message.content;
+
+    // 截断检测：finish_reason='length' 表示 max_tokens 用尽，输出不完整
+    if (choice.finish_reason === 'length') {
+      console.log(`  attempt ${attempt}: finish_reason=length (truncated, ${content.length} chars)`);
+      if (attempt < 3) {
+        await new Promise(r => setTimeout(r, 2000 * attempt));
+        continue;
+      }
+      console.log(`  max attempts reached, using truncated output`);
+    }
+
+    if (!content || !content.trim()) {
+      console.log(`  attempt ${attempt}: empty content`);
+      if (attempt < 3) {
+        await new Promise(r => setTimeout(r, 2000 * attempt));
+        continue;
+      }
+      throw new Error('LLM returned empty content after 3 attempts');
+    }
+
+    return content;
   }
 
-  const data = await res.json();
-  return data.choices[0].message.content;
+  throw new Error('LLM call failed after 3 attempts');
 }
 
 // ── Fetch all daily pages and aggregate ───────────────────────────────────

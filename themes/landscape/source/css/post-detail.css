@@ -287,6 +287,8 @@ html[data-theme="dark"] .post-body tbody tr:nth-child(even) {
 
 .mermaid-content svg {
   max-width: none; /* 缩放由 transform 控制，禁止被容器约束 */
+  margin-inline: auto; /* 默认居中：SVG 窄于容器时水平居中，宽于容器时 panzoom 平移 */
+  display: block;
 }
 
 .mermaid-viewer:fullscreen {
