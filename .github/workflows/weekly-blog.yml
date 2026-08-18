@@ -29,6 +29,19 @@ jobs:
           OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
         run: node scripts/generate-weekly-blogs.js
 
+      - name: Verify generated posts
+        run: |
+          TODAY=$(date -u +%Y-%m-%d)
+          FILES="source/_posts/${TODAY}-weekly-ai-news.md source/_posts/${TODAY}-weekly-github-trending.md"
+          for f in $FILES; do
+            if [ -f "$f" ]; then node scripts/verify-post.js "$f"; fi
+          done
+
+      - name: Build check (hexo generate)
+        run: |
+          npm install --silent
+          npx hexo generate
+
       - name: Commit and push new blog posts
         run: |
           git config user.name "blog-bot"

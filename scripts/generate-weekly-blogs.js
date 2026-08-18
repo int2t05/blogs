@@ -283,7 +283,76 @@ async function generateBlog(sourceKey) {
   if (!result) throw new Error(`Empty response from LLM for ${source.name}`);
 
   const slug = sourceKey === 'ai' ? 'weekly-ai-news' : 'weekly-github-trending';
-  writeBlogPost(slug, result);
+  return writeBlogPost(slug, result);
+}
+
+// ── Post-generation verification ──────────────────────────────────────────
+
+const { verifyPost } = (() => {
+  // 内联轻量校验，避免运行时依赖 verify-post.js 的导出（保持脚本独立可跑）
+  const fs = require('fs');
+  const path = require('path');
+  function verifyPost(filePath) {
+    const failures = [];
+    if (!fs.existsSync(filePath)) return [`文件不存在: ${filePath}`];
+    const content = fs.readFileSync(filePath, 'utf-8').trim();
+    if (!content) return [`文件为空: ${filePath}`];
+
+    const fmMatch = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!fmMatch) {
+      failures.push('缺 frontmatter');
+    } else {
+      const fm = fmMatch[1];
+      if (!/^title:\s*\S/m.test(fm)) failures.push('frontmatter 缺 title');
+      if (!/^date:\s*\d/m.test(fm)) failures.push('frontmatter 缺 date');
+      if (!/^tags:/m.test(fm)) failures.push('frontmatter 缺 tags');
+      if (!/^categories:/m.test(fm)) failures.push('frontmatter 缺 categories');
+    }
+
+    const body = content.replace(/^---[\s\S]*?---/, '').trim();
+    if (body.length < 100) failures.push(`正文过短 (${body.length} 字符)，疑似截断`);
+
+    const fenceCount = (content.match(/```/g) || []).length;
+    if (fenceCount % 2 !== 0) failures.push('代码块未闭合（``` 出现 ' + fenceCount + ' 次）');
+
+    const lines = content.split(/\r?\n/);
+    let lastLine = '';
+    for (let i = lines.length - 1; i >= 0; i--) {
+      if (lines[i].trim()) { lastLine = lines[i].trim(); break; }
+    }
+    if (lastLine) {
+      const ok = /[。？！.?!）)）]$/.test(lastLine) || lastLine === '```' || lastLine === '---'
+        || /\]\([^)]+\)$/.test(lastLine) || /<?https?:\/\/\S+>?$/.test(lastLine)
+        || /^\[\^?\d+\]:/.test(lastLine);
+      if (!ok) failures.push(`结尾未收束，疑似半句话: ...${lastLine.slice(-40)}`);
+    }
+    return failures;
+  }
+  return { verifyPost };
+})();
+
+const MAX_GENERATE_ATTEMPTS = 3;
+
+async function generateBlogWithVerify(sourceKey) {
+  for (let attempt = 1; attempt <= MAX_GENERATE_ATTEMPTS; attempt++) {
+    console.log(`\n--- ${sourceKey} attempt ${attempt}/${MAX_GENERATE_ATTEMPTS} ---`);
+    const filepath = await generateBlog(sourceKey);
+
+    const failures = verifyPost(filepath);
+    if (!failures.length) {
+      console.log(`[verify] OK: ${path.basename(filepath)} 校验通过`);
+      return;
+    }
+    console.error(`[verify] FAIL: ${path.basename(filepath)} 校验失败:`);
+    for (const f of failures) console.error(`  - ${f}`);
+
+    if (attempt < MAX_GENERATE_ATTEMPTS) {
+      console.log(`[verify] 重新生成 ${sourceKey}...`);
+      // 重新抓取内容（周内容可能因 LLM 变化需要重新聚合，但 fetchWeekContent 是幂等的）
+    } else {
+      throw new Error(`${sourceKey} 校验失败 ${MAX_GENERATE_ATTEMPTS} 次，放弃`);
+    }
+  }
 }
 
 async function main() {
@@ -298,7 +367,7 @@ async function main() {
 
   for (const key of ['ai', 'github']) {
     try {
-      await generateBlog(key);
+      await generateBlogWithVerify(key);
     } catch (err) {
       console.error(`Failed: ${key} — ${err.message}`);
       process.exit(1);
