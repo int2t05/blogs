@@ -93,4 +93,9 @@ function main() {
   process.exit(allPass ? 0 : 1);
 }
 
-main();
+// 仅在直接执行时运行（node scripts/verify-post.js <post.md>）。
+// hexo 构建时会自动加载 scripts/ 下所有 .js，此时 require.main !== module，
+// main() 不触发——否则会把 hexo 命令行参数（如 'generate'）误当文件名校验，
+// 报「文件不存在」并 exit(1)，导致 vercel 构建失败。
+// 与 scripts/generate-weekly-blogs.js 末尾的守卫写法保持一致。
+if (require.main === module) main();

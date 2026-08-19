@@ -280,9 +280,10 @@ html[data-theme="dark"] .post-body tbody tr:nth-child(even) {
 .mermaid-content {
   display: flex;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center; /* 垂直居中：图在区域内上下居中，不再贴顶 */
   padding: var(--spacing-lg);
-  min-height: 120px;
+  /* 不设固定 min-height：区域高度随图自适应，图占满区域并居中；
+     渲染前 .mermaid-source（源码 pre）可见，已提供初始高度，不会塌陷 */
 }
 
 .mermaid-content svg {
