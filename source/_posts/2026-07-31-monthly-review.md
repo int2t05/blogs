@@ -45,7 +45,7 @@ flowchart TD
     B -->|否| D[自研 bug<br/>FilterCodeGen 生成 BetweenExpr 崩溃<br/>自己修复]
 ```
 
-- **投影 + CAST 路径**：vanilla 同样崩溃，栈在 `Sarg.isComplementedPoints` ← `ImmutableRangeSet.span`。事后查证这确是上游已知缺陷（CALCITE-5722），直到 Calcite 1.35.0 才修复，而 Flink 1.16 内置的是 1.26.0——vanilla 侧复现，归属上游，测试主动规避这类输入。
+- **投影 + CAST 路径**：vanilla 同样崩溃，栈在 `Sarg.isComplementedPoints` ← `ImmutableRangeSet.span`。事后查证这确是上游已知缺陷 CALCITE-5722——"Sarg.isComplementedPoints fails with anti-points which are equal under `compareTo` but not `equals`"：`1` 与 `1.00000000000` 在 `BigDecimal.equals` 下不等、在 `compareTo` 下相等，范围集判断用错了相等语义。该 issue 直到 Calcite 1.35.0 才修复（2023-07 关闭），官方只标注影响 1.34.0，而 Flink 1.16 内置的是 Calcite 1.26.0（release-1.16 分支 pom 可查）——1.26.0 是否中招，直接依据是 vanilla 实测复现。归属上游，测试主动规避这类输入。
 - **filter 路径**：vanilla 正常、native 崩溃，根因在自研 FilterCodeGen，属于自己，本周修复。
 
 配套动作同样重要：**上游 bug 的正确处置不是修**（不在你的代码里），而是记录 + 让测试规避；**排查结论写成可交接文档**——临时结论会丢，文档才是团队资产。
@@ -61,7 +61,7 @@ flowchart TD
 - **模块关系图是路线图**：多模块项目先画模块关系、定切入重点，再钻代码。Omni 生态四个仓库，先确定 Adaptor-Flink → OmniStream 这条链路，阅读才有方向。
 - **编译地图是开发验证的地基**：把"依赖 → 安装脚本 → 产物 → 运行时依赖"记成可复现步骤（OmniStream 依赖 JDK、BoostKit、LLVM、rocksdb 等几十个库）。先解决"能跑起来"，再谈"跑得好"——没有验证链路，代码写了也不敢说能用。
 - **调研大系统抓一条主线**：选一个贯穿全流程的概念（这里是 skill）挖到源码层，用代码验证文档。到处看文档建立不了真实理解——文档和实际行为可能对不上。
-- **声明式编排 + 动态生成**：九问生态的链路是 skill 定义 `workflow.md`（声明子 agent、上下文、工具）→ 框架按条件生成 `workflow.py`（可执行、可加自定义机制）。业务用可读的声明描述，执行交给生成的代码——复杂多步骤任务既可控又可扩展。
+- **声明式编排 + 动态生成**：源码级调研到的九问链路——skill 定义 `workflow.md`（声明子 agent、上下文、工具）→ 框架按条件生成 `workflow.py` 执行。注意：公开 README 只写到"用 Python 脚本定义确定性多阶段工作流"，声明式生成机制是源码层结论、非官方文档记载。它与微软 Agent Framework "把编排定义为数据（YAML）而非代码"是同一思路——业务用可读声明描述，执行交给框架，复杂多步骤任务既可控又可扩展。
 - **经验沉淀到流程，不沉淀到记忆**：人工审计迟早会漏。把项目特有注意点提炼进审计 skill，开发完自动触发——经验在所有后续开发里持续生效，而不是依赖"这次记得"。
 - **重复动作固化成 skill**：环境搭建、构建、测试固化后变成"一条命令"，出错概率和上手成本同时下降。
 - **环境受限时做纯脑力工作**：网卡没到位的那周正好读源码、理架构、写总结；环境就绪立即进入开发验证。等待不等于空转。
@@ -81,7 +81,8 @@ flowchart TD
 - [OmniStream（openEuler）](https://gitee.com/openeuler/OmniStream) — 流计算 native 加速引擎仓库，表达式开发所在。
 - [Flink 1.16: Working with State](https://nightlies.apache.org/flink/flink-docs-release-1.16/docs/dev/datastream/fault-tolerance/state/) / [Windows](https://nightlies.apache.org/flink/flink-docs-release-1.16/docs/dev/datastream/operators/windows/) / [Checkpointing](https://nightlies.apache.org/flink/flink-docs-release-1.16/docs/dev/datastream/fault-tolerance/checkpointing/) — 状态、事件时间窗口、容错三大核心机制的官方文档。
 - [Apache Calcite SQL Reference](https://calcite.apache.org/docs/reference.html) — BETWEEN / LIKE / IN / EXISTS 等表达式的权威定义。
-- [CALCITE-5722](https://issues.apache.org/jira/browse/CALCITE-5722) — `Sarg.isComplementedPoints` 崩溃的上游 issue，1.35.0 才修复——vanilla 对照组结论的直接证据。
+- [CALCITE-5722](https://issues.apache.org/jira/browse/CALCITE-5722) — `Sarg.isComplementedPoints` 崩溃的上游 issue（2023-07 关闭，Fix Version 1.35.0）——vanilla 对照组结论的直接证据。
+- [Flink release-1.16: flink-table/pom.xml](https://raw.githubusercontent.com/apache/flink/release-1.16/flink-table/pom.xml) — `<calcite.version>1.26.0</calcite.version>`，Flink 1.16 内置 Calcite 版本的直接出处。
 - [openJiuwen agent-core](https://github.com/openJiuwen-ai/agent-core) — 九问 Agent 核心 SDK 官方仓库。
 - [openJiuwen jiuwenswarm](https://github.com/openJiuwen-ai/jiuwenswarm) — 多智能体协同框架官方仓库。
 - [Microsoft Agent Framework: Declarative Workflows 1.0](https://devblogs.microsoft.com/agent-framework/move-agent-orchestration-workflows-out-of-code-with-agent-framework-declarative-workflows-1-0) — "编排定义为数据而非代码"的业界对应，与 workflow.md → workflow.py 同构。
