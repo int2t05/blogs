@@ -1,11 +1,11 @@
 ---
-title: 九月月报：本地 LLM 的天花板是内存带宽
+title: 
 date: 2026-09-30
 tags:
   - blog
   - monthly
 categories: tech
-excerpt: 3B 模型实测 16 tok/s、占带宽 81%：解码阶段每出一个字都要读完整权重，速度上限=带宽÷权重大小。
+excerpt: "3B 模型实测 16 tok/s、占带宽 81%：解码阶段每出一个字都要读完整权重，速度上限=带宽÷权重大小（dense 模型）。"
 ---
 
 > 覆盖范围：9.7 / 9.14 / 9.21 / 9.28 四周（9.28 周含 10 月初日期）。本月工作背景一句话：直博去向落定（进化计算 × LLM 交叉方向）、Linux 笔记本改造为内网助手底座、rss-reader 立项、本地小模型部署调通。
@@ -35,13 +35,13 @@ mindmap
 
 **是什么**：llama.cpp 在 Linux 笔记本上部署 Granite 3B（Q4 量化），实测生成速度约 16 tok/s。做优化前先测瓶颈，结论是：撞内存带宽墙，软件已无优化空间。
 
-**为什么成立（机理）**：自回归解码是逐 token 生成的——每生成一个 token，都要把模型权重完整读一遍。batch=1 时每个 token 只做一次乘加、却要搬运 GB 级权重，算术强度约 1 FLOP/byte，远低于现代硬件的计算/带宽平衡点。于是生成速度的上限由一条公式决定：
+**为什么成立（机理）**：自回归解码是逐 token 生成的——每生成一个 token，都要把模型权重完整读一遍。batch=1 时计算量极小、搬运量极大（算术强度约 1 FLOP/byte 量级——这是推导值；Databricks 原文的表述是：decode "取决于权重加载得多快，而不是计算得多快"）。于是生成速度的上限由一条公式决定：
 
 ```text
 tok/s 上限 ≈ 有效内存带宽 ÷ 权重总字节数
 ```
 
-实测反过来验证了这条公式：16 tok/s 已占内存带宽峰值的约 81%，内存 2667 MT/s 是平台硬件上限。也就是说，换推理框架、调参数，理论可挖空间只剩不到两成——优化方向错了，再努力也是零。
+实测反过来验证了这条公式：DDR4-2667 双通道峰值带宽约 42.7 GB/s，实测 16 tok/s 占峰值约 81%（≈34.6 GB/s）。按 granite-4.2-3b 官方 Q4_K_M 权重 2.24 GB 反推：16 tok/s × 2.24 GB ≈ 35.9 GB/s，与实测同量级——数字彼此咬合。内存 2667 MT/s 是平台硬件上限，换推理框架、调参数的理论空间不到两成——优化方向错了，再努力也是零。
 
 由此得到三个可迁移的推论：
 
@@ -52,10 +52,11 @@ tok/s 上限 ≈ 有效内存带宽 ÷ 权重总字节数
 **边界在哪**：
 
 - 该结论只覆盖 decode（逐 token 生成）阶段。prefill（读长上下文出首 token）是计算受限，长文档场景瓶颈会移到算力。
+- **只适用于 dense（稠密）模型**。granite 3B 系分两支：a800m 系是 MoE（每 token 只读被激活的那部分权重），4.1/4.2-3b 是 dense（每 token 读全部权重）。本文按 dense 分支处理——实测带宽占用与 dense 权重体积自洽；若部署的是 MoE 分支，公式要改成"带宽 ÷ 激活权重字节数"。
 - GPU 有独立 HBM 显存，带宽与计算解耦，这套"内存带宽决定一切"的推理不能直接搬过去。
 - batch > 1 的服务场景，吞吐瓶颈转移到算力与调度，单请求延迟与吞吐要分开讨论。
 
-**业界对照**：Databricks 的推理性能指南明确指出首 token 之后 decode 是内存带宽受限，并提出 MBU（带宽利用率）作为核心指标；NVIDIA 的推理优化文章也强调模型执行"经常受限于权重读取"。本月实测（81% 带宽占用）正是 MBU 思路在消费级硬件上的手工复现。
+**业界对照**：Databricks 的推理性能指南明确"首 token 生成通常是计算受限，后续 decode 是内存受限操作"，并提出 MBU（带宽利用率）作为核心指标——定义为"达成带宽 ÷ 峰值带宽"，其中达成带宽 =（模型参数总量 + KV cache）÷ 每 token 平均时间；NVIDIA 的推理优化文章也明确"模型执行经常受限于内存带宽——尤其是权重读取"。本月实测（81% 带宽占用）正是 MBU 思路在消费级硬件上的手工复现。
 
 ## 原理清单
 
@@ -84,6 +85,7 @@ tok/s 上限 ≈ 有效内存带宽 ÷ 权重总字节数
 - [LLM Inference Performance Engineering (Databricks)](https://www.databricks.com/blog/llm-inference-performance-engineering-best-practices) — decode 内存带宽受限与 MBU 指标的权威论述。
 - [Mastering LLM Techniques: Inference Optimization (NVIDIA)](https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization) — "模型执行受限于权重读取"的工程佐证。
 - [ibm-granite (Hugging Face)](https://huggingface.co/ibm-granite) — Granite 系列模型官方组织。
+- [granite-4.2-3b GGUF](https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF) — Q4_K_M 权重 2.24 GB，带宽换算自洽计算的依据。
 - [RSS 2.0 Specification](https://rssboard.org/rss-specification) — RSS 规范，channel/item 结构与拉取语义。
 - [Why pull-based pipelines are faster (Sequin)](https://blog.sequinstream.com/why-pull-based-pipelines-are-faster/) — 拉取式消费如何用背压实现削峰，"RSS 即消息队列"的工程学对照。
 - [VS Code Remote Development](https://code.visualstudio.com/docs/remote/remote-overview) — 双机协同的官方方案。
