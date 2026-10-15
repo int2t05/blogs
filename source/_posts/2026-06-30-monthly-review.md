@@ -74,7 +74,7 @@ mindmap
 
 - [Hermes Agent](https://github.com/NousResearch/hermes-agent) — 本月解剖与复刻的对象，自进化 agent（技能创作闭环）。
 - [Hermes Agent Architecture](https://hermes-agent.nousresearch.com/docs/developer-guide/architecture) — 官方架构文档：多入口共用同一核心循环、tools 自注册、SQLite 持久化。
-- [GitHub Spec Kit](https://github.com/github/spec-kit) — 规范驱动开发工具包：Constitution → Specify → Plan → Tasks → Implement。
+- [GitHub Spec Kit](https://github.com/github/spec-kit) — 规范驱动开发工具包：Constitution → Specify → Plan → Tasks → Implement，现以 /speckit-converge 循环收敛收尾。
 - [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — Parallelization（任务拆分并行跑）的权威描述，对应提示词 8 路并行拆解。
 - [Building RAG from Scratch (LlamaIndex)](https://developers.llamaindex.ai/python/examples/low_level/oss_ingestion_retrieval/) — 全开源栈手写 RAG 各层，"自建 vs 集成"的官方参照。
 - [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) — 本地推理引擎，Qwen3 双模型部署的底层。
