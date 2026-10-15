@@ -123,3 +123,24 @@ nofollow:
 # ── Copywriting (中英文空格 + 标点规范) ──
 copywriting:
   enable: true
+
+# Shared Markdown profile: CommonMark + GFM tables/autolinks; raw HTML stays off.
+markdown:
+  preset: commonmark
+  render:
+    html: false
+    xhtmlOut: true
+    breaks: false
+    linkify: true
+    typographer: false
+  enable_rules:
+    - table
+    - linkify
+  plugins:
+    - name: ./scripts/markdown-linkify
+  anchors:
+    level: 2
+    permalink: true
+    permalinkClass: headerlink
+    permalinkSide: left
+    permalinkSymbol: ''

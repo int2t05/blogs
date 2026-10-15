@@ -93,7 +93,7 @@ social:
 ```
 ├── source/
 │   ├── _posts/              # Markdown 文章
-│   ├── about/index.md       # 关于页面
+│   ├── about/index.ejs      # 带自定义 HTML 的关于页面
 │   ├── tags/index.md        # 标签入口
 │   └── 404.html             # 独立 404 页面
 ├── themes/landscape/
