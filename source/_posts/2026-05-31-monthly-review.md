@@ -36,7 +36,7 @@ mindmap
 
 **为什么成立**：生产系统的源码里，本质设计和偶然细节混在一起。单独读商业级实现，会被细节淹没——分不清哪些是核心思想、哪些是历史包袱；单独读教学级实现，得到的心智模型又缺了生产必须回答的问题（上下文怎么管、错误怎么恢复、子任务怎么隔离）。两者对照后，"生产级 = 教学级 + 显式补丁"这个分解成立了：每个补丁都有名字、有动机、有代价，理解就从记忆变成了结构。
 
-本月验证：Claude Code（商业级）与 Hermes Agent（教学级）对照阅读。上下文压缩分五层、Fork Subagent 为省 90% API 费用做字节级缓存对齐、记忆系统用小模型并行预取——这些"补丁"在最小模型里都不存在，对照后才看清它们各自解决什么问题。
+本月验证：Claude Code（商业级实现）与 Hermes Agent（按教学级最小实现研读并复刻）对照阅读。上下文压缩分五层、Fork Subagent 为省 90% API 费用做字节级缓存对齐、记忆系统用小模型并行预取——这些"补丁"在最小模型里都不存在，对照后才看清它们各自解决什么问题。Anthropic 官方对 compaction 的公开描述与此互证：摘要保留架构决策、未解决 bug 与实现细节，丢弃冗余工具输出，agent 携带压缩上下文与最近访问的五个文件继续工作。
 
 **为什么有效（机理）**：工作记忆有限，人只能同时操作少数变量。对照学习把变量数从"生产系统的全部细节"降到"最小模型 + 当前正在看的那个差异"，认知负荷始终可控。这也解释了为什么先读教学级、再读商业级的顺序不能反——没有骨架时，肉挂不上去。
 
@@ -68,7 +68,7 @@ mindmap
 
 ## 参考资料
 
-- [Hermes Agent](https://github.com/NousResearch/hermes-agent) — Nous Research 开源的 agent 系统，本月"教学级"对照阅读的对象。
+- [Hermes Agent](https://github.com/NousResearch/hermes-agent) — Nous Research 开源的自进化 agent（Python，生产级：多平台 gateway、任务后自建技能）。注意：公开仓库并非"教学级最小实现"的出处——后者是研读时按其设计自行搭建的最小复刻。
 - [Building Agents with the Claude Agent SDK](https://www.anthropic.com/engineering/building-agents-with-the-claude-agent-sdk) — Anthropic 工程博客：agent loop（收集上下文 → 行动 → 验证）与 subagent 机制。
 - [Effective Context Engineering for AI Agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) — Anthropic 对上下文压缩（compaction）与子 agent 隔离的公开描述，对应源码研读中的"补丁"。
 - [Apache Casbin](https://github.com/apache/casbin) — 权限策略引擎，PERM 元模型，"后端权限保安全"的落地工具。
