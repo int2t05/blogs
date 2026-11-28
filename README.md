@@ -93,15 +93,18 @@ social:
 ```
 ├── source/
 │   ├── _posts/              # Markdown 文章
-│   ├── about/index.ejs      # 带自定义 HTML 的关于页面
+│   ├── about/index.md       # 博客介绍与阅读入口
+│   ├── categories/index.md  # 分类入口
+│   ├── weekly/index.md      # 周报归档入口
 │   ├── tags/index.md        # 标签入口
-│   └── 404.html             # 独立 404 页面
+│   └── not-found.md         # 渲染为 /404.html，共用导航和搜索
 ├── themes/landscape/
 │   ├── layout/
 │   │   ├── layout.ejs       #   基础 HTML（SEO meta、快捷键面板）
 │   │   ├── index.ejs        #   首页（作者卡片 + 搜索 + 文章列表）
 │   │   ├── post.ejs         #   文章页（三列布局 + TOC + 相关文章）
-│   │   ├── tag.ejs          #   标签云 + 标签文章列表
+│   │   ├── tag.ejs          #   标签入口与标签文章
+│   │   ├── category.ejs     #   分类入口与分类文章
 │   │   ├── archive.ejs      #   归档页（年/月分组）
 │   │   └── page.ejs         #   通用静态页面
 │   └── source/
@@ -110,8 +113,7 @@ social:
 │       │   ├── base.css         # 基础样式 + 所有页面组件样式
 │       │   ├── header.css       # 导航栏 + 主题切换
 │       │   ├── post-list.css    # 文章卡片
-│       │   ├── post-detail.css  # 文章排版 + 代码块 + 表格
-│       │   └── about.css        # 关于页面
+│       │   └── post-detail.css  # 文章排版 + 代码块 + 表格
 │       └── js/
 │           ├── main.js          # 基础交互（主题/标签/TOC/进度条/复制/键盘/图片放大）
 │           ├── search-core.js   # 搜索匹配纯函数（node 可单测）

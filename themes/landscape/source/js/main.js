@@ -43,14 +43,16 @@
   }
 
   /* ---------- 归档页标签过滤 ----------
-   * 仅归档页：全量文章已在 DOM，按 data-tags 过滤 .archive-item，
+   * 仅归档页：按本页文章的 data-tags 过滤 .archive-item，
    * 并隐藏过滤后无可见项的年/月标题。
    * 首页列表过滤已由 list.js（数据层 filter→paginate）接管。 */
   function filterArchiveByTag(tag) {
     const matched = (el) => (el.dataset.tags || '').split(',').indexOf(tag) !== -1;
     $$('.archive-item').forEach((item) => { item.hidden = !!tag && !matched(item); });
     $$('.tag-filter-btn').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.tag === tag);
+      const active = btn.dataset.tag === tag;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
     });
     // 隐藏空年/月：某标题之后直到下一同级标题间无可见 item，则隐藏该标题
     hideEmptyArchiveHeadings();
@@ -367,24 +369,32 @@
     const foldBtn = $('.header-fold-btn');
     const expandTab = $('.header-expand-tab');
     const header = $('.site-header');
-    if (!foldBtn || !header) return;
+    if (!foldBtn || !header || !expandTab) return;
+
+    // 隐藏的页首不进入 Tab 顺序，折叠和展开后把焦点交给对应控件。
+    function setFolded(folded, moveFocus = false) {
+      header.classList.toggle('folded', folded);
+      header.inert = folded;
+      expandTab.hidden = !folded;
+      if (moveFocus) (folded ? expandTab : foldBtn).focus();
+    }
 
     // 恢复上次折叠态；先禁掉过渡，避免页面刷新时看到折叠动画
     try {
       if (localStorage.getItem('headerFolded')) {
         header.style.transition = 'none';
-        header.classList.add('folded');
+        setFolded(true);
         header.offsetHeight; // 强制同步布局，让折叠态立即生效
         header.style.transition = '';
       }
     } catch (e) { /* localStorage 不可用时保持展开 */ }
 
     foldBtn.addEventListener('click', () => {
-      header.classList.add('folded');
+      setFolded(true, true);
       try { localStorage.setItem('headerFolded', '1'); } catch (e) {}
     });
-    if (expandTab) expandTab.addEventListener('click', () => {
-      header.classList.remove('folded');
+    expandTab.addEventListener('click', () => {
+      setFolded(false, true);
       try { localStorage.removeItem('headerFolded'); } catch (e) {}
     });
   }

@@ -5,6 +5,7 @@
 menu:
   首页: /
   周报: /weekly/
+  分类: /categories/
   标签: /tags/
   归档: /archives/
   关于: /about/
@@ -20,7 +21,7 @@ excerpt_length: 200
 author:
   name: int2t
   avatar: https://s3.uuu.ovh/2026/05/20/vkm97FVI.jpg
-  bio: 个人技术博客 — 记录思考、笔记与实验
+  bio: 软件工程、AI 工具与科研训练的实践记录。
 
 # Social links (displayed below author card on homepage)
 social:

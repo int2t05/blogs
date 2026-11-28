@@ -1,0 +1,29 @@
+<%
+const byCategory = kind === 'category';
+const label = byCategory ? '分类' : '标签';
+const directory = byCategory ? config.category_dir : config.tag_dir;
+const selected = page[kind];
+const items = byCategory ? site.categories : site.tags;
+%>
+<h1 class="page-title"><%= selected ? label + ' · ' + taxonomy_name(kind, selected) : '文章' + label %></h1>
+
+<% if (selected) { %>
+  <p><a href="<%= url_for(directory + '/') %>">查看全部<%= label %></a></p>
+  <div class="tag-posts">
+    <% page.posts.each(function(post) { %>
+      <article class="post-card" data-permalink="<%= url_for(post.path) %>">
+        <h2 class="post-card-title"><a href="<%= url_for(post.path) %>"><%= post.title %></a></h2>
+        <time class="post-card-date" datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+        <% if (post.excerpt) { %><p class="post-card-excerpt"><%= post.excerpt %></p><% } %>
+      </article>
+    <% }); %>
+    <%- partial('_partial/pagination') %>
+  </div>
+<% } else { %>
+  <div class="tag-cloud" aria-label="全部<%= label %>">
+    <% items.toArray().sort((a, b) => b.posts.length - a.posts.length || a.name.localeCompare(b.name, 'zh-CN'))
+      .forEach(function(item) { %>
+      <a class="tag-cloud-item" href="<%= url_for(item.path) %>"><%= taxonomy_name(kind, item.name) %>（<%= item.posts.length %>）</a>
+    <% }); %>
+  </div>
+<% } %>

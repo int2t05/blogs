@@ -189,7 +189,6 @@ blogs/
 │       │   │   ├── header.css     # Top navigation bar styles
 │       │   │   ├── post-list.css  # Post card grid, tag badge, pagination
 │       │   │   ├── post-detail.css# Article typography, code blocks, image handling
-│       │   │   ├── about.css      # About page specific styles
 │       │   │   └── theme.css      # Theme toggle button, dark mode overrides
 │       │   │
 │       │   └── js/

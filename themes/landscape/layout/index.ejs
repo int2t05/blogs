@@ -4,7 +4,7 @@
   <% if (theme.author.avatar) { %>
     <img class="author-avatar" src="<%= theme.author.avatar %>" alt="<%= theme.author.name %>" width="72" height="72">
   <% } %>
-  <h2 class="author-name"><%= theme.author.name %></h2>
+  <h1 class="author-name"><%= theme.author.name %></h1>
   <% if (theme.author.bio) { %>
     <p class="author-bio"><%= theme.author.bio %></p>
   <% } %>
@@ -24,9 +24,9 @@
       </a>
   <%  }
     } %>
-  <a class="social-link" href="/atom.xml">
+  <a class="social-link" href="<%= url_for(config.feed.path) %>">
     <span class="social-icon"><%- icons.RSS %></span>
-    <span>/atom.xml</span>
+    <span>Atom 订阅</span>
   </a>
 </div>
 <% } %>
@@ -45,7 +45,7 @@
         <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
         <% if (post.tags.length) { %>
           <span class="sep">·</span>
-          <span class="tag-chip"><%- post.tags.map(t => t.name).join(' · ') %></span>
+          <span class="tag-chip"><%= post.tags.map(t => t.name).join(' · ') %></span>
         <% } %>
       </div>
       <% if (post.excerpt) { %>

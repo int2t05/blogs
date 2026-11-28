@@ -77,20 +77,28 @@
       </div>
 
       <footer class="post-footer">
+        <% if (page.categories && page.categories.length) { %>
+        <div class="post-footer-tags">
+          <span class="tag-label">分类</span>
+          <% page.categories.each(function(category) { %>
+            <a class="tag-badge" href="<%= url_for(category.path) %>"><%= taxonomy_name('category', category.name) %></a>
+          <% }); %>
+        </div>
+        <% } %>
         <% if (page.tags && page.tags.length) { %>
         <div class="post-footer-tags">
-          <span class="tag-label">Tags:</span>
+          <span class="tag-label">标签</span>
           <% page.tags.each(function(tag){ %>
-            <a class="tag-badge" href="/tags/<%= encodeURIComponent(tag.name) %>/"><%= tag.name %></a>
+            <a class="tag-badge" href="<%= url_for(tag.path) %>"><%= tag.name %></a>
           <% }); %>
         </div>
         <% } %>
 
-        <nav class="post-nav">
+        <nav class="post-nav" aria-label="相邻文章">
           <span>
             <% if (page.prev) { %>
               <a href="<%= url_for(page.prev.path) %>">
-                <span class="post-nav-label">← Prev</span>
+                <span class="post-nav-label">上一篇</span>
                 <%= page.prev.title %>
               </a>
             <% } %>
@@ -98,7 +106,7 @@
           <span>
             <% if (page.next) { %>
               <a href="<%= url_for(page.next.path) %>" style="text-align: right;">
-                <span class="post-nav-label">Next →</span>
+                <span class="post-nav-label">下一篇</span>
                 <%= page.next.title %>
               </a>
             <% } %>
