@@ -7,8 +7,8 @@ excerpt: int2t 的个人博客，记录软件工程、AI 工具与科研训练�
 
 ## 从哪里开始读
 
-- [把 AI 当科研导师：出题、验收、调整的训练闭环](/2026/11/08/2026-11-08-ai-research-mentor-loop/)记录我如何给学习任务设定产出和验收标准。
-- [DMAID：从数据到决策的闭环](/2026/11/15/2026-11-15-dmaid-data-to-decision-loop/)讨论建模、求解和验证各自负责什么。
+- {% post_link 2026-11-08-ai-research-mentor-loop %}记录我如何给学习任务设定产出和验收标准。
+- {% post_link 2026-11-15-dmaid-data-to-decision-loop "DMAID：从数据到决策的闭环" %}讨论建模、求解和验证各自负责什么。
 - [技术分类](/categories/tech/)汇集开发笔记、项目复盘和信息周报。[文章归档](/archives/)可以按时间浏览。
 
 ## 信息订阅与周报
