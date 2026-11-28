@@ -1,4 +1,4 @@
-<h1 class="page-title">Archives</h1>
+<h1 class="page-title">文章归档</h1>
 
 <%
   /* 标签栏限 top 12：按文章数降序（同数按名字升序），与 list.js collectTags 排序一致。
@@ -8,7 +8,7 @@
   }).slice(0, 12);
 %>
 <div class="tag-filter-bar archive-filter-bar">
-  <button class="tag-filter-btn active" data-tag="">All</button>
+  <button class="tag-filter-btn active" data-tag="">全部</button>
   <% topTags.forEach(function(tag){ %>
     <button class="tag-filter-btn" data-tag="<%= tag.name %>"><%= tag.name %><span class="tag-count"><%= tag.posts.length %></span></button>
   <% }); %>
@@ -30,7 +30,7 @@ posts.each(function(post){
   if (m !== curMonth) {
     curMonth = m;
 %>
-  <h3 class="archive-month"><%= date(post.date, 'MMMM') %></h3>
+  <h3 class="archive-month"><%= date(post.date, 'M') + ' 月' %></h3>
 <% } %>
   <div class="archive-item" data-tags="<%= tagNames %>">
     <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>

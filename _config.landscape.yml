@@ -3,10 +3,11 @@
 
 # Navigation menu items (displayed in site header)
 menu:
-  Home: /
-  Tags: /tags/
-  Archives: /archives/
-  About: /about/
+  首页: /
+  周报: /weekly/
+  标签: /tags/
+  归档: /archives/
+  关于: /about/
 
 # Footer text (supports HTML)
 footer: ''

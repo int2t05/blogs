@@ -179,7 +179,7 @@
 | `generate-search-index.js` | generator 输出 `search.json`（日期按站点时区格式化） |
 | `enhance-markdown.js` | before_post_render 围栏→mermaid tag；after_post_render math/告警/表格标记 + hasMermaid/hasMath；纯函数可单测 |
 | `vendor-assets.js` | 复制 mermaid（含 chunks/mermaid.esm.min 全套）与 katex（含字体）到 `public/js/vendor/` |
-| `code-lang-badge.js` / `strip-html-wrapper.js` / `generate-weekly-blogs.js` | 既有脚本（语言徽章 / RSS 兼容 / 周报生成） |
+| `code-lang-badge.js` / `strip-html-wrapper.js` / `generate-weekly-blogs.js` | 语言徽章、RSS 兼容及七日科技与科研周报生成。周报归档入口为 `/weekly/`。 |
 
 ### 5.3 第三方库（按需加载，不计首屏）
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="<%= config.language %>">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,6 +12,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="<%= page.title ? page.title + ' — ' + config.title : config.title %>">
   <meta name="twitter:description" content="<%= page.excerpt ? page.excerpt : config.description %>">
+  <link rel="alternate" type="application/atom+xml" title="<%= config.title %>" href="<%= url_for(config.feed.path) %>">
   <link rel="canonical" href="<%= config.url + '/' + (page.path || '') %>">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/favicon.ico">
@@ -53,7 +54,7 @@
       <!-- 全站搜索：下拉面板由 search.js 渲染 -->
       <div class="header-search">
         <input type="search" class="search-box" id="header-search-input"
-               placeholder="Search…" aria-label="Search site">
+               placeholder="搜索文章…" aria-label="搜索全站文章">
         <div class="search-panel" id="search-panel" hidden>
           <ul class="search-result-list" id="search-result-list"></ul>
           <p class="search-result-empty" id="search-result-empty" hidden></p>

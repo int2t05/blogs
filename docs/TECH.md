@@ -53,8 +53,8 @@ Rationale:
 **Selection: Vercel Git integration** (actual deployment)
 
 Rationale:
-- Push to `main` triggers an automatic Vercel build and deploy via Vercel's GitHub integration — no workflow file in the repo, no extra CI service.
-- The repository itself stays pure static: no deploy config, no wrangler, no GitHub Actions workflow (the only workflow, `weekly-blog.yml`, automates content generation, not deployment).
+- Push to `main` triggers an automatic Vercel build and deploy via Vercel's GitHub integration.
+- 每周内容由 `weekly-blog.yml` 汇总为一篇 Markdown，运行测试和 Hexo 构建后仅提交该文件。Vercel 负责构建和部署。上游、回看窗口和手动触发见 [README](../README.md#科技与科研周报)。
 
 ### Font Stack
 
@@ -222,7 +222,7 @@ blogs/
 | `css/variables.css` | All design tokens as CSS custom properties on `:root`. Dark mode overrides on `html[data-theme="dark"]`. No other CSS file hardcodes colors. |
 | `css/base.css` | Box-sizing reset, body defaults, typography scale, content max-width (720px), section spacing. |
 | `js/main.js` | Two functions: `filterByTag(tag)` toggles visibility of post cards; `toggleTheme()` swaps `data-theme` on `<html>` and writes `localStorage`. On page load, reads `localStorage` and URL query param for initial state. |
-| `.github/workflows/weekly-blog.yml` | 定期生成周报文章并提交（内容自动化；部署由 Vercel Git 集成在 push 时触发）。 |
+| `.github/workflows/weekly-blog.yml` | 读取七天上游产出，校验并提交一份周报 Markdown。Vercel 在推送后构建站点。 |
 
 ---
 

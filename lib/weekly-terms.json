@@ -1,0 +1,54 @@
+{
+  "tMCP": [
+    "模型上下文协议 MCP",
+    "https://modelcontextprotocol.io/specification/2025-11-25"
+  ],
+  "tRAG": [
+    "检索增强生成 RAG",
+    "https://arxiv.org/abs/2005.11401"
+  ],
+  "tZotero": [
+    "Zotero 文献管理",
+    "https://www.zotero.org/support/"
+  ],
+  "tPRISMA": [
+    "PRISMA 系统综述报告规范",
+    "https://www.prisma-statement.org/prisma-2020"
+  ],
+  "tFAIR": [
+    "FAIR 科研数据原则",
+    "https://www.gofair.foundation/fair-principles"
+  ],
+  "tEC": [
+    "进化计算",
+    "https://en.wikipedia.org/wiki/Evolutionary_computation"
+  ],
+  "tJobShop": [
+    "作业车间调度 Job Shop Scheduling",
+    "https://developers.google.com/optimization/scheduling/job_shop"
+  ],
+  "tLean": [
+    "Lean 形式化证明助手",
+    "https://lean-lang.org/"
+  ],
+  "tQuantization": [
+    "模型量化",
+    "https://huggingface.co/docs/transformers/main/quantization/overview"
+  ],
+  "tAgentSkills": [
+    "Agent Skills 智能体技能规范",
+    "https://agentskills.io/"
+  ],
+  "tSWE": [
+    "SWE-bench 软件工程评测",
+    "https://www.swebench.com/"
+  ],
+  "tJupyter": [
+    "Jupyter 交互计算",
+    "https://jupyter.org/"
+  ],
+  "tActions": [
+    "GitHub Actions",
+    "https://docs.github.com/en/actions"
+  ]
+}

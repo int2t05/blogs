@@ -5,8 +5,8 @@
 ## 快速开始
 
 ```bash
-npm install
-npx hexo server
+npm ci
+npm run server
 ```
 
 访问 `http://localhost:4000`。生产构建：`npx hexo generate`，输出到 `public/`。
@@ -181,6 +181,32 @@ feed:
   path: /atom.xml
   limit: 20
 ```
+
+## 科技与科研周报
+
+[周报归档](https://blog.int2t.com/weekly/)收录科技与科研周报及历期 AI、GitHub 趋势周报。GitHub Actions 每周一北京时间 10:00 读取上一周周一至周日的上游产出，生成一篇 `source/_posts/YYYY-MM-DD-weekly-digest.md`。文件日期固定为出刊周的周一，同周补跑复用已有文章，保留人工修改。
+
+| 来源 | 读取方式 |
+|---|---|
+| rss-reader、Auto-Trend、Zotero arXiv Daily | 按日期读取仓库原始 Markdown。Zotero 保留每天优先排序与补充命中调度、进化计算和复现的论文 |
+| StarDissect | 按报告创建日期读取公开 Markdown 导出 |
+| FeedMerge | 读取按日发布的 `archive-data.json` |
+| FluxSift | 从站点月份目录读取近期报告，以报告页元信息日期过滤 |
+| rss-feed | 从公开仪表盘读取带日期的条目，每天每个来源最多 3 条、合计最多 24 条候选 |
+| Horizon | 读取公开日报正文和原文链接 |
+
+编辑规则维护在 [周报提示词](docs/WEEKLY_PROMPT.md)。合并重复链接后，模型按价值和证据从 AI 新闻、GitHub 热门项目、科研进展及工作流中取舍。事实链接取自上游，术语链接从已核对的词条中选取并在生成时再次请求。文章列出实际读到的来源和覆盖不足的天数。
+
+~~~bash
+npm ci
+node scripts/generate-weekly-blogs.js --date 2026-11-23 --check-sources
+# 配好 OPENAI_API_KEY 等环境变量后，审阅真实生成内容。
+node scripts/generate-weekly-blogs.js --date 2026-11-23 --stdout
+node --test
+npm run build
+~~~
+
+Actions 复用仓库已有的 `OPENAI_API_KEY`、`OPENAI_BASE_URL` 和 `OPENAI_MODEL`。缺刊可从 [周报工作流](https://github.com/int2t05/blogs/actions/workflows/weekly-blog.yml)手动填入目标出刊周内的任一天。模型输出先通过引用和结构校验，Hexo 构建成功后工作流只提交该期的一篇周报。
 
 ## 部署
 

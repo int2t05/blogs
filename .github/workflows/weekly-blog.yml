@@ -1,56 +1,65 @@
-name: Weekly Blog Generation
+name: Weekly Digest
 
 on:
   schedule:
-    # Every Sunday at 02:00 UTC (10:00 Asia/Shanghai)
-    - cron: '0 2 * * 0'
+    - cron: '0 2 * * 1' # 北京时间周一 10:00
   workflow_dispatch:
-    # Manual trigger from GitHub UI
+    inputs:
+      date:
+        description: '填写目标出刊周内任一天 YYYY-MM-DD，留空使用北京时间当天'
+        type: string
+
+concurrency:
+  group: weekly-blog-main
+  cancel-in-progress: false
 
 jobs:
   generate:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.1
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
         with:
-          node-version: '20'
+          node-version: '24'
+          cache: npm
 
-      - name: Generate weekly blogs
+      - run: npm ci
+      - run: node --test
+
+      - name: 生成一份周报
+        id: digest
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
           OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
-        run: node scripts/generate-weekly-blogs.js
-
-      - name: Verify generated posts
+          DIGEST_DATE: ${{ inputs.date }}
         run: |
-          TODAY=$(date -u +%Y-%m-%d)
-          FILES="source/_posts/${TODAY}-weekly-ai-news.md source/_posts/${TODAY}-weekly-github-trending.md"
-          for f in $FILES; do
-            if [ -f "$f" ]; then node scripts/verify-post.js "$f"; fi
-          done
+          day="${DIGEST_DATE:-$(TZ=Asia/Shanghai date +%F)}"
+          node scripts/generate-weekly-blogs.js --date "$day"
 
-      - name: Build check (hexo generate)
-        run: |
-          npm install --silent
-          npx hexo generate
+      - name: 校验周报
+        env:
+          POST: ${{ steps.digest.outputs.post }}
+        run: node scripts/verify-post.js "$POST"
 
-      - name: Commit and push new blog posts
+      - run: npm run build
+
+      - name: 发布周报
+        env:
+          POST: ${{ steps.digest.outputs.post }}
         run: |
+          git add -- "$POST"
+          if git diff --cached --quiet; then
+            echo "该日期的周报已经发布"
+            exit 0
+          fi
           git config user.name "blog-bot"
           git config user.email "2103859514@qq.com"
-          git add source/_posts/*.md
-          if git diff --cached --quiet; then
-            echo "No new posts to commit"
-          else
-            git commit -m "auto: weekly blog generation $(date +%Y-%m-%d)"
-            git pull --rebase origin main
-            git push
-          fi
+          git commit -m "auto: publish $(basename "$POST" .md)"
+          git pull --rebase origin main
+          git push origin HEAD:main

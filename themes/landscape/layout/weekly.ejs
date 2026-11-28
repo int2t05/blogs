@@ -1,0 +1,23 @@
+<%
+// 给合并前后的周报提供同一个入口，保留原文 URL。
+const weeklyPosts = site.posts.sort('date', -1).toArray().filter(post =>
+  /(?:weekly-digest|weekly-ai-news|weekly-github-trending)\.md$/i.test(post.source || '')
+);
+let year = '';
+%>
+<h1 class="page-title">科技与科研周报</h1>
+<% weeklyPosts.forEach(function(post) {
+  const currentYear = date(post.date, 'YYYY');
+  if (currentYear !== year) {
+    year = currentYear;
+%>
+  <h2 class="archive-year"><%= year %></h2>
+<% } %>
+  <div class="archive-item">
+    <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+    <a href="<%= url_for(post.path) %>"><%= post.title %></a>
+  </div>
+<% }); %>
+<% if (!weeklyPosts.length) { %>
+  <p>周报发布后会显示在这里。</p>
+<% } %>
