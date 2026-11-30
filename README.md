@@ -186,7 +186,7 @@ feed:
 
 ## 科技与科研周报
 
-[周报归档](https://blog.int2t.com/weekly/)收录科技与科研周报及历期 AI、GitHub 趋势周报。GitHub Actions 每周一北京时间 10:00 读取上一周周一至周日的上游产出，生成一篇 `source/_posts/YYYY-MM-DD-weekly-digest.md`。文件日期固定为出刊周的周一，同周补跑复用已有文章，保留人工修改。
+[周报归档](https://blog.int2t.com/weekly/)收录科技与科研周报及历期 AI、GitHub 趋势周报。GitHub Actions 每周一北京时间 10:17 读取上一周周一至周日的上游产出，生成一篇 `source/_posts/YYYY-MM-DD-weekly-digest.md`。文件日期固定为出刊周的周一，同周补跑复用已有文章，保留人工修改。
 
 | 来源 | 读取方式 |
 |---|---|
@@ -204,11 +204,11 @@ npm ci
 node scripts/generate-weekly-blogs.js --date 2026-11-23 --check-sources
 # 配好 OPENAI_API_KEY 等环境变量后，审阅真实生成内容。
 node scripts/generate-weekly-blogs.js --date 2026-11-23 --stdout
-node --test
 npm run build
+node --test
 ~~~
 
-Actions 复用仓库已有的 `OPENAI_API_KEY`、`OPENAI_BASE_URL` 和 `OPENAI_MODEL`。缺刊可从 [周报工作流](https://github.com/int2t05/blogs/actions/workflows/weekly-blog.yml)手动填入目标出刊周内的任一天。模型输出先通过引用和结构校验，Hexo 构建成功后工作流只提交该期的一篇周报。
+Actions 复用仓库已有的 `OPENAI_API_KEY`、`OPENAI_BASE_URL` 和 `OPENAI_MODEL`。缺刊可从 [周报工作流](https://github.com/int2t05/blogs/actions/workflows/weekly-blog.yml)手动填入目标出刊周内的任一天。通过引用和结构校验后构建 Hexo，再测试生成的静态资源。通过后工作流只提交该期的一篇周报。
 
 ## 部署
 

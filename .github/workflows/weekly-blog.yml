@@ -2,7 +2,7 @@ name: Weekly Digest
 
 on:
   schedule:
-    - cron: '0 2 * * 1' # 北京时间周一 10:00
+    - cron: '17 2 * * 1' # 北京时间周一 10:17，避开整点调度高峰。
   workflow_dispatch:
     inputs:
       date:
@@ -29,8 +29,6 @@ jobs:
           cache: npm
 
       - run: npm ci
-      - run: node --test
-
       - name: 生成一份周报
         id: digest
         env:
@@ -48,6 +46,8 @@ jobs:
         run: node scripts/verify-post.js "$POST"
 
       - run: npm run build
+      # Mermaid 渲染测试直接读取 Hexo 构建生成的静态资源。
+      - run: node --test
 
       - name: 发布周报
         env:
