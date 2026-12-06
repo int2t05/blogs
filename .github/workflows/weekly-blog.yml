@@ -2,7 +2,8 @@ name: Weekly Digest
 
 on:
   schedule:
-    - cron: '17 2 * * 1' # 北京时间周一 10:17，避开整点调度高峰。
+    - cron: '17 2 * * 1' # 主窗口：北京时间周一 10:17，避开整点调度高峰。
+    - cron: '47 6 * * 1' # 兜底窗口：北京时间周一 14:47（防 GitHub 定时丢失）。
   workflow_dispatch:
     inputs:
       date:
@@ -23,13 +24,28 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7.0.1
+
+      - name: 兜底窗口幂等检查
+        id: check
+        run: |
+          day="$(TZ=Asia/Shanghai date +%F)"
+          if [[ "${GITHUB_EVENT_NAME}" == "schedule" && -f "source/_posts/${day}-weekly-digest.md" ]]; then
+            echo "本周周报 source/_posts/${day}-weekly-digest.md 已存在，跳过兜底触发。"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-node@v7.1.0
+        if: steps.check.outputs.skip != 'true'
         with:
           node-version: '24'
           cache: npm
 
-      - run: npm ci
+      - if: steps.check.outputs.skip != 'true'
+        run: npm ci
       - name: 生成一份周报
+        if: steps.check.outputs.skip != 'true'
         id: digest
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -41,15 +57,19 @@ jobs:
           node scripts/generate-weekly-blogs.js --date "$day"
 
       - name: 校验周报
+        if: steps.check.outputs.skip != 'true'
         env:
           POST: ${{ steps.digest.outputs.post }}
         run: node scripts/verify-post.js "$POST"
 
-      - run: npm run build
+      - if: steps.check.outputs.skip != 'true'
+        run: npm run build
       # Mermaid 渲染测试直接读取 Hexo 构建生成的静态资源。
-      - run: node --test
+      - if: steps.check.outputs.skip != 'true'
+        run: node --test
 
       - name: 发布周报
+        if: steps.check.outputs.skip != 'true'
         env:
           POST: ${{ steps.digest.outputs.post }}
         run: |
