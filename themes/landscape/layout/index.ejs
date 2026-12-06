@@ -1,35 +1,63 @@
-<!-- 作者卡片 -->
+<!-- 成熟编辑部头版 Hero：左图右文 + 清晰站点定位 + 线性图标外链 -->
 <% if (theme.author) { %>
-<section class="author-card">
-  <% if (theme.author.avatar) { %>
-    <img class="author-avatar" src="<%= theme.author.avatar %>" alt="<%= theme.author.name %>" width="72" height="72">
-  <% } %>
-  <h1 class="author-name"><%= theme.author.name %></h1>
-  <% if (theme.author.bio) { %>
-    <p class="author-bio"><%= theme.author.bio %></p>
-  <% } %>
-</section>
+<section class="editorial-hero">
+  <div class="hero-main">
+    <% if (theme.author.avatar) { %>
+      <img class="hero-avatar" src="<%= theme.author.avatar %>" alt="<%= theme.author.name %>" width="68" height="68">
+    <% } %>
+    <div class="hero-copy">
+      <div class="hero-kicker"><%= config.title %> · 个人工程与科研笔记</div>
+      <h1 class="hero-name"><%= theme.author.name %></h1>
+      <% if (theme.author.bio) { %>
+        <p class="hero-bio"><%= theme.author.bio %></p>
+      <% } %>
+    </div>
+  </div>
 
-<div class="author-social">
-  <%
-    var icons = { GitHub: '&#x25C6;', Email: '&#x2709;', RSS: '&#x21BB;' };
-    if (theme.social) {
-      for (var label in theme.social) {
-        var url = theme.social[label];
-        var display = url.replace('https://', '').replace('mailto:', '');
-  %>
-      <a class="social-link" href="<%= url %>">
-        <span class="social-icon"><%- icons[label] || '&#x25CF;' %></span>
-        <span><%= display %></span>
+  <div class="hero-actions">
+    <a class="hero-link hero-link--primary" href="/sources/">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>信息源矩阵</span>
+    </a>
+    <a class="hero-link" href="/weekly/">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>科技周报</span>
+    </a>
+    <% if (theme.social && theme.social.GitHub) { %>
+      <a class="hero-link" href="<%= theme.social.GitHub %>" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        <span>GitHub</span>
       </a>
-  <%  }
-    } %>
-  <a class="social-link" href="<%= url_for(config.feed.path) %>">
-    <span class="social-icon"><%- icons.RSS %></span>
-    <span>Atom 订阅</span>
-  </a>
-</div>
+    <% } %>
+    <% if (theme.social && theme.social.Email) { %>
+      <a class="hero-link" href="<%= theme.social.Email %>">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>邮箱</span>
+      </a>
+    <% } %>
+    <a class="hero-link" href="<%= url_for(config.feed.path) %>">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+      <span>Atom</span>
+    </a>
+    <span class="hero-stat">已发布 <%= site.posts.length %> 篇</span>
+  </div>
+</section>
 <% } %>
+
+<!-- 信息源快捷入口条 -->
+<nav class="hub-strip" aria-label="信息源快捷入口">
+  <span class="hub-strip-label">信息源</span>
+  <div class="hub-strip-links">
+    <a class="hub-pill" href="https://int2t05.github.io/auto-trend/" target="_blank" rel="noopener noreferrer"><span class="hub-dot" style="background:#0066cc;"></span>Auto-Trend</a>
+    <a class="hub-pill" href="https://int2t05.github.io/feedmerge/" target="_blank" rel="noopener noreferrer"><span class="hub-dot" style="background:#0e7c7b;"></span>FeedMerge</a>
+    <a class="hub-pill" href="https://int2t05.github.io/rss-reader/" target="_blank" rel="noopener noreferrer"><span class="hub-dot" style="background:#b45d14;"></span>rss-reader</a>
+    <a class="hub-pill" href="https://int2t05.github.io/rss-feed/" target="_blank" rel="noopener noreferrer"><span class="hub-dot" style="background:#b43e0b;"></span>rss-feed</a>
+    <a class="hub-pill" href="https://int2t05.github.io/zotero-arxiv-daily/" target="_blank" rel="noopener noreferrer"><span class="hub-dot" style="background:#a62639;"></span>arXiv 精选</a>
+    <a class="hub-pill" href="https://fluxsift.vip.cpolar.cn/" target="_blank" rel="noopener noreferrer"><span class="hub-dot" style="background:#18794e;"></span>FluxSift</a>
+    <a class="hub-pill" href="https://stardissectint2t.vip.cpolar.cn/" target="_blank" rel="noopener noreferrer"><span class="hub-dot" style="background:#8a5a19;"></span>StarDissect</a>
+  </div>
+  <a class="hub-strip-more" href="/sources/">全部 →</a>
+</nav>
 
 <!-- 顶部标签筛选栏：list.js 动态填充按钮；无 JS 时为空（首屏全量） -->
 <div class="tag-filter-bar" id="tag-filter-bar"></div>
@@ -38,18 +66,19 @@
 <div class="post-list" id="post-list">
   <% page.posts.each(function(post){ %>
     <article class="post-card" data-permalink="<%= url_for(post.path) %>" tabindex="0">
-      <h2 class="post-card-title">
-        <a href="<%= url_for(post.path) %>"><%= post.title %></a>
-      </h2>
-      <div class="post-card-meta">
-        <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
-        <% if (post.tags.length) { %>
-          <span class="sep">·</span>
-          <span class="tag-chip"><%= post.tags.map(t => t.name).join(' · ') %></span>
-        <% } %>
+      <div class="post-card-head">
+        <h2 class="post-card-title">
+          <a href="<%= url_for(post.path) %>"><%= post.title %></a>
+        </h2>
+        <time class="post-card-date" datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
       </div>
       <% if (post.excerpt) { %>
         <p class="post-card-excerpt"><%= post.excerpt %></p>
+      <% } %>
+      <% if (post.tags.length) { %>
+        <div class="post-card-meta">
+          <span class="tag-chip"><%= post.tags.map(t => t.name).join(' · ') %></span>
+        </div>
       <% } %>
     </article>
   <% }); %>

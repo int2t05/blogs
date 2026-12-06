@@ -21,13 +21,16 @@ body {
 /* ── 排版层级 ── */
 h1, h2, h3 {
   font-family: var(--font-display);
-  font-weight: var(--weight-normal);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.015em;
   color: var(--color-ink);
   margin: 0 0 var(--spacing-md);
 }
 
 h1 {
   font-size: var(--text-h1);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.02em;
   line-height: var(--leading-tight);
 }
 
@@ -62,9 +65,11 @@ code, pre {
 
 blockquote {
   margin: var(--spacing-lg) 0;
-  padding-left: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
   border-left: 3px solid var(--color-primary);
-  color: var(--color-muted);
+  background: var(--color-surface-subtle);
+  border-radius: 0 var(--rounded-md) var(--rounded-md) 0;
+  color: var(--color-body);
 }
 
 hr {
