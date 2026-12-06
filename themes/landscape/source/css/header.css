@@ -35,11 +35,13 @@ body {
 }
 
 .site-header .container {
+  max-width: 1240px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: var(--spacing-md);
-  padding-bottom: var(--spacing-md);
+  gap: var(--spacing-md);
+  padding-top: 12px;
+  padding-bottom: 12px;
 }
 
 /* ── 站点标题 ── */

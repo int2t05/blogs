@@ -26,16 +26,18 @@
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  /* ── 卡片 HTML ── */
+  /* ── 卡片 HTML（与 index.ejs 成熟三栏卡片结构严格同步） ── */
   function cardHTML(p) {
-    var tags = (p.tags || []).join(' · ');
+    var tagList = (p.tags || []).slice(0, 4).map(function (t) {
+      return '<span class="tag-chip">' + esc(t) + '</span>';
+    }).join('');
     return '<article class="post-card" data-permalink="' + esc(p.url) + '" tabindex="0">' +
-      '<h2 class="post-card-title"><a href="' + esc(p.url) + '">' + esc(p.title) + '</a></h2>' +
-      '<div class="post-card-meta">' +
-        '<time datetime="' + esc(p.date) + '">' + esc(p.date) + '</time>' +
-        (tags ? '<span class="sep">·</span><span class="tag-chip">' + esc(tags) + '</span>' : '') +
+      '<div class="post-card-head">' +
+        '<h2 class="post-card-title"><a href="' + esc(p.url) + '">' + esc(p.title) + '</a></h2>' +
+        '<time class="post-card-date" datetime="' + esc(p.date) + '">' + esc(p.date) + '</time>' +
       '</div>' +
       (p.excerpt ? '<p class="post-card-excerpt">' + esc(p.excerpt) + '</p>' : '') +
+      (tagList ? '<div class="post-card-meta">' + tagList + '</div>' : '') +
     '</article>';
   }
 
