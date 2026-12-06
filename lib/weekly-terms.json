@@ -50,5 +50,117 @@
   "tActions": [
     "GitHub Actions",
     "https://docs.github.com/en/actions"
+  ],
+  "tTransformer": [
+    "Transformer 架构",
+    "https://arxiv.org/abs/1706.03762"
+  ],
+  "tLoRA": [
+    "低秩适配 LoRA",
+    "https://arxiv.org/abs/2106.09685"
+  ],
+  "tDPO": [
+    "直接偏好优化 DPO",
+    "https://arxiv.org/abs/2305.18290"
+  ],
+  "tRLHF": [
+    "基于人类反馈的强化学习 RLHF",
+    "https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback"
+  ],
+  "tCoT": [
+    "思维链 Chain-of-Thought",
+    "https://arxiv.org/abs/2201.11903"
+  ],
+  "tMoE": [
+    "混合专家模型 MoE",
+    "https://en.wikipedia.org/wiki/Mixture_of_experts"
+  ],
+  "tAttention": [
+    "注意力机制",
+    "https://en.wikipedia.org/wiki/Attention_(machine_learning)"
+  ],
+  "tEmbedding": [
+    "词嵌入 Embedding",
+    "https://en.wikipedia.org/wiki/Word_embedding"
+  ],
+  "tFineTuning": [
+    "模型微调 Fine-tuning",
+    "https://en.wikipedia.org/wiki/Fine-tuning_(deep_learning)"
+  ],
+  "tDistillation": [
+    "知识蒸馏 Knowledge Distillation",
+    "https://arxiv.org/abs/1503.02531"
+  ],
+  "tSpeculative": [
+    "投机解码 Speculative Decoding",
+    "https://arxiv.org/abs/2211.17192"
+  ],
+  "tFlashAttention": [
+    "FlashAttention",
+    "https://arxiv.org/abs/2205.14135"
+  ],
+  "tvLLM": [
+    "vLLM 推理引擎",
+    "https://docs.vllm.ai/en/latest/"
+  ],
+  "tOllama": [
+    "Ollama 本地模型运行工具",
+    "https://ollama.com/"
+  ],
+  "tSQLiteWAL": [
+    "SQLite WAL 预写日志",
+    "https://www.sqlite.org/wal.html"
+  ],
+  "tFTS5": [
+    "SQLite FTS5 全文检索",
+    "https://www.sqlite.org/fts5.html"
+  ],
+  "tFastAPI": [
+    "FastAPI",
+    "https://fastapi.tiangolo.com/"
+  ],
+  "tDocker": [
+    "Docker 容器",
+    "https://docs.docker.com/"
+  ],
+  "tKubernetes": [
+    "Kubernetes 容器编排",
+    "https://kubernetes.io/docs/home/"
+  ],
+  "tWasm": [
+    "WebAssembly",
+    "https://webassembly.org/"
+  ],
+  "tRSS": [
+    "RSS 聚合订阅",
+    "https://en.wikipedia.org/wiki/RSS"
+  ],
+  "tArXiv": [
+    "arXiv 预印本平台",
+    "https://info.arxiv.org/about/index.html"
+  ],
+  "tAblation": [
+    "消融实验 Ablation Study",
+    "https://en.wikipedia.org/wiki/Ablation_(artificial_intelligence)"
+  ],
+  "tFederated": [
+    "联邦学习 Federated Learning",
+    "https://en.wikipedia.org/wiki/Federated_learning"
+  ],
+  "tMultiAgent": [
+    "多智能体系统 Multi-Agent System",
+    "https://en.wikipedia.org/wiki/Multi-agent_system"
+  ],
+  "tRust": [
+    "Rust 语言",
+    "https://www.rust-lang.org/"
+  ],
+  "tPythonUV": [
+    "uv 包管理器",
+    "https://docs.astral.sh/uv/"
+  ],
+  "tMermaid": [
+    "Mermaid 图表语法",
+    "https://mermaid.js.org/"
   ]
 }
