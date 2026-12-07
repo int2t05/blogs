@@ -162,5 +162,69 @@
   "tMermaid": [
     "Mermaid 图表语法",
     "https://mermaid.js.org/"
+  ],
+  "tPQC": [
+    "后量子密码 Post-Quantum Cryptography",
+    "https://en.wikipedia.org/wiki/Post-quantum_cryptography"
+  ],
+  "tLattice": [
+    "格密码 Lattice-based Cryptography",
+    "https://en.wikipedia.org/wiki/Lattice-based_cryptography"
+  ],
+  "tECDSA": [
+    "椭圆曲线数字签名 ECDSA",
+    "https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm"
+  ],
+  "tWireGuard": [
+    "WireGuard VPN 协议",
+    "https://www.wireguard.com/"
+  ],
+  "tKVCache": [
+    "KV 缓存",
+    "https://huggingface.co/docs/transformers/main/en/kv_cache"
+  ],
+  "tNSGA2": [
+    "NSGA-II 多目标进化算法",
+    "https://en.wikipedia.org/wiki/Multi-objective_optimization"
+  ],
+  "tGP": [
+    "遗传规划 Genetic Programming",
+    "https://en.wikipedia.org/wiki/Genetic_programming"
+  ],
+  "tSymReg": [
+    "符号回归 Symbolic Regression",
+    "https://en.wikipedia.org/wiki/Symbolic_regression"
+  ],
+  "tCI": [
+    "置信区间 Confidence Interval",
+    "https://en.wikipedia.org/wiki/Confidence_interval"
+  ],
+  "tLlamaCpp": [
+    "llama.cpp 本地推理引擎",
+    "https://github.com/ggml-org/llama.cpp"
+  ],
+  "tDatasette": [
+    "Datasette 数据探索工具",
+    "https://datasette.io/"
+  ],
+  "tHTTP3": [
+    "HTTP/3 协议",
+    "https://en.wikipedia.org/wiki/HTTP/3"
+  ],
+  "tQUIC": [
+    "QUIC 传输协议",
+    "https://en.wikipedia.org/wiki/QUIC"
+  ],
+  "tOTel": [
+    "OpenTelemetry 可观测性标准",
+    "https://opentelemetry.io/docs/"
+  ],
+  "tRepro": [
+    "可复现性 Reproducibility",
+    "https://en.wikipedia.org/wiki/Reproducibility"
+  ],
+  "tBench": [
+    "基准测试 Benchmark",
+    "https://en.wikipedia.org/wiki/Benchmark_(computing)"
   ]
 }
