@@ -1,48 +1,58 @@
 ---
-title: "科技与科研周报：LLM 驱动的进化搜索成为主线，后量子迁移从论文走向工程"
+title: "科技与科研周报：LLM 驱动的算法进化与后量子密码迁移"
 date: 2026-12-07 10:00:00
 categories: tech
 tags: [周报, AI, 科研]
 slug: weekly-digest
-excerpt: "本周 LLM 与进化计算在求解器、基准生成与科研智能体上密集交汇，同时后量子密码迁移从论文讨论进入浏览器与协议层的工程安排。"
+excerpt: "本周 LLM 智能体在组合优化与算法设计上取得可复现进展，同时后量子密码迁移从建议走向工程落地。"
 ---
 
 > 阅读窗口为北京时间 2026-11-30 至 2026-12-06。
 >
-> 本期读到 7 个来源的内容：rss-reader、Auto-Trend、Zotero arXiv Daily、Horizon、FeedMerge、rss-feed、StarDissect。
+> 本期读到 8 个来源的内容：rss-reader、Auto-Trend、Zotero arXiv Daily、Horizon、FeedMerge、rss-feed、StarDissect、FluxSift。
 >
-> 读取覆盖未满七天：Auto-Trend（6/7 日）、Zotero arXiv Daily（5/7 日）、Horizon（6/7 日）、FeedMerge（6/7 日）、FluxSift（0/7 日）。
+> 读取覆盖未满七天：Auto-Trend（6/7 日）、Zotero arXiv Daily（5/7 日）、Horizon（6/7 日）。
 
-本周值得停下来读的进展集中在两条线上：一是 LLM 智能体与进化式搜索的结合，从组合优化求解器一路延伸到基准问题生成和科研流程本身；二是后量子密码迁移，从 Anthropic 的格密码论文扩散到浏览器信任策略与协议默认值。科研方法层面，几篇论文对评估指标、基准偏置和可复现性提出了可直接复测的质疑。
+本周两条主线并行：一边是 LLM 智能体与进化搜索结合，在组合优化、基准生成和科研自动化上产出可复现结果；另一边是后量子密码迁移从机构建议变成浏览器、VPN 与签名协议的具体工程动作。以下按对读者实践的影响排序。
 
-## LLM 与进化搜索：从求解器到基准生成
+## LLM 与进化计算：从求解器演化到基准生成
 
-本周最集中的信号是 LLM 智能体被放进进化式搜索循环，用来改进已有算法而非只生成代码片段。EpicCO 把求解器改进形式化为完整源码上的演化搜索，用岛屿模型让主岛与侦察岛的智能体并行修改，在 8 个 SOTA 求解器、11 个公开基准上全部取得改进，车辆路径差距由 0.238% 降至 0.089%，中位 LLM 成本每问题约 57 美元 [EpicCO](<https://arxiv.org/abs/2612.02477>)。这类结果的价值在于给出了成本与增益的对照，读者可以据此判断是否值得在小问题上复测。
+本周多篇预印本把 LLM 当作进化算子，直接搜索算法源码而非调参。EpicCO 用岛屿模型让 LLM 智能体修改八个开源组合优化求解器的完整源码，在 11 个公开基准上全部取得新最优，车辆路径差距从 0.238% 降到 0.089%，中位成本约每问题 57 美元（作者自报，尚未同行评审）。
 
-同一思路也出现在基准构造与算法发现上。有论文把大模型当作交叉、变异算子，直接进化数学公式形式的多目标基准问题，生成的问题分别有利于 NSGA-II 与 MOEA/D，说明基准本身可以被“设计”出来 [多目标基准生成](<https://arxiv.org/abs/2611.40474>)。另一项工作用 LLM 引导的算法进化搜索最小二乘算法，在 SUSY 粒子物理数据的核回归任务上比优化基线快约 2 倍，并把提速分解归因于算法改动、超参优化与代码工程 [最小二乘算法发现](<https://arxiv.org/abs/2611.40024>)。对做[进化计算](<https://en.wikipedia.org/wiki/Evolutionary_computation>)的读者，这三条共同提示：评估时要区分算法本身的贡献与工程实现带来的增益。
+另一条思路是把 LLM 用于生成评测问题本身。有论文让 LLM 充当交叉与变异算子，直接进化出数学公式形式的多目标基准问题，生成的问题分别有利于 [NSGA-II](<https://en.wikipedia.org/wiki/Multi-objective_optimization>) 与 MOEA/D，说明基准设计可以按需定制。这对做 [消融实验](<https://en.wikipedia.org/wiki/Ablation_(artificial_intelligence)>) 的读者有直接价值：与其在固定基准上比较，不如先确认基准是否偏向某一类算法。
 
-更贴近科研流程的是 Group Evolution：每个智能体既提议结果又互为盲评审，结果须通过机器检查与三名评审才能进入共享库，报告称在一次 15.6 小时运行中解决了对抗性老虎机记忆开放问题，证明通过 [Lean](<https://lean-lang.org/>) 内核检查 [Group Evolution](<https://arxiv.org/abs/2612.00750>)。这类设计把“选择”从分数排序换成了同行评审，值得关注其可归因性，但目前仍是作者自报。
+更值得复测的是评估方法学。一项筛查 330 个 LLM 自动设计优化算法的研究发现，基准中心偏置会诱发算法中心偏好并损害泛化；另一篇论文指出 [符号回归](<https://en.wikipedia.org/wiki/Symbolic_regression>) 中误差与复杂度的评估指标与实际成功标准错位，可能误导 [遗传规划](<https://en.wikipedia.org/wiki/Genetic_programming>) 的搜索方向。两篇都提示：自动算法设计的瓶颈可能不在搜索能力，而在评测口径。
 
-## 评估与可复现性：几处值得低成本复测的质疑
+工程侧也有对应进展。EvoScore 在在线二维条带装箱上把平均利用率做到 0.8472，胜过 11 个经典基线与标准 FunSearch；ReAPO 则论证简单的 ReAct 智能体循环在提示优化上可匹敌 GEPA 等进化方法，且评估 rollout 少 2 至 7 倍。对预算有限的团队，后者意味着不必先搭复杂进化框架。
 
-本周有几篇论文直接质疑现有评估方式，适合用公开数据做小规模复核。一项筛查 330 个 LLM 自动设计优化算法的研究发现，基准中心偏置会诱发算法中心偏好并损害泛化性能 [基准偏置](<https://arxiv.org/abs/2611.35819>)。这与另一篇关于符号回归的论文呼应：误差与复杂度的评估指标与实际成功标准错位，可能误导遗传规划搜索方向 [符号回归指标](<https://arxiv.org/abs/2612.00395>)。两篇合起来说明，自动算法设计的“提升”可能部分来自评估口径。
+来源 [EpicCO: Evolving Frontier Solvers for Combinatorial Optimization with LLM Agents](<https://arxiv.org/abs/2612.02477>) · [Automatic Generation of Multi-Objective Optimization Benchmark Problems via Evolutionary Algorithms and Large Language Models](<https://arxiv.org/abs/2611.40474>) · [研究相关：arXiv 新论文筛查 330 个 LLM 自动设计的优化算法，发现基准中心偏置会诱发算法中心偏好并损害泛化性能。](<https://arxiv.org/abs/2611.35819>) · [研究相关：arXiv 新论文指出符号回归中误差与复杂度的评估指标与实际成功标准错位，可能误导遗传规划搜索方向。](<https://arxiv.org/abs/2612.00395>) · [EvoScore: LLM-Guided Evolutionary Program Search for Online Two-Dimensional Strip-Packing Heuristics](<https://arxiv.org/abs/2611.35655v1>) · [Simplicity is Enough: ReAct Agents for Prompt Optimization](<https://arxiv.org/abs/2611.36061v1>)。
 
-系统层面的审计同样具体。一篇对 62 个多 LoRA 服务系统论文的实证研究发现，27 篇中“vLLM”基线至少指五种配置，增益从百分之几到 57.9 倍不可排序，仅 24/62 系统工件可查 [多 LoRA 评估审计](<https://arxiv.org/abs/2611.35270v1>)。对做[低秩适配 LoRA](<https://arxiv.org/abs/2106.09685>) 部署的读者，这意味着跨论文比较吞吐数字前应先确认基线配置。另一项工作则给出正面案例：Prelude 9B 以 Apache 2.0 开放基础模型、中间检查点、训练数据、配置与日志，公开的是完整训练链路而非仅权重 [Prelude 9B](<https://openeurollm.eu/blog/prelude-announcement>)。
+## 科研自动化：智能体做研究，验证仍是瓶颈
 
-方法学上还有一条可直接借鉴的提醒：提示词优化论文 ReAPO 报告，多次运行的置信区间显示单次评估容易因 LLM 方差误导结论 [ReAPO](<https://arxiv.org/abs/2611.36061v1>)。做小样本对照时，重复运行并报告区间比单次分数更可靠。
+BAIR 发布的 FrontierCS 2 基准让 AI 智能体重写论文核心贡献，48 项任务中最强智能体完成 28 项。同一周，微软研究员公开指出自进化智能体尚未学会自主发现问题，缺少科研品味；另有论文用 108 次运行、832 次干预证明，周期性要求智能体挑战自身假设能提升探索广度，但改进效应在不同分层间并不一致。
 
-## 后量子迁移：从论文争议到浏览器与协议默认值
+Anthropic 的形式化数学项目是本周最受关注也最需谨慎的案例。其内部模型产出四篇格密码论文，385 个定理全部通过 [Lean](<https://lean-lang.org/>) 验证，但公司明确表示未发现对主流格密码系统的经典攻击改进，现实密钥长度下算法仍远慢于现有方法。密码事件审查组的初步评估也认为，这些结果反而加强了非结构化格的理论基础。
 
-Anthropic 的四篇格密码论文本周持续发酵。其核心主张是一种量子算法在理论上能更快求解 ML-KEM 与 ML-DSA 依赖的部分格问题，但只在密钥长度远超实际部署规模时成立，现实密钥长度下仍比现有方法慢得多，Anthropic 称未能扩展成现实攻击 [格密码论文](<https://cirg.org/statements/1/>)。密码事件审查组 CIRG 的初步评估认为，该研究未改进对主流格密码系统的经典攻击，也未改进对非结构化格的量子攻击，反而加强了非结构化格的理论基础，并建议标准化更多不同设计的公钥方案 [CIRG 评估](<https://cirg.org/statements/1/?dedupe>)。
+对读者而言，可迁移的经验是验证分层：脚本断言、独立审稿与形式化证明各管一段，验证器放在智能体控制之外。LAIF 框架按此思路在两个月内发布 264 项结果，覆盖 44 个领域，其中 148 项含 Lean 部分，作者自己声明未经同行评审、可能含错。这类自研究产出的可信度，取决于验证链是否独立于生成者。
 
-工程侧的动作更值得读者留意。Chrome 安全团队宣布自 2027 年 3 月 15 日起停止信任使用 ECDSA P-256 密钥的 CA，证书链位于这类 CA 下的网站须更换证书 [Chrome 策略](<https://blog.google/security/keeping-https-connections-safe-in-chrome/>)。同日 Mozilla 表示，在无法使用混合后量子方案时优先 P-384 而非 P-256。OpenSSH 的一项代码提交把默认生成的密钥类型切换为 ECDSA NISTP384，已有密钥不会被自动替换 [OpenSSH 默认值](<https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8>)。Tailscale v1.106 为基于 WireGuard 的网状 VPN 引入后量子密钥交换，但认证仍依赖曲线，整个握手尚未实现后量子安全 [Tailscale](<https://tailscale.com/blog/pqc-key-exchange>)。
+来源 [BAIR 发布 FrontierCS 2 基准，让 AI 智能体重写论文核心贡献，最强智能体在 48 项任务中完成 28 项。](<http://bair.berkeley.edu/blog/2026/12/02/fcs2/>) · [研究相关：微软研究员杨一帆称自进化智能体尚未学会自主发现问题，仍缺少科研品味。](<https://www.infoq.cn/article/v7090quJBfSSgYkqXKNU>) · [Think Again: Self-challenging Interventions for Autonomous ML Research](<https://arxiv.org/abs/2612.01040>) · [Anthropic 内部模型连发4篇论文，385个定理全部通过 Lean 验证，直指后量子密码。](<https://www.qbitai.com/2026/12/514115.html>) · [CIRG 评估 Anthropic 格密码发现，呼吁公钥方案多样化](<https://cirg.org/statements/1/?dedupe>) · [LAIF: Autoresearch for the Rest of Us. A Framework for Open Computational Problems, with its Results of October and November 2026](<https://arxiv.org/abs/2612.01141>)。
 
-这些变化对读者的实际影响是：如果维护站点或 SSH 服务，需要清点证书与密钥算法，并确认客户端与硬件密钥是否支持 P-384 及混合方案。NSA 的迁移建议是规划信号，而非已发生的算法破解事件 [NSA 建议](<https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/>)。
+## 后量子密码：从建议走向工程落地
 
-## GitHub 项目：Agent 技能封装与本地推理两条线
+美国国家安全局本周建议国家安全系统运营方立即启动向后量子密码迁移，第一步是清点密码资产、将 TLS 升级至 1.3。随后亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI 与 Oracle 联合表态支持，但未给出各自产品的改造时间表。
 
-本周热门仓库的主线是给编码 Agent 装技能，但值得入选的是那些有明确设计取舍、能改善研究或开发工作流的项目。Chrome DevTools 官方 MCP 服务器让编码 Agent 直接控制真实 Chrome，做性能追踪、网络与控制台调试，并复用 DevTools 前端的 trace 解析逻辑，而不是另写一套粗糙指标 [chrome-devtools-mcp](<https://github.com/ChromeDevTools/chrome-devtools-mcp>)。对做前端或网页数据采集的读者，这比让 Agent 猜页面结构更可靠。
+工程动作已经出现。Chrome 宣布 2027 年 3 月 15 日起停止信任使用 [ECDSA](<https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm>) P-256 密钥的 CA；Cloudflare 把全面后量子化目标从 2029 年提前到 2027 年；Tailscale v1.106 为基于 [WireGuard](<https://www.wireguard.com/>) 的网状 VPN 引入后量子密钥交换，但认证仍依赖椭圆曲线，握手尚未整体抗量子。OpenSSH 则新增复合 ML-DSA 87 与 ECDSA P-384 签名支持，并把默认生成密钥类型改为 P-384。
 
-本地推理侧，llama.cpp 发布 v1.0.0 并冻结 libllama 的 C API，把散落的示例统一成 llama cli 与 llama serve 两个命令，下游绑定不必再跟着 master 频繁改动 [llama.cpp](<https://github.com/ggml-org/llama.cpp>)。oMLX 面向 Apple Silicon，把 KV 缓存当持久化数据管理，内存不够就下沉到 SSD，解决 Mac 统一内存装不下长上下文的问题 [oMLX](<https://github.com/jundot/omlx>)。两者都指向同一趋势：本地跑模型的瓶颈正从算力转向缓存与内存管理。
+需要区分信号与事实。NSA 公告没有提供 RSA 或 ECDSA 已被破解的技术证据，措辞是迁移与优先实施，而非立即停用。OpenAI 与 Anthropic 的联合声明称在测试未发布模型时发现互联网加密的数学弱点，但未公布算法、影响范围或验证细节，并明确不影响 NIST 后量子标准。对运维团队，可执行的动作是清点依赖、安排混合方案，并确认客户端与服务器版本兼容。
 
-科研工具方面，Datasette 1.0a45 新增跨表页和行页的多对多关系展示与编辑，配合 [SQLite FTS5](<https://www.sqlite.org/fts5.html>) 与 Datasette Agent，可以在本地对小型数据集做可查询的分析 [Datasette](<https://simonwillison.net/2026/Dec/1/datasette/>)。这类工具适合文献元数据或实验记录的小规模整理，但仍是 alpha 版本，不宜用于关键流程。
+来源 [NSA 建议立即启动后量子密码迁移](<https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/>) · [八家科技公司支持后量子密码迁移](<https://www.anthropic.com/news/joint-statement-post-quantum-cryptography>) · [Chrome 计划 2027 年停止信任 ECDSA P-256 证书](<https://blog.google/security/keeping-https-connections-safe-in-chrome/>) · [Cloudflare 计划 2027 年实现全面后量子化](<https://blog.cloudflare.com/project-quantum-leap/>) · [Tailscale v1.106 引入后量子密钥交换](<https://tailscale.com/blog/pqc-key-exchange>) · [OpenSSH 新增复合 ML-DSA 87 与 ECDSA p384 后量子签名支持。](<https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94>) · [Anthropic 与 OpenAI 联合声明：发现互联网加密的数学弱点](<https://www.anthropic.com/news/joint-statement-cryptography>)。
+
+## 工具与工程：本地推理与数据探索的小步改进
+
+本地推理侧，[llama.cpp](<https://github.com/ggml-org/llama.cpp>) 发布 v1.0.0 并冻结 C API，把散落的示例统一为 `llama cli` 与 `llama serve` 两个命令，下游绑定不必再跟随主干频繁改动。Qwen4-35B-A3B 以 Apache 2.0 开放权重，总参数 35B、每 token 激活 3B，官方称量化版可在单卡运行，但未附基准与模型卡细节。
+
+数据探索侧，[Datasette](<https://datasette.io/>) 1.0a45 新增多对多关系的展示与编辑，datasette-charts 0.5a0 加入日历热力图与箱线图，Datasette Agent 则把 AI 分析接进 [SQLite](<https://www.sqlite.org/wal.html>) 数据。对需要快速检查实验记录的研究者，这类工具降低了从表格到图表的摩擦，但仍属 alpha 阶段，不宜作为稳定依赖。
+
+评测方法学上，一项审计 62 个多 LoRA 服务论文的研究发现，27 篇中的「[vLLM](<https://docs.vllm.ai/en/latest/>) 基线」至少指五种配置，增益从百分之几到 57.9 倍不可排序，仅 24 个系统工件可查。这提醒读者：看到推理加速数字时，先确认基线配置与工件是否公开，再决定是否复测。
+
+来源 [ggml-org/llama.cpp](<https://github.com/ggml-org/llama.cpp>) · [千问开源 Qwen4-35B-A3B 多模态 MoE 模型](<https://mp.weixin.qq.com/s/Mbuj_B5_cB-M-ZEtW_3_Ug>) · [Datasette 1.0a45 支持多对多关系展示与编辑](<https://simonwillison.net/2026/Dec/1/datasette/>) · [Simon Willison 发布 datasette-charts 0.5a0，为 Datasette 新增日历热力图、箱线图等三种图表类型。](<https://simonwillison.net/2026/Nov/28/datasette-charts/>) · [Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)](<https://simonwillison.net/2026/Dec/5/datasette-agent/>) · [How Are Multi-Adapter LLM Serving Systems Evaluated? An Empirical Study of Baselines, Workloads and Artifacts in 62 Multi-LoRA Serving Papers](<https://arxiv.org/abs/2611.35270v1>)。
