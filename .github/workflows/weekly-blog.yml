@@ -10,6 +10,10 @@ on:
       date:
         description: '填写目标出刊周内任一天 YYYY-MM-DD，留空使用北京时间当天'
         type: string
+      force:
+        description: '若该期周报已存在，是否覆盖重生成（默认 false 保护已有文稿）'
+        type: boolean
+        default: false
 
 concurrency:
   group: weekly-blog-main
@@ -53,9 +57,14 @@ jobs:
           OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
           OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
           DIGEST_DATE: ${{ inputs.date }}
+          DIGEST_FORCE: ${{ inputs.force }}
         run: |
           day="${DIGEST_DATE:-$(TZ=Asia/Shanghai date +%F)}"
-          node scripts/generate-weekly-blogs.js --date "$day"
+          if [[ "${DIGEST_FORCE}" == "true" ]]; then
+            node scripts/generate-weekly-blogs.js --date "$day" --force
+          else
+            node scripts/generate-weekly-blogs.js --date "$day"
+          fi
 
       - name: 校验周报
         if: steps.check.outputs.skip != 'true'

@@ -175,6 +175,7 @@ async function render(result, date, days, evidence, coverage, verifyTerm = read)
 async function main(argv = process.argv.slice(2)) {
   const { values } = parseArgs({ args: argv, options: {
     date: { type: 'string' }, 'check-sources': { type: 'boolean' }, 'stdout': { type: 'boolean' },
+    force: { type: 'boolean' },
   } });
   const { issueDate: date, days } = completedWeek(values.date || dayOf(new Date()));
   const post = 'source/_posts/' + date + '-weekly-digest.md';
@@ -182,7 +183,8 @@ async function main(argv = process.argv.slice(2)) {
   if (!values['check-sources'] && !values.stdout && process.env.GITHUB_OUTPUT) {
     await fs.appendFile(process.env.GITHUB_OUTPUT, 'post=' + post + '\n');
   }
-  if (!values['check-sources'] && !values.stdout && await fs.access(file).then(() => true, () => false)) {
+  if (!values['check-sources'] && !values.stdout && !values.force &&
+      await fs.access(file).then(() => true, () => false)) {
     console.log('已存在同日周报', file);
     return;
   }
@@ -226,8 +228,8 @@ async function main(argv = process.argv.slice(2)) {
     console.log(markdown);
     return;
   }
-  // 通过校验后才落盘，同日重跑时保护人工编辑。
-  await fs.writeFile(file, markdown, { encoding: 'utf8', flag: 'wx' });
+  // 通过校验后才落盘；默认 wx 保护同日人工编辑，仅显式 --force 时覆盖。
+  await fs.writeFile(file, markdown, { encoding: 'utf8', flag: values.force ? 'w' : 'wx' });
   console.log('已生成', file);
 }
 
