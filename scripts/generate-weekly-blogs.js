@@ -56,15 +56,28 @@ function assembleResult(result, evidence) {
   if (typeof opening !== 'string' || !opening.trim() || !Array.isArray(sections) ||
       !sections.length || sections.length > 4) throw new Error('请返回导语和一至四节主题');
   const sources = new Map(evidence.map(x => [x.id, x.title]));
-  const blocks = sections.map(({ heading, markdown, sources: ids } = {}) => {
-    if (typeof heading !== 'string' || !heading.trim() || /[\r\n]/.test(heading) ||
-        typeof markdown !== 'string' || !markdown.trim() || !Array.isArray(ids) ||
-        !ids.length || ids.length > 5 || ids.some(id => !sources.has(id))) {
-      throw new Error('每节需要标题、正文和一至五个有效 sources ID');
+  const blocks = sections.map(({ heading, markdown, sources: rawIds } = {}) => {
+    if (typeof heading !== 'string' || !heading.trim() || /[\r\n]/.test(heading)) {
+      throw new Error('每节需要单行纯文本 heading');
+    }
+    if (typeof markdown !== 'string' || !markdown.trim()) {
+      throw new Error(`节「${heading.trim()}」缺少 markdown 正文`);
+    }
+    if (!Array.isArray(rawIds)) {
+      throw new Error(`节「${heading.trim()}」的 sources 必须为证据 ID 数组`);
+    }
+    // 兼容模型偶发带 @ 前缀或重复 ID，同时严格校验每个 ID 均属于真实证据集。
+    const ids = [...new Set(rawIds.map(id => String(id || '').trim().replace(/^@/, '')).filter(Boolean))];
+    if (!ids.length || ids.length > 8) {
+      throw new Error(`节「${heading.trim()}」的 sources 数量为 ${ids.length}（需 1 至 8 个真实证据 ID）`);
+    }
+    const invalid = ids.filter(id => !sources.has(id));
+    if (invalid.length) {
+      throw new Error(`节「${heading.trim()}」包含无效证据 ID：${invalid.join(', ')}（只能填 evidence 中的 s 编号）`);
     }
     const prose = markdown.trim().replace(/\[(s\d+)\]\(@\1\)/g, (link, id) =>
       sources.has(id) ? `[${sourceLabel(sources.get(id))}](@${id})` : link);
-    const references = [...new Set(ids)].filter(id => !prose.includes(`](@${id})`))
+    const references = ids.filter(id => !prose.includes(`](@${id})`))
       .map(id => `[${sourceLabel(sources.get(id))}](@${id})`);
     return `## ${heading.trim()}\n\n${prose}` +
       (references.length ? `\n\n来源 ${references.join(' · ')}。` : '');
