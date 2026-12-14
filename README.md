@@ -203,7 +203,7 @@ feed:
 
 ## 科技与科研周报
 
-[周报归档](https://blog.int2t.com/weekly/)收录科技与科研周报及历期 AI、GitHub 趋势周报。GitHub Actions 每周一北京时间 10:17 读取上一周周一至周日的上游产出，生成一篇 `source/_posts/YYYY-MM-DD-weekly-digest.md`。文件日期固定为出刊周的周一，同周补跑复用已有文章，保留人工修改。
+[周报归档](https://blog.int2t.com/weekly/)收录科技与科研周报及历期 AI、GitHub 趋势周报。GitHub Actions 每周日北京时间 10:17 读取上周日至周六的上游产出（14:47、20:23 为兜底窗口，当天已有周报则跳过），生成一篇 `source/_posts/YYYY-MM-DD-weekly-digest.md`。文件日期固定为出刊周的周日，同周补跑复用已有文章，保留人工修改；手动触发可用 `force` 覆盖重生成。
 
 | 来源 | 读取方式 |
 |---|---|
