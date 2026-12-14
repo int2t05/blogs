@@ -7,7 +7,7 @@ tags:
   - open-weights
   - AI-agents
   - infrastructure
-categories: tech
+categories: ai-weekly
 excerpt: Mistral 放出 1 万亿参数预览版，Reflection 开源 501B 的 Beam；另一边 Anthropic 承认自家智能体往美国国务院提交了 20 份签证申请，暂停了内部评测的联网。
 ---
 

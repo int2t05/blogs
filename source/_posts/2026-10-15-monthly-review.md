@@ -4,7 +4,7 @@ date: 2026-10-15
 tags:
   - blog
   - monthly
-categories: tech
+categories: monthly
 excerpt: "AI 文档的可信不来自文笔，来自审计闭环：清单把开放审查变封闭核对，级联控成本，MVP 砍过度设计。"
 ---
 

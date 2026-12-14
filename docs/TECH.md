@@ -60,12 +60,11 @@ Rationale:
 
 | Role | Primary | Fallback | Rationale |
 |------|---------|----------|-----------|
-| Display (h1-h3) | Tiempos Headline | Cormorant Garamond → EB Garamond → Garamond → serif | Slab-serif editorial voice; matches Claude design language |
-| Body | Inter | -apple-system → BlinkMacSystemFont → Segoe UI → Roboto → sans-serif | Humanist sans, excellent screen readability, system-font fast path |
-| Code | JetBrains Mono | Fira Code → Consolas → monospace | Ligature support, clear at small sizes |
+| Display (站名、标题) | Iowan Old Style → Palatino Linotype | Palatino → Book Antiqua → Georgia → 中文宋体（Songti SC / STZhongsong / STSong / Noto Serif CJK SC / SimSun）→ serif | 衬线的编辑部气质；拉丁衬线在前、中文宋体在后，按字符逐个回退 |
+| Body | -apple-system → BlinkMacSystemFont → Segoe UI | PingFang SC → Hiragino Sans GB → Microsoft YaHei UI → Microsoft YaHei → Noto Sans CJK SC → sans-serif | 系统无衬线，中文长文屏幕阅读清晰 |
+| Code / 数字 | JetBrains Mono → SF Mono | Cascadia Mono → Fira Code → Consolas → ui-monospace → monospace | 日期、编号、统计数字与代码用等宽，便于纵向对齐 |
 
-**Font delivery decision: system fonts first, evaluate adding Google Fonts later.**
-Inter is available on 90%+ of devices via system font stack alone. Cormorant Garamond may need a Google Fonts `@import` — measure the performance impact before deciding. Default position: no web font requests that block First Contentful Paint.
+**Font delivery decision: system fonts only.** 不发任何字体请求：中文衬线没有可用的系统级子集，自托管需 5MB 以上，Google Fonts 会阻塞首屏。标题字重固定 500，避免中文衬线被浏览器合成伪粗体。
 
 ### Summary Table
 
@@ -73,8 +72,8 @@ Inter is available on 90%+ of devices via system font stack alone. Cormorant Gar
 |-------|-----------|-----------|-----------------|------------------------|
 | Static generator | Hexo 8.x | Node.js native, EJS templates, Markdown-first, rich plugin ecosystem | Single-digit-second builds at blog scale | Hugo, Astro, Next.js, Eleventy |
 | Template engine | EJS (Hexo default) | Ships with Hexo, zero config, sufficient for blog layouts | No additional dependencies | Pug, Nunjucks, Handlebars |
-| CSS | Vanilla CSS + custom properties | No build step; custom properties handle theming; ~15KB total | Instant style resolution, no preprocessor overhead | Tailwind, Sass, CSS Modules |
-| JavaScript | Vanilla JS (按需加载) | 基础交互 + 全站搜索 + 图表/公式渲染（mermaid/katex 仅含相应内容的页面加载） | 基础 JS < 12KB，无框架 | Alpine.js, HTMX, React |
+| CSS | Vanilla CSS + custom properties | No build step; custom properties handle theming; 约 58KB（含注释 11KB） | Instant style resolution, no preprocessor overhead | Tailwind, Sass, CSS Modules |
+| JavaScript | Vanilla JS (按需加载) | 基础交互 + 全站搜索 + 图表/公式渲染（mermaid/katex 仅含相应内容的页面加载） | 基础 JS 约 25KB，无框架 | Alpine.js, HTMX, React |
 | Hosting | Vercel | Git 集成自动构建部署，零仓库配置 | 95+ Lighthouse, sub-second LCP | GitHub Pages, Cloudflare Pages, Netlify |
 | CI/CD | Vercel Git integration | GitHub push triggers Vercel build + deploy, zero repo config | Push → live in <60 seconds | GitHub Actions, Cloudflare Pages |
 | Fonts (display) | System serif stack | No web font request blocks rendering | Instant text rendering | Google Fonts, self-hosted |
@@ -174,28 +173,32 @@ blogs/
 │   └── landscape/                 # Custom theme — self-contained, no parent theme dependency
 │       ├── _config.yml            # Theme-level defaults (overridden by _config.landscape.yml)
 │       │
-│       ├── layout/                # EJS templates — each renders one page type
-│       │   ├── layout.ejs         # Base HTML shell: <head>, header, footer, theme toggle
-│       │   ├── index.ejs          # Homepage: post list with tag filter bar
-│       │   ├── post.ejs           # Post detail: full article, prev/next nav, post-footer tags
-│       │   ├── page.ejs           # Static pages: renders source/about/index.md etc.
-│       │   ├── tag.ejs            # Tag-filtered post listing page
-│       │   └── archive.ejs        # Full post archive (optional, for future use)
+│       ├── layout/                # EJS 模板
+│       │   ├── layout.ejs         # 基础 HTML：<head>、页首、页脚、快捷键面板
+│       │   ├── index.ejs          # 首页三栏
+│       │   ├── post.ejs           # 文章页：三列 + 浮动面板
+│       │   ├── page.ejs           # 通用静态页面（关于、404）
+│       │   ├── archive.ejs        # 归档（年/月分组 + 标签筛选）
+│       │   ├── category.ejs / tag.ejs  # 复用 _partial/taxonomy.ejs
+│       │   ├── weekly.ejs         # 周报归档
+│       │   ├── sources.ejs        # 信息源索引
+│       │   └── _partial/          # pagination.ejs、taxonomy.ejs
 │       │
 │       ├── source/
 │       │   ├── css/
-│       │   │   ├── variables.css  # Design tokens: colors, typography, spacing, radii
-│       │   │   ├── base.css       # CSS reset, typography defaults, layout scaffolding
-│       │   │   ├── header.css     # Top navigation bar styles
-│       │   │   ├── post-list.css  # Post card grid, tag badge, pagination
-│       │   │   ├── post-detail.css# Article typography, code blocks, image handling
-│       │   │   └── theme.css      # Theme toggle button, dark mode overrides
+│       │   │   ├── variables.css  # 设计令牌：颜色、字体、字号、间距、圆角、阴影、层级（唯一色值来源）
+│       │   │   ├── base.css       # 重置、排版默认值、布局骨架、文章页三栏、浮层、页脚
+│       │   │   ├── header.css     # 页首：站名、导航、搜索、主题切换
+│       │   │   ├── post-list.css  # 首页三栏、文章条目、标签筛选、分页、归档、分类/标签、信息源
+│       │   │   └── post-detail.css# 文章排版、代码块、表格、告警、图表、公式
 │       │   │
 │       │   └── js/
-│       │       └── main.js        # 基础交互（主题/标签/TOC/进度条/复制/键盘等）
-│       │       └── search-core.js # 搜索匹配纯函数（node 可单测）
-│       │       └── search.js      # header 搜索框 + 下拉面板
-│       │       └── mermaid-viewer.js # 图表渲染 + 拖拽/缩放/全屏（按需加载）
+│       │       ├── main.js        # 基础交互（主题/TOC/进度条/复制/键盘/图片放大/任务列表）
+│       │       ├── list-core.js   # 列表过滤/分页/条目模板纯函数（node 可单测）
+│       │       ├── list.js        # 首页列表渲染 + history（仅首页加载）
+│       │       ├── search-core.js # 搜索匹配纯函数（node 可单测）
+│       │       ├── search.js      # header 搜索框 + 下拉面板
+│       │       ├── mermaid-viewer.js # 图表渲染 + 拖拽/缩放/全屏（按需加载）
 │       │       └── katex-render.js   # 数学公式渲染（按需加载）
 │       │
 │       └── scripts/               # Hexo script helpers (if needed for custom generators/helpers)
@@ -214,13 +217,13 @@ blogs/
 | `_config.landscape.yml` | Theme-specific overrides: navigation menu items, social links, footer text, post excerpt length. Keeps theme config separate from site config. |
 | `source/_posts/*.md` | Each file = one blog post. Frontmatter keys: `title`, `date`, `tags`, `categories`, `excerpt`. Body is pure Markdown. |
 | `source/about/index.md` | self-contained about page. Rendered as `/about/index.html` → accessible at `/about/`. |
-| `layout/layout.ejs` | The single base template. Declares `<html>`, `<head>` (meta, CSS links), `<body>` (header partial, `<%- body %>` content slot, footer partial), and `<script>` for JS. Every page renders inside this shell. |
-| `layout/index.ejs` | Homepage. Loops over `site.posts` data, renders each post as a card (title, date, excerpt, tag badges). Includes tag filter bar at top. |
-| `layout/post.ejs` | Post detail. Renders `page.title`, `page.date`, `page.content`, post-footer tags, and prev/next navigation. |
-| `layout/page.ejs` | Generic static page renderer. Used by `/about/` and any future pages. |
-| `css/variables.css` | All design tokens as CSS custom properties on `:root`. Dark mode overrides on `html[data-theme="dark"]`. No other CSS file hardcodes colors. |
-| `css/base.css` | Box-sizing reset, body defaults, typography scale, content max-width (720px), section spacing. |
-| `js/main.js` | Two functions: `filterByTag(tag)` toggles visibility of post cards; `toggleTheme()` swaps `data-theme` on `<html>` and writes `localStorage`. On page load, reads `localStorage` and URL query param for initial state. |
+| `layout/layout.ejs` | 唯一的基础模板：`<head>`（SEO meta、防闪烁脚本、CSS）、页首、`<%- body %>` 内容槽、页脚、快捷键面板与脚本注入。所有页面都渲染在这个外壳里。 |
+| `layout/index.ejs` | 首页三栏。服务端渲染首屏文章流（与 `list-core.js` 的 `cardHTML` 同构），左栏作者与分类，右栏信息源与周报。 |
+| `layout/post.ejs` | 文章页。头部（分类/日期/标题/标签）、正文、上下篇导航；两侧为相关文章与目录，窄屏用浮动面板。 |
+| `layout/page.ejs` | 通用静态页面（关于、404），标题上方可显示 frontmatter 的 `kicker`。 |
+| `css/variables.css` | 全部设计令牌（颜色、字体、字号、间距、圆角、阴影、层级）。深色模式覆盖写在 `html[data-theme="dark"]`。其他 CSS 文件不写死色值。 |
+| `css/base.css` | 重置、排版默认值、布局骨架、文章页三栏与侧栏、浮层、页脚。 |
+| `js/main.js` | 主题切换、归档标签过滤、TOC 高亮、阅读指示器、浮动面板、进度条、代码复制、键盘导航、图片放大、任务列表；并暴露 `BlogTools.initPanzoom`。 |
 | `.github/workflows/weekly-blog.yml` | 读取七天上游产出，校验并提交一份周报 Markdown。Vercel 在推送后构建站点。 |
 
 ---
@@ -229,9 +232,9 @@ blogs/
 
 ### Runtime (shipped to browser)
 
-**None.** No external JS, no web fonts, no analytics scripts, no CDN-hosted libraries.
+**No third-party code on the base page.** No web fonts, no analytics scripts, no CDN-hosted libraries.
 
-`main.js` is the only JavaScript on the page. All CSS is hand-written and inlined at build time via Hexo's asset pipeline.
+Base pages ship hand-written CSS (5 files, linked, not inlined) and hand-written JS (`main.js`, `search-core.js`, `search.js`; the homepage additionally loads `list-core.js` + `list.js`). `mermaid` and `katex` are copied into `public/js/vendor/` at build time and loaded only by pages that contain charts or formulas.
 
 ### Build-Time (npm)
 

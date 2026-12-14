@@ -72,5 +72,31 @@
     return out;
   }
 
-  return { filterByTag, paginate, pageRange, collectTags };
+  /* HTML 转义：标题/标签/摘要来自 frontmatter，可能含 < & "，直接拼串会注入 */
+  function escapeHtml(text) {
+    return String(text).replace(/[&<>"]/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;',
+    }[c]));
+  }
+
+  /* 单篇文章的条目 HTML。
+   * 首页 index.ejs 与分类/标签页 taxonomy.ejs 的服务端首屏必须输出同样的结构，
+   * 否则 list.js 接管后版面会跳变——改这里就要同步改这两个模板。
+   * 放在 core 里而不是 list.js：这样 node 可直接单测（项目测试不开浏览器）。 */
+  function cardHTML(post) {
+    const url = escapeHtml(post.url);
+    const date = escapeHtml(post.date);
+    const tags = (post.tags || []).slice(0, 4)
+      .map((t) => '<span class="tag-chip">' + escapeHtml(t) + '</span>').join('');
+    return '<article class="post-card" data-permalink="' + url + '" tabindex="0">' +
+      '<time class="post-card-date" datetime="' + date + '">' + date + '</time>' +
+      '<div class="post-card-main">' +
+        '<h2 class="post-card-title"><a href="' + url + '">' + escapeHtml(post.title) + '</a></h2>' +
+        (post.excerpt ? '<p class="post-card-excerpt">' + escapeHtml(post.excerpt) + '</p>' : '') +
+        (tags ? '<div class="post-card-meta">' + tags + '</div>' : '') +
+      '</div>' +
+    '</article>';
+  }
+
+  return { filterByTag, paginate, pageRange, collectTags, escapeHtml, cardHTML };
 });

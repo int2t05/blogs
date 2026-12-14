@@ -1,7 +1,7 @@
 ---
 title: "科技与科研周报：智能体从对话走向可验证的工程与科研"
-date: 2026-12-14 10:00:00
-categories: tech
+date: 2026-12-13 10:00:00
+categories: digest
 tags: [周报, AI, 科研]
 slug: weekly-digest
 excerpt: "本周焦点是智能体如何进入真实工作流：从自动优化算法、验证程序到管理科研项目，同时伴随安全与治理的新挑战。"

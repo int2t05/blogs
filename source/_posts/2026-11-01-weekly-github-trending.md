@@ -6,7 +6,7 @@ tags:
   - AI Agent
   - 开发工具
   - 开源
-categories: tech
+categories: github-weekly
 excerpt: 这周的 Trending 几乎没人比模型了，全在给编码 Agent 补技能包、加记忆、上检查规则——模型是发动机，大家在造底盘和刹车。
 ---
 

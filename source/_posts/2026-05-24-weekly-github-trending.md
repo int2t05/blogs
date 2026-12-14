@@ -3,7 +3,7 @@ title: "GitHub趋势周报：AI编码代理生态大爆发，预索引知识图�
 date: 2026-05-24
 tags:
   - github
-categories: tech
+categories: github-weekly
 excerpt: "过去一周，GitHub 出现大量 AI 编码代理生态项目。预索引代码知识图降低 Token 消耗，结构化技能库约束 AI 行为，Claude 插件市场构建生态，代理管理平台初现。编程助手正从单点工具升级为可组装的协作系统。"
 ---
 

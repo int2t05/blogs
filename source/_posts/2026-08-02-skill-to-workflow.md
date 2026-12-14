@@ -4,7 +4,7 @@ date: 2026-08-02
 tags:
   - blog
   - agent
-categories: tech
+categories: ai
 excerpt: 调研九问 agent 生态，找到一条主线：skill 驱动。skill 里写 workflow.md 声明子 agent，框架再动态生成 workflow.py 执行。声明式编排 + 动态生成，是复杂多步任务的好设计。
 ---
 

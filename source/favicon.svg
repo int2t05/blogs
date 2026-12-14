@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="二途序">
+  <!-- 站名首字「二」：上短下长两道横，朱砂底、纸色字；不依赖字体，任何设备都一致 -->
+  <rect width="32" height="32" rx="6" fill="#b23a22"/>
+  <rect x="10" y="10" width="12" height="3" fill="#f7f5ef"/>
+  <rect x="7" y="19" width="18" height="3" fill="#f7f5ef"/>
+</svg>

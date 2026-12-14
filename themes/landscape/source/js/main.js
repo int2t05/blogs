@@ -37,25 +37,26 @@
       } catch (e) {
         /* 隐私模式等环境下 localStorage 可能不可写，忽略即可 */
       }
+      // 两套主题色由 layout.ejs 的 meta[data-*] 统一提供，避免脚本里再抄一份色值
       const meta = $('meta[name="theme-color"]');
-      if (meta) meta.content = next === 'dark' ? '#181a1f' : '#f4f5f7';
+      if (meta) meta.content = next === 'dark' ? meta.dataset.dark : meta.dataset.light;
     });
   }
 
   /* ---------- 归档页标签过滤 ----------
-   * 仅归档页：按本页文章的 data-tags 过滤 .archive-item，
+   * 归档不分页：按本页文章的 data-tags 过滤 .archive-item，
    * 并隐藏过滤后无可见项的年/月标题。
    * 首页列表过滤已由 list.js（数据层 filter→paginate）接管。 */
   function filterArchiveByTag(tag) {
     const matched = (el) => (el.dataset.tags || '').split(',').indexOf(tag) !== -1;
-    $$('.archive-item').forEach((item) => { item.hidden = !!tag && !matched(item); });
-    $$('.tag-filter-btn').forEach((btn) => {
-      const active = btn.dataset.tag === tag;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-pressed', String(active));
+    let visible = 0;
+    $$('.archive-item').forEach((item) => {
+      item.hidden = !!tag && !matched(item);
+      if (!item.hidden) visible++;
     });
-    // 隐藏空年/月：某标题之后直到下一同级标题间无可见 item，则隐藏该标题
     hideEmptyArchiveHeadings();
+    const count = document.getElementById('archive-count');
+    if (count) count.textContent = tag ? '「' + tag + '」下 ' + visible + ' 篇' : '共 ' + visible + ' 篇';
   }
 
   function hideEmptyArchiveHeadings() {
@@ -86,6 +87,18 @@
   }
 
   /* ---------- TOC 高亮：当前阅读标题在目录中点亮 ---------- */
+  /* Hexo 的 toc 助手用 encodeURI 编码链接地址（#%E7%BB%9F…），标题 id 是原文，
+     两者直接比较永远不相等——必须先解码再比。 */
+  function linkTargets(link, id) {
+    const href = link.getAttribute('href');
+    if (href === '#' + id) return true;
+    try {
+      return decodeURIComponent(href) === '#' + id;
+    } catch (e) {
+      return false; // href 含非法转义序列时按不匹配处理
+    }
+  }
+
   function initTOCHighlight() {
     const headings = $$('.post-body h2, .post-body h3');
     const links = $$('.toc-list-link');
@@ -96,7 +109,7 @@
         if (!entry.isIntersecting) return;
         const id = entry.target.id;
         links.forEach((link) => {
-          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+          link.classList.toggle('active', linkTargets(link, id));
         });
       });
     }, { rootMargin: '-80px 0px -80% 0px' });
@@ -403,12 +416,9 @@
   document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
     // 归档页标签过滤（首页列表由 list.js 接管，此处只处理归档）
-    const filterBar = $('.archive-filter-bar');
-    if (filterBar) {
-      filterBar.addEventListener('click', (e) => {
-        const btn = e.target.closest('.tag-filter-btn');
-        if (btn) filterArchiveByTag(btn.dataset.tag);
-      });
+    const archiveSelect = document.getElementById('archive-tag-select');
+    if (archiveSelect) {
+      archiveSelect.addEventListener('change', () => filterArchiveByTag(archiveSelect.value));
     }
     initTOCHighlight();
     initReadingIndicator();

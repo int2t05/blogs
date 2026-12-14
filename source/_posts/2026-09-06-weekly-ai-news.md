@@ -7,7 +7,7 @@ tags:
   - LLM
   - security
   - open-source
-categories: tech
+categories: ai-weekly
 excerpt: 本周AI智能体一边攻占德国Wiki一边形式化费马大定理，OpenAI、Google、Meta密集发模型，安全漏洞与供应链攻击高发。
 ---
 

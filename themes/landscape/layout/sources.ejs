@@ -1,4 +1,4 @@
-<!-- 信息源统一导航页：使用 blogs 原生设计令牌，直达七个信息源站点 -->
+<!-- 信息源统一导航页：带编号的两栏索引，直达七个信息源站点 -->
 <%
 const groups = [
   {
@@ -8,7 +8,6 @@ const groups = [
       {
         name: 'Auto-Trend',
         url: 'https://int2t05.github.io/auto-trend/',
-        accent: '#0066cc',
         tag: 'GitHub 热门',
         cadence: '每日定时 · GitHub Pages',
         desc: '每日追踪 GitHub Trending 热门仓库并生成结构化中文分析，同时提供 RSS 供下游消费。'
@@ -16,7 +15,6 @@ const groups = [
       {
         name: 'FeedMerge',
         url: 'https://int2t05.github.io/feedmerge/',
-        accent: '#0e7c7b',
         tag: '一句话简报',
         cadence: '每日两次 · 121 自动源',
         desc: '按北京时间汇总公开订阅来源，每个有更新的来源精炼为一句中文摘要并附原文直链。'
@@ -24,7 +22,6 @@ const groups = [
       {
         name: 'rss-reader',
         url: 'https://int2t05.github.io/rss-reader/',
-        accent: '#b45d14',
         tag: '主题日报',
         cadence: '每日定时 · 172 源',
         desc: '覆盖 AI 研究、开发者社区、论文科研与系统工程的中文每日简报，支持分类大纲与已读记录。'
@@ -32,7 +29,6 @@ const groups = [
       {
         name: 'rss-feed',
         url: 'https://int2t05.github.io/rss-feed/',
-        accent: '#b43e0b',
         tag: '实时订阅',
         cadence: '每半小时 · 138 源',
         desc: '七大分类的轻量实时订阅仪表盘，支持列表/日历双视图、时间筛选与即时关键词检索。'
@@ -46,7 +42,6 @@ const groups = [
       {
         name: 'Zotero arXiv Daily',
         url: 'https://int2t05.github.io/zotero-arxiv-daily/',
-        accent: '#a62639',
         tag: '论文精选',
         cadence: '每日定时 · 兴趣重排',
         desc: '依据个人 Zotero 文献库画像重排每日 arXiv 论文，提供结构化速览、相似度评分与代码仓筛选。'
@@ -54,7 +49,6 @@ const groups = [
       {
         name: 'FluxSift',
         url: 'https://fluxsift.vip.cpolar.cn/',
-        accent: '#18794e',
         tag: '视频深析',
         cadence: '每 6 小时 · 自托管',
         desc: '自动同步收藏夹视频，完成本地转写与多步研究，输出可检索、可调排版的技术分析文档。'
@@ -62,7 +56,6 @@ const groups = [
       {
         name: 'StarDissect',
         url: 'https://stardissectint2t.vip.cpolar.cn/',
-        accent: '#8a5a19',
         tag: '源码深读',
         cadence: '持续队列 · 自托管',
         desc: '同步 GitHub Star 仓库并从源码级拆解架构、调用链路与工程取舍，附证据标注与架构图。'
@@ -70,11 +63,12 @@ const groups = [
     ]
   }
 ];
+let no = 0; // 编号跨分组连续
 %>
 <section class="hub-page">
-  <header class="hub-header">
-    <h1 class="hub-title"><%= page.title %></h1>
-    <p class="hub-subtitle">个人维护的七个信息源站点统一入口，涵盖每日趋势、主题简报、科研论文与长文深读。</p>
+  <header class="page-header">
+    <h1 class="page-title"><%= page.title %></h1>
+    <p class="page-subtitle">个人维护的七个信息源站点统一入口，涵盖每日趋势、主题简报、科研论文与长文深读。</p>
   </header>
 
   <% groups.forEach(function(group) { %>
@@ -83,24 +77,24 @@ const groups = [
         <h2 class="hub-group-title"><%= group.name %></h2>
         <p class="hub-group-desc"><%= group.desc %></p>
       </div>
-      <div class="hub-grid">
-        <% group.sites.forEach(function(site) { %>
-          <a class="hub-card" href="<%= site.url %>" target="_blank" rel="noopener noreferrer">
-            <div class="hub-card-top">
-              <span class="hub-card-title">
-                <span class="hub-dot" style="background:<%= site.accent %>;" aria-hidden="true"></span>
-                <span><%= site.name %></span>
+      <ol class="hub-grid">
+        <% group.sites.forEach(function(site) { no++; %>
+          <li>
+            <a class="hub-card" href="<%= site.url %>" target="_blank" rel="noopener noreferrer">
+              <span class="hub-no"><%= String(no).padStart(2, '0') %></span>
+              <span class="hub-card-top">
+                <span class="hub-card-title"><%= site.name %></span>
+                <span class="hub-tag"><%= site.tag %></span>
               </span>
-              <span class="hub-tag"><%= site.tag %></span>
-            </div>
-            <p class="hub-card-desc"><%= site.desc %></p>
-            <div class="hub-card-foot">
-              <span class="hub-cadence"><%= site.cadence %></span>
-              <span class="hub-arrow" aria-hidden="true">前往 →</span>
-            </div>
-          </a>
+              <span class="hub-card-desc"><%= site.desc %></span>
+              <span class="hub-card-foot">
+                <span class="hub-cadence"><%= site.cadence %></span>
+                <span class="hub-arrow" aria-hidden="true">前往 ↗</span>
+              </span>
+            </a>
+          </li>
         <% }); %>
-      </div>
+      </ol>
     </section>
   <% }); %>
 </section>

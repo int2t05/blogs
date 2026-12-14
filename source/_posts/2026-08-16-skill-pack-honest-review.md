@@ -4,7 +4,7 @@ date: 2026-08-16
 tags:
   - blog
   - agent
-categories: tech
+categories: ai
 excerpt: 写了 42 个 skill 的个人包，做一次诚实自评：零实战验证、阶段失衡、边界重叠、触发词机械、references 深度不均。看起来完整不等于真的能用。
 ---
 

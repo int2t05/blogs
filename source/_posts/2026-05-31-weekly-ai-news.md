@@ -9,7 +9,7 @@ tags:
   - trust
   - industry
   - supply-chain
-categories: tech
+categories: ai-weekly
 excerpt: 本周 AI 安全漏洞集中爆发。从 7-Zip 高危漏洞到抗议代码攻击 AI 代理，开源维护者被 AI 错误报告淹没。与此同时，Anthropic 以 650 亿美元融资和 470 亿美元年化收入震惊行业。信任与质量成为 AI 产业跨越临界点的核心议题。
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: 页面未找到
+kicker: "404"
 permalink: 404.html
 robots: noindex
 sitemap: false

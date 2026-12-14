@@ -8,7 +8,7 @@ tags:
   - 芯片
   - 安全
   - 开源
-categories: tech
+categories: ai-weekly
 excerpt: 本周 GitHub 换掉 Git 存储架构应对 AI 智能体并发写入，长江存储和月之暗面分别从"国产化"和"出海租算力"两条路绕开芯片管制，另外还有一批安全翻车事件。
 ---
 

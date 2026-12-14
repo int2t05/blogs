@@ -4,7 +4,7 @@ date: 2026-09-13
 tags:
   - blog
   - phd
-categories: life
+categories: research
 excerpt: 推免季信息最乱。用决策链收敛：自我梳理、广泛调研、初判、定向核实，再以工程能力与研究方向的交集选定方向。
 ---
 

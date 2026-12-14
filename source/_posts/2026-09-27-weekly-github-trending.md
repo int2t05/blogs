@@ -6,7 +6,7 @@ tags:
   - AI Agent
   - 开源趋势
   - MCP
-categories: tech
+categories: github-weekly
 excerpt: 本周 GitHub 热榜大半是 Agent 项目，比的不是模型多强，而是怎么把 Agent 的记忆、编排、权限和账单管住。
 ---
 

@@ -9,9 +9,9 @@
  * 2. tag 'mermaid'：把源码包进 <pre class="mermaid-source">——
  *    刻意用 pre/code 而不是普通 div：hexo-filter-copywriting 会保护
  *    pre/code 内的文本节点，中文 label 不会被 pangu 插入空格破坏语法。
- * 3. after_post_render (priority 200)：对渲染后的 HTML 做三件事——
- *    数学公式标记（$..$ / $$..$$，跳过代码块）、GitHub 风格告警块、
- *    表格外包横向滚动容器；同时给页面打 hasMermaid/hasMath 标记，
+ * 3. after_post_render (priority 200)：对渲染后的 HTML 做四件事——
+ *    标题锚点补名称、数学公式标记（$..$ / $$..$$，跳过代码块）、GitHub 风格
+ *    告警块、表格外包横向滚动容器；同时给页面打 hasMermaid/hasMath 标记，
  *    供模板决定是否注入渲染脚本。
  *
  * 结构说明：hexo 注册代码包在 typeof hexo 检查里——node 单测
@@ -56,6 +56,14 @@ function wrapTables(html) {
     '<div class="table-wrap"><table>$1</table></div>');
 }
 
+/* 标题锚点：渲染器（hexo-renderer-markdown-it）输出的 <a class="headerlink"> 是
+ * 空链接——没有可读名称，还会进入 Tab 顺序。补上名称并移出 Tab 顺序；
+ * 键盘用户走右侧目录跳转，鼠标用户悬浮标题即可看到 #。 */
+function labelHeaderLinks(html) {
+  return html.replace(/<a class="headerlink" href="(#[^"]*)"><\/a>/g,
+    '<a class="headerlink" href="$1" tabindex="-1" aria-label="本节链接"></a>');
+}
+
 /* ---------- hexo 注册（node 单测环境无 hexo 全局，跳过） ---------- */
 if (typeof hexo !== 'undefined') {
   hexo.extend.filter.register('before_post_render', function (data) {
@@ -86,7 +94,7 @@ if (typeof hexo !== 'undefined') {
   }, { ends: true });
 
   hexo.extend.filter.register('after_post_render', function (data) {
-    const enhanced = wrapTables(wrapAlerts(wrapMath(data.content)));
+    const enhanced = wrapTables(wrapAlerts(wrapMath(labelHeaderLinks(data.content))));
     data.content = enhanced;
     // 标记页面是否含图表/公式，模板据此按需注入渲染脚本与样式
     if (enhanced.indexOf('mermaid-viewer') !== -1) data.hasMermaid = true;
@@ -97,5 +105,5 @@ if (typeof hexo !== 'undefined') {
 
 /* 导出纯函数供 node 单测；hexo 加载脚本时此赋值无副作用 */
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { wrapMath, wrapAlerts, wrapTables };
+  module.exports = { wrapMath, wrapAlerts, wrapTables, labelHeaderLinks };
 }

@@ -7,7 +7,7 @@ tags:
   - MCP
   - 自托管
   - 开源
-categories: tech
+categories: github-weekly
 excerpt: 这一周 GitHub 热榜几乎被 AI Agent 周边占满：技能包、MCP 工具、跨会话记忆、录制回放测试，方向就一个——把 Agent 从陪聊改成能干活。
 ---
 

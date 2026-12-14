@@ -4,7 +4,7 @@ date: 2026-08-09
 tags:
   - blog
   - agent
-categories: tech
+categories: ai
 excerpt: 多 agent 工作流黑盒不可调试。在 skill 的每个阶段边界旁路写 trace，只读不改控制流，卡住时一眼定位停在哪步哪个 agent。
 ---
 

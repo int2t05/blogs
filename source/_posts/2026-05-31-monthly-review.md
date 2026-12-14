@@ -4,7 +4,7 @@ date: 2026-05-31
 tags:
   - blog
   - monthly
-categories: tech
+categories: monthly
 excerpt: 对照读教学级与商业级两份实现，把生产系统拆成"最小模型 + 补丁列表"，每个补丁对应一个真实约束。
 ---
 

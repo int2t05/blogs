@@ -7,7 +7,7 @@ tags:
   - AI Agent
   - 开源工具
   - 开发效率
-categories: tech
+categories: github-weekly
 excerpt: 这一周 GitHub 热榜几乎被 AI Agent 的外围设施占满：MCP 接工具，SKILL.md 装技能，插件市场管分发，本地推理负责省钱和隐私。
 ---
 

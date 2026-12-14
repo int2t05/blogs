@@ -1,19 +1,30 @@
 <%
-// 使用生成器传入的日期范围和分页文章，使每个归档地址只列出对应文章。
+// 使用生成器传入的日期范围文章，使每个归档地址只列出对应文章。
+// 归档不分页（_config.yml 的 archive_generator.per_page: 0），标签改用下拉筛选。
 const posts = page.posts;
-const heading = [page.year && page.year + ' 年', page.month && page.month + ' 月', '文章归档']
-  .filter(Boolean).join(' ');
+const heading = page.month ? page.year + ' 年 ' + page.month + ' 月归档'
+  : page.year ? page.year + ' 年归档'
+  : '文章归档';
 const tagCounts = new Map();
 posts.each(post => post.tags.each(tag => tagCounts.set(tag.name, (tagCounts.get(tag.name) || 0) + 1)));
 const topTags = [...tagCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-CN')).slice(0, 12);
 %>
-<h1 class="page-title"><%= heading %></h1>
-<% if (page.year) { %><p><a href="<%= url_for(config.archive_dir + '/') %>">查看全部归档</a></p><% } %>
-<div class="tag-filter-bar archive-filter-bar" role="group" aria-label="按标签筛选本页文章">
-  <button type="button" class="tag-filter-btn active" data-tag="" aria-pressed="true">全部</button>
-  <% topTags.forEach(function([tag, count]) { %>
-    <button type="button" class="tag-filter-btn" data-tag="<%= tag %>" aria-pressed="false"><%= tag %><span class="tag-count"><%= count %></span></button>
-  <% }); %>
+<header class="page-header">
+  <h1 class="page-title"><%= heading %></h1>
+  <% if (page.year) { %><p class="page-subtitle"><a href="<%= url_for(config.archive_dir + '/') %>">查看全部归档</a></p><% } %>
+</header>
+
+<div class="archive-toolbar">
+  <label class="archive-filter">
+    <span class="archive-filter-label">标签</span>
+    <select class="archive-select" id="archive-tag-select">
+      <option value="">全部（<%= posts.length %> 篇）</option>
+      <% topTags.forEach(function([tag, count]) { %>
+        <option value="<%= tag %>"><%= tag %>（<%= count %>）</option>
+      <% }); %>
+    </select>
+  </label>
+  <p class="archive-count" id="archive-count" aria-live="polite">共 <%= posts.length %> 篇</p>
 </div>
 
 <%
@@ -38,4 +49,3 @@ posts.each(function(post){
     <a href="<%= url_for(post.path) %>"><%= post.title %></a>
   </div>
 <% }); %>
-<%- partial('_partial/pagination') %>

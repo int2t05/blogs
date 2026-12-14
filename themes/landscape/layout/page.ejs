@@ -1,6 +1,7 @@
-<!-- Generic static page template -->
+<!-- 通用静态页面（关于、404）。kicker 由 frontmatter 提供，显示在标题上方 -->
 <article>
   <header class="post-header">
+    <% if (page.kicker) { %><div class="post-kicker"><%= page.kicker %></div><% } %>
     <h1 class="post-title"><%= page.title %></h1>
   </header>
 

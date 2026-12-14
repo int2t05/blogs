@@ -7,7 +7,7 @@ tags:
   - agent-memory
   - agent-skills
   - llm-inference
-categories: tech
+categories: github-weekly
 excerpt: 本周AI Agent不再只是对话工具，记忆中心、技能包和低显存推理集中爆发，微软AI课程持续霸榜。
 ---
 

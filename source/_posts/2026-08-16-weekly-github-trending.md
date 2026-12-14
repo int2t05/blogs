@@ -7,7 +7,7 @@ tags:
   - Agent
   - 开发工具
   - 开源趋势
-categories: tech
+categories: github-weekly
 excerpt: 本周 GitHub 趋势集中在 AI Agent 生态：角色库、图表美化、审计知识图谱和端侧小模型成为新焦点。
 ---
 

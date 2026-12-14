@@ -7,16 +7,16 @@ const { evidenceFrom, assembleResult, validateResult, render } = require('../scr
 
 const report = 'https://int2t05.github.io/zotero-arxiv-daily/daily/2026-11-27.html';
 
-test('周报回看最近已结束的周一至周日，补跑使用同一个周一出刊日', () => {
+test('周报回看最近已结束的七天（上周日至周六），补跑使用同一个周日出刊日', () => {
   assert.equal(dayOf('2026-11-27T16:00:00Z'), '2026-11-28');
   const crossYear = {
-    issueDate: '2027-01-04',
-    days: ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03'],
+    issueDate: '2027-01-03',
+    days: ['2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02'],
   };
-  assert.deepEqual(completedWeek('2027-01-04'), crossYear);
-  assert.deepEqual(completedWeek('2027-01-10'), crossYear);
-  assert.deepEqual(completedWeek('2026-11-28'), completedWeek('2026-11-23'));
-  assert.equal(completedWeek('2026-11-30').days.at(-1), '2026-11-29');
+  assert.deepEqual(completedWeek('2027-01-03'), crossYear);
+  assert.deepEqual(completedWeek('2027-01-09'), crossYear);
+  assert.deepEqual(completedWeek('2026-11-28'), completedWeek('2026-11-22'));
+  assert.equal(completedWeek('2026-11-29').days.at(-1), '2026-11-28');
   assert.throws(() => completedWeek('2026-02-30'), /无效日期/);
 });
 

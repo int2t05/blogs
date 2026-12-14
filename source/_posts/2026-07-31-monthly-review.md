@@ -4,7 +4,7 @@ date: 2026-07-31
 tags:
   - blog
   - monthly
-categories: tech
+categories: monthly
 excerpt: 崩溃了先问"这是谁的 bug"：同一用例双跑 vanilla 与 native，用参照系把归属从猜测变成可观测事实。
 ---
 

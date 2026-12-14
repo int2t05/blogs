@@ -1,7 +1,7 @@
 /* ============================================================
  * list.js — 首页列表 DOM 渲染 + 事件 + history
  *
- * 依赖：ListCore（list-core.js，过滤/分页纯函数）、search.json
+ * 依赖：ListCore（list-core.js，过滤/分页/条目模板纯函数）、search.json
  *
  * 数据流：fetch search.json → 读 URL(tag/page) → filter → paginate → 渲染
  * 交互：点标签/页码 → 更新状态 → 渲染 → pushState；popstate → 渲染
@@ -20,30 +20,9 @@
 
   var allPosts = null;
 
-  /* ── HTML 转义：标签/标题可能含 < &，防 XSS ── */
-  function esc(s) {
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
-
-  /* ── 卡片 HTML（与 index.ejs 成熟三栏卡片结构严格同步） ── */
-  function cardHTML(p) {
-    var tagList = (p.tags || []).slice(0, 4).map(function (t) {
-      return '<span class="tag-chip">' + esc(t) + '</span>';
-    }).join('');
-    return '<article class="post-card" data-permalink="' + esc(p.url) + '" tabindex="0">' +
-      '<div class="post-card-head">' +
-        '<h2 class="post-card-title"><a href="' + esc(p.url) + '">' + esc(p.title) + '</a></h2>' +
-        '<time class="post-card-date" datetime="' + esc(p.date) + '">' + esc(p.date) + '</time>' +
-      '</div>' +
-      (p.excerpt ? '<p class="post-card-excerpt">' + esc(p.excerpt) + '</p>' : '') +
-      (tagList ? '<div class="post-card-meta">' + tagList + '</div>' : '') +
-    '</article>';
-  }
-
   /* ── 标签栏 HTML：含 All + 各标签 ── */
   function barHTML(activeTag, tags) {
-    var html = btnHTML('', 'All', allPosts.length, activeTag);
+    var html = btnHTML('', '全部', allPosts.length, activeTag);
     tags.forEach(function (t) {
       html += btnHTML(t.name, t.name, t.count, activeTag);
     });
@@ -53,8 +32,8 @@
   function btnHTML(tag, label, count, activeTag) {
     var isActive = (tag || '') === (activeTag || '');
     return '<button class="tag-filter-btn' + (isActive ? ' active' : '') + '" ' +
-      'data-tag="' + esc(tag) + '" aria-pressed="' + isActive + '">' +
-      esc(label) + '<span class="tag-count">' + count + '</span>' +
+      'data-tag="' + ListCore.escapeHtml(tag) + '" aria-pressed="' + isActive + '">' +
+      ListCore.escapeHtml(label) + '<span class="tag-count">' + count + '</span>' +
     '</button>';
   }
 
@@ -106,7 +85,7 @@
     if (pag.items.length === 0) {
       list.innerHTML = '<p class="post-list-empty">没有符合条件的文章。</p>';
     } else {
-      list.innerHTML = pag.items.map(cardHTML).join('');
+      list.innerHTML = pag.items.map(ListCore.cardHTML).join('');
     }
 
     // 标签栏限 top 12：与 archive.ejs 一致，长尾单篇标签不进筛选栏

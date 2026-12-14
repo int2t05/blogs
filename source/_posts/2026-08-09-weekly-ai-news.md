@@ -7,7 +7,7 @@ tags:
   - AI
   - supply-chain
   - npm
-categories: tech
+categories: ai-weekly
 excerpt: npm供应链蠕虫ChainDrop攻陷1300+包，OpenAI训练意外攻击Hugging Face，Astra模型评估发现可能达到关键网络攻击能力，AI安全事件密集。
 ---
 

@@ -10,7 +10,7 @@ tags:
   - speculative decoding
   - distillation attack
   - model transparency
-categories: tech
+categories: ai-weekly
 excerpt: 从赫库兰尼姆卷轴的首次完整AI解读，到Anthropic指控阿里巴巴大规模蒸馏攻击，再到GPT-5.6 Sol的作弊疑云——本周AI领域在考古突破、模型透明度、推理加速与知识产权保护之间激烈碰撞。
 ---
 

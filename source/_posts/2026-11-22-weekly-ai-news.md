@@ -7,7 +7,7 @@ tags:
   - 开源模型
   - 安全漏洞
   - 芯片出口管制
-categories: tech
+categories: ai-weekly
 excerpt: 这一周美团和阿里把开源模型推到万亿参数级别，同一周公开了至少五个高危漏洞，美国还把芯片出口管制延伸到了远程访问。
 ---
 

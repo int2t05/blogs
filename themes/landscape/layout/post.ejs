@@ -1,8 +1,12 @@
-<!-- 移动端浮动按钮 -->
-<button class="sidebar-float-btn sidebar-float-btn-left" aria-label="相关文章"><span class="float-btn-icon">&#x25C7;</span></button>
-<button class="sidebar-float-btn sidebar-float-btn-right" aria-label="目录"><span class="float-btn-icon">&#x2630;</span></button>
+<!-- 窄屏浮动按钮：右下角并排，相关文章在左、目录在右 -->
+<button class="sidebar-float-btn sidebar-float-btn-left" aria-label="相关文章">
+  <svg class="float-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+</button>
+<button class="sidebar-float-btn sidebar-float-btn-right" aria-label="目录">
+  <svg class="float-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>
+</button>
 
-<!-- 移动端面板：相关文章 -->
+<!-- 窄屏面板：相关内容由 main.js 从桌面侧栏克隆 -->
 <aside class="sidebar-panel sidebar-panel-left">
   <div class="sidebar-panel-header">
     <span>相关文章</span>
@@ -11,7 +15,6 @@
   <nav class="sidebar-panel-body" id="related-posts-mobile"></nav>
 </aside>
 
-<!-- 移动端面板：TOC -->
 <aside class="sidebar-panel sidebar-panel-right">
   <div class="sidebar-panel-header">
     <span>目录</span>
@@ -25,7 +28,7 @@
 
   <!-- 左侧边栏：相关文章（桌面端内嵌） -->
   <aside class="post-sidebar post-sidebar-left">
-    <h4 class="sidebar-heading">相关文章</h4>
+    <h2 class="sidebar-heading">相关文章</h2>
     <%
     var related = [];
     var currentTags = [];
@@ -50,7 +53,10 @@
     <% if (related.length) { %>
       <ol class="related-list">
         <% for (var i = 0; i < Math.min(5, related.length); i++) { var rp = related[i].post; %>
-          <li><a href="<%- url_for(rp.path) %>"><%= rp.title %></a></li>
+          <li>
+            <a href="<%- url_for(rp.path) %>"><%= rp.title %></a>
+            <time datetime="<%= date(rp.date, 'YYYY-MM-DD') %>"><%= date(rp.date, 'YYYY-MM-DD') %></time>
+          </li>
         <% } %>
       </ol>
     <% } else { %>
@@ -62,52 +68,47 @@
   <div class="post-body-wrapper">
     <article>
       <header class="post-header">
+        <div class="post-kicker">
+          <% if (page.categories && page.categories.length) { %>
+            <% page.categories.each(function(category) { %>
+              <a class="post-category" href="<%= url_for(category.path) %>"><%= taxonomy_name('category', category.name) %></a>
+            <% }); %>
+          <% } %>
+          <time class="post-meta" datetime="<%= date(page.date, 'YYYY-MM-DD') %>"><%= date(page.date, 'YYYY-MM-DD') %></time>
+        </div>
         <h1 class="post-title"><%= page.title %></h1>
-        <time class="post-meta" datetime="<%= date(page.date, 'YYYY-MM-DD') %>">
-          <%= date(page.date, 'YYYY-MM-DD') %>
-        </time>
+        <% if (page.tags && page.tags.length) { %>
+          <div class="post-tags">
+            <% page.tags.each(function(tag){ %>
+              <a class="tag-chip" href="<%= url_for(tag.path) %>"><%= tag.name %></a>
+            <% }); %>
+          </div>
+        <% } %>
       </header>
 
       <div class="reading-indicator-container">
         <div class="reading-indicator" aria-hidden="true"></div>
-      </div>
-
-      <div class="post-body">
-        <%- page.content %>
+        <div class="post-body">
+          <%- page.content %>
+        </div>
       </div>
 
       <footer class="post-footer">
-        <% if (page.categories && page.categories.length) { %>
-        <div class="post-footer-tags">
-          <span class="tag-label">分类</span>
-          <% page.categories.each(function(category) { %>
-            <a class="tag-badge" href="<%= url_for(category.path) %>"><%= taxonomy_name('category', category.name) %></a>
-          <% }); %>
-        </div>
-        <% } %>
-        <% if (page.tags && page.tags.length) { %>
-        <div class="post-footer-tags">
-          <span class="tag-label">标签</span>
-          <% page.tags.each(function(tag){ %>
-            <a class="tag-badge" href="<%= url_for(tag.path) %>"><%= tag.name %></a>
-          <% }); %>
-        </div>
-        <% } %>
-
+        <!-- 两个 span 始终都输出：main.js 的 j/k 靠「最后一个 span」定位下一篇 -->
         <nav class="post-nav" aria-label="相邻文章">
           <span>
             <% if (page.prev) { %>
               <a href="<%= url_for(page.prev.path) %>">
                 <span class="post-nav-label">上一篇</span>
-                <%= page.prev.title %>
+                <span class="post-nav-title"><%= page.prev.title %></span>
               </a>
             <% } %>
           </span>
           <span>
             <% if (page.next) { %>
-              <a href="<%= url_for(page.next.path) %>" style="text-align: right;">
+              <a href="<%= url_for(page.next.path) %>">
                 <span class="post-nav-label">下一篇</span>
-                <%= page.next.title %>
+                <span class="post-nav-title"><%= page.next.title %></span>
               </a>
             <% } %>
           </span>
@@ -118,7 +119,7 @@
 
   <!-- 右侧边栏：TOC（桌面端内嵌） -->
   <aside class="post-sidebar post-sidebar-right">
-    <h4 class="sidebar-heading">目录</h4>
+    <h2 class="sidebar-heading">目录</h2>
     <nav class="post-toc" id="toc-desktop">
       <%- toc(page.content, { class: 'toc-list', list_number: false, min_depth: 2, max_depth: 3 }) %>
     </nav>

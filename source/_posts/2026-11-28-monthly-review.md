@@ -4,7 +4,7 @@ date: 2026-11-28
 tags:
   - blog
   - monthly
-categories: tech
+categories: monthly
 excerpt: 十一月从“审产出”走向“立标准”：学习先写判断防认知卸载，实验先立基线与真实分布，知识库按用途分层，多模型分工留痕。
 ---
 

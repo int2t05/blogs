@@ -1,7 +1,7 @@
 ---
 title: "科技与科研周报：Agent 技能标准化与 AI 数学证明的验证缺口"
-date: 2026-11-30 10:00:00
-categories: tech
+date: 2026-11-29 10:00:00
+categories: digest
 tags: [周报, AI, 科研]
 slug: weekly-digest
 excerpt: "本周 Agent 技能包与插件规范加速标准化，AI 辅助数学证明密集出现但验证仍待独立审阅，科研侧进化计算与 LLM 交叉方法给出可复测线索。"

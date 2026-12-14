@@ -4,7 +4,7 @@ date: 2026-11-08
 tags:
   - blog
   - ai
-categories: tech
+categories: research
 excerpt: 科研起步缺的不是答案，而是目标与验收。用 AI 扮演博导，把学习变成出题、执行、验收、调整的闭环。
 ---
 

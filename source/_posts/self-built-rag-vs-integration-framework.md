@@ -5,7 +5,7 @@ tags:
   - blog
   - rag
   - architecture
-categories: tech
+categories: ai
 excerpt: 在一个需要长期维护的运维平台中，选择自建 RAG 而非集成 LangChain 等框架。这背后的决策不只是代码量的问题，而是对可控性和长期维护成本的权衡。
 ---
 

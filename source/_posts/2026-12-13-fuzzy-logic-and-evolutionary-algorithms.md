@@ -5,7 +5,7 @@ tags:
   - blog
   - fuzzy-logic
   - algorithms
-categories: tech
+categories: research
 excerpt: 拆解模糊逻辑从隶属函数、IF-THEN 推理到重心法去模糊化的完整链路，说明连续真值如何在不确定环境中实现比硬阈值更稳健的控制。
 ---
 

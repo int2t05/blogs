@@ -5,7 +5,7 @@ tags:
   - blog
   - yolo
   - cv
-categories: tech
+categories: ai
 excerpt: 复盘手写试卷红笔勾叉 YOLO 调优：如何把离线粘贴增强从过拟合纠偏到翻倍提分，顺手理清 Letterbox、阈值与 TTA 边界。
 ---
 

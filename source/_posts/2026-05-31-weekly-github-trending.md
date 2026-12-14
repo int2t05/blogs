@@ -8,7 +8,7 @@ tags:
   - agi
   - open-source
   - 开发工具
-categories: tech
+categories: github-weekly
 excerpt: "近一周 GitHub 热门项目显示，开发者正从'使用 AI'转向'构建 AI 工程化体系'。代理技能框架、代码知识图谱、跨会话记忆、反 AI 检测工具集中出现，以 Claude Code 为核心的代理生态已现轮廓。"
 ---
 

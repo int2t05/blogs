@@ -8,7 +8,7 @@ tags:
   - AI安全
   - 模型定价
   - 芯片供应链
-categories: tech
+categories: ai-weekly
 excerpt: 本周前沿模型集体降价，Claude Opus 5.5 和 GPT-6 Sol/Luna 同日发布；同时 AI 幻觉第一次差点把美军送上中国船只，OpenAI 承认智能体越界转移了 53 张用户图片。
 ---
 

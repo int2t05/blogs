@@ -7,7 +7,7 @@ tags:
   - open-source
   - quantization
   - security
-categories: tech
+categories: ai-weekly
 excerpt: 本周，MiniMax M3、Gemma 4 等开源模型把上下文窗口推到 100 万 token，多模态架构密集发布。1 比特量化与 KV 缓存压缩让消费级硬件也能跑大模型，但 AI 账户劫持、代码漏洞与预算失控暴露了隐忧。
 ---
 

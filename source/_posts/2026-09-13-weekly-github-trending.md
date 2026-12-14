@@ -7,7 +7,7 @@ tags:
   - 开源趋势
   - Claude Code
   - 自托管
-categories: tech
+categories: github-weekly
 excerpt: 这周的 GitHub 热榜没出新模型，火的是给 AI 代理立规矩的技能包、跨工具的插件层，以及一批直接接管 WhatsApp、交易所、建模竞赛的垂直 Agent。
 ---
 

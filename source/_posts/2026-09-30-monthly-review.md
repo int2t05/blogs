@@ -4,7 +4,7 @@ date: 2026-09-30
 tags:
   - blog
   - monthly
-categories: tech
+categories: monthly
 excerpt: "3B 模型实测 16 tok/s、占带宽 81%：解码阶段每出一个字都要读完整权重，速度上限=带宽÷权重大小（dense 模型）。"
 ---
 

@@ -4,7 +4,7 @@ date: 2026-05-24
 tags:
   - blog
   - agent
-categories: tech
+categories: ai
 excerpt: Agent 自动化真正难的不是让模型回答问题，而是让它按流程稳定完成任务。
 ---
 

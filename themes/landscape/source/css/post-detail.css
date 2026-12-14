@@ -1,201 +1,163 @@
 /* ═══════════════════════════════════════════════
-   文章详情 — 排版、代码块、图片、表格
+   文章页：标题、正文排版、代码、表格、引用、告警、图表、公式、上下篇
    ═══════════════════════════════════════════════ */
 
-/* ── 文章头部 ── */
+/* ── 文章头部：分类与日期在上，标题居中，标签在下 ── */
 .post-header {
-  margin-bottom: var(--spacing-2xl);
-}
-
-.post-title {
-  font-family: var(--font-display);
-  font-size: var(--text-h1);
-  font-weight: var(--weight-bold);
-  letter-spacing: -0.02em;
-  line-height: var(--leading-tight);
-  color: var(--color-ink);
-  margin: 0 0 var(--spacing-sm);
-}
-
-.post-meta {
-  font-size: var(--text-caption);
-  color: var(--color-muted);
-}
-
-/* ── 文章正文 ── */
-.post-body {
-  font-family: var(--font-body);
-  font-size: var(--text-body);
-  line-height: var(--leading-body);
-  color: var(--color-body);
-  overflow-wrap: break-word; /* 长 URL/代码字符串自动换行，防止横向滚动 */
-  word-break: break-word;
-}
-
-.post-body h2 {
-  margin-top: var(--spacing-2xl);
-  margin-bottom: var(--spacing-md);
-  padding-bottom: var(--spacing-xs);
+  position: relative;
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
   border-bottom: 1px solid var(--color-hairline);
 }
 
-.post-body h3 {
-  margin-top: var(--spacing-xl);
-  margin-bottom: var(--spacing-sm);
+/* 朱砂短横压在分隔线上：与独立页面标题同一记号 */
+.post-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 48px;
+  height: 3px;
+  background: var(--color-primary);
+}
+
+.post-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+  font-family: var(--font-code);
+  font-size: var(--text-small);
+  color: var(--color-muted);
+}
+
+.post-category {
+  color: var(--color-primary);
+}
+
+.post-title {
+  margin: 0;
+  line-height: 1.35;
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+/* ── 正文 ── */
+.post-body {
+  font-size: var(--text-lead);
+  line-height: var(--leading-body);
+  letter-spacing: 0.01em;
+  color: var(--color-body);
+  overflow-wrap: break-word; /* 长 URL / 代码字符串自动换行，防止横向滚动 */
+  word-break: break-word;
 }
 
 .post-body p {
-  margin: 0 0 var(--spacing-md);
+  margin: 0 0 1.1em;
 }
 
+/* 长文里的链接始终带下划线（颜色不足以提示可点击），悬浮时加深 */
 .post-body a {
   color: var(--color-primary);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: rgba(var(--color-primary-rgb), 0.35);
+  text-underline-offset: 3px;
 }
 
 .post-body a:hover {
-  text-decoration: underline;
+  color: var(--color-primary-hover);
+  text-decoration-color: currentColor;
 }
 
-/* 加粗文本：使用 semibold 字重 + 墨水色，增强可读性 */
 .post-body strong {
   font-weight: var(--weight-semibold);
   color: var(--color-ink);
 }
 
-/* ── 图片：响应式 + 防止布局偏移 ── */
-.post-body img {
-  max-width: 100%;
-  height: auto;
-  border-radius: var(--rounded-sm);
-  margin: var(--spacing-lg) 0;
+/* ── 小节标题：h2 上方一条细线分节；滚动偏移让目录跳转不被固定页首遮住 ── */
+.post-body h2,
+.post-body h3 {
+  scroll-margin-top: calc(var(--header-height) + var(--spacing-lg));
 }
 
-/* ── 代码块（Hexo highlight.js 输出） ── */
-.post-body figure.highlight {
+.post-body h2 {
+  margin: 2.6em 0 0.9em;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.post-body h3 {
+  margin: 1.8em 0 0.6em;
+}
+
+/* 正文直接以标题开头时（紧贴文章头部），不再重复分隔线 */
+.post-body h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.post-body h3:first-child {
+  margin-top: 0;
+}
+
+/* 标题锚点：空链接悬浮时在左侧显示 #（键盘不可聚焦，见 _config.yml 的 permalinkAttrs） */
+.post-body .headerlink {
   position: relative;
-  margin: var(--spacing-lg) 0;
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--rounded-md);
-  overflow-x: auto;
-  background: var(--color-surface-code);
+  text-decoration: none;
 }
 
-/* 去掉 table/td 的默认边框，只留背景区域 */
-.post-body figure.highlight table {
-  width: 100%;
-  border: none;
-  margin: 0;
-}
-
-.post-body figure.highlight td {
-  border: none;
-  padding: 0;
-}
-
-.post-body figure.highlight .code pre {
-  color: var(--color-code-text);
-  padding: var(--spacing-md);
-  margin: 0;
-}
-
-.post-body figure.highlight pre {
+.post-body .headerlink::before {
+  content: "#";
+  position: absolute;
+  right: 0.4em;
   font-family: var(--font-code);
-  font-size: var(--text-code);
-  line-height: var(--leading-body);
-  overflow-x: auto;
-  margin: 0;
+  font-weight: var(--weight-normal);
+  color: var(--color-muted);
+  opacity: 0;
+  transition: opacity var(--duration) var(--ease);
 }
 
-/* ── 语法高亮颜色 ── */
-/* 浅色模式 */
-.post-body figure.highlight .keyword   { color: #8250df; }
-.post-body figure.highlight .string    { color: #0a3069; }
-.post-body figure.highlight .comment   { color: #6e7781; font-style: italic; }
-.post-body figure.highlight .number    { color: #0550ae; }
-.post-body figure.highlight .literal   { color: #0550ae; }
-.post-body figure.highlight .attr      { color: #0550ae; }
-.post-body figure.highlight .punctuation { color: #57606a; }
-.post-body figure.highlight .built_in  { color: #8250df; }
-.post-body figure.highlight .function  { color: #8250df; }
-.post-body figure.highlight .type      { color: #116329; }
-.post-body figure.highlight .params    { color: #57606a; }
-.post-body figure.highlight .meta      { color: #6e7781; }
-.post-body figure.highlight .tag       { color: #116329; }
-
-/* 深色模式 */
-html[data-theme="dark"] .post-body figure.highlight .keyword   { color: #d2a8ff; }
-html[data-theme="dark"] .post-body figure.highlight .string    { color: #a5d6ff; }
-html[data-theme="dark"] .post-body figure.highlight .comment   { color: #8b949e; font-style: italic; }
-html[data-theme="dark"] .post-body figure.highlight .number    { color: #a5d6ff; }
-html[data-theme="dark"] .post-body figure.highlight .literal   { color: #79c0ff; }
-html[data-theme="dark"] .post-body figure.highlight .attr      { color: #79c0ff; }
-html[data-theme="dark"] .post-body figure.highlight .punctuation { color: #8b949e; }
-html[data-theme="dark"] .post-body figure.highlight .built_in  { color: #d2a8ff; }
-html[data-theme="dark"] .post-body figure.highlight .function  { color: #d2a8ff; }
-html[data-theme="dark"] .post-body figure.highlight .type      { color: #7ee787; }
-html[data-theme="dark"] .post-body figure.highlight .params    { color: #8b949e; }
-html[data-theme="dark"] .post-body figure.highlight .meta      { color: #8b949e; }
-html[data-theme="dark"] .post-body figure.highlight .tag       { color: #7ee787; }
-
-/* ── 内联代码 ── */
-/* 浅色模式：卡片表面背景 + 靛蓝文字 */
-.post-body :not(pre) > code {
-  font-family: var(--font-code);
-  font-size: 0.9em;
-  background: var(--color-surface-card);
-  color: var(--color-primary);
-  padding: 2px 6px;
-  border-radius: var(--rounded-sm);
-  overflow-wrap: break-word;
-  word-break: break-word;
+.post-body h2:hover .headerlink::before,
+.post-body h3:hover .headerlink::before {
+  opacity: 1;
 }
 
-/* 深色模式：分割线色背景，靛蓝保持不变 */
-html[data-theme="dark"] .post-body :not(pre) > code {
-  background: var(--color-hairline);
-  color: var(--color-primary);
-}
-
-/* ── 表格 ── */
-.post-body table {
+/* ── 图片：独占一行、居中，点击可放大 ── */
+.post-body img {
   display: block;
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  border-collapse: collapse;
-  margin: var(--spacing-lg) 0;
-  font-size: var(--text-body);
+  margin: var(--spacing-lg) auto;
+  border-radius: var(--rounded-sm);
+  cursor: zoom-in;
 }
 
-.post-body th,
-.post-body td {
-  text-align: left;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border: 1px solid var(--color-hairline);
+/* ── 列表 ── */
+.post-body ul,
+.post-body ol {
+  margin: 0 0 1.1em;
+  padding-left: 1.5em;
 }
 
-/* 表头：卡片表面背景 */
-.post-body thead th {
-  background: var(--color-surface-card);
-  font-weight: var(--weight-medium);
-  color: var(--color-ink);
+.post-body li {
+  margin-bottom: 0.35em;
 }
 
-/* 斑马纹 */
-.post-body tbody tr:nth-child(even) {
-  background: var(--color-surface-card);
+.post-body li > ul,
+.post-body li > ol {
+  margin: 0.35em 0 0;
 }
 
-html[data-theme="dark"] .post-body tbody tr:nth-child(even) {
-  background: rgba(var(--color-primary-rgb), 0.04);
-}
-
-/* ── 引用块 ── */
+/* ── 引用 ── */
 .post-body blockquote {
   margin: var(--spacing-lg) 0;
-  padding-left: var(--spacing-md);
-  border-left: 3px solid var(--color-primary);
+  padding: 2px 0 2px var(--spacing-lg);
+  border-left: 2px solid var(--color-hairline-strong);
   color: var(--color-muted);
 }
 
@@ -203,220 +165,96 @@ html[data-theme="dark"] .post-body tbody tr:nth-child(even) {
   margin-bottom: 0;
 }
 
-/* ── 列表 ── */
-.post-body ul,
-.post-body ol {
-  margin: var(--spacing-md) 0;
-  padding-left: var(--spacing-lg);
-}
-
-.post-body li {
-  margin-bottom: var(--spacing-xs);
-}
-
-/* ── 文章页脚：标签 + 上下篇导航 ── */
-.post-footer {
-  margin-top: var(--spacing-2xl);
-  padding-top: var(--spacing-xl);
-  border-top: 1px solid var(--color-hairline);
-}
-
-.post-footer-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-sm);
-  margin-bottom: var(--spacing-xl);
-}
-
-.post-footer-tags .tag-label {
-  font-size: var(--text-caption);
-  font-weight: var(--weight-medium);
-  color: var(--color-muted);
-  align-self: center;
-}
-
-/* ── 上一篇 / 下一篇 ── */
-.post-nav {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--spacing-md);
-}
-
-.post-nav a {
-  font-size: var(--text-body);
-  color: var(--color-muted);
-  text-decoration: none;
-  max-width: 45%;
-}
-
-.post-nav a:hover {
-  color: var(--color-primary);
-  text-decoration: none;
-}
-
-.post-nav .post-nav-label {
-  display: block;
-  font-size: var(--text-caption);
-  font-weight: var(--weight-medium);
-  color: var(--color-muted);
-  margin-bottom: 2px;
-}
-
-/* ═══════════════════════════════════════════════
-   Mermaid 图表
-   ═══════════════════════════════════════════════ */
-
-/* 视图容器：裁剪区 + 工具栏锚点；overflow hidden 保证缩放/平移不溢出 */
-.mermaid-viewer {
+/* ── 代码块（Hexo highlight.js 输出：figure > table > td.code > pre）── */
+.post-body figure.highlight {
   position: relative;
   margin: var(--spacing-lg) 0;
+  overflow-x: auto;
+  background: var(--color-surface-code);
   border: 1px solid var(--color-hairline);
   border-radius: var(--rounded-md);
-  background: var(--color-canvas);
-  overflow: hidden;
-  cursor: grab;
 }
 
-.mermaid-viewer:active {
-  cursor: grabbing;
-}
-
-.mermaid-content {
-  display: flex;
-  justify-content: center;
-  align-items: center; /* 垂直居中：图在区域内上下居中，不再贴顶 */
-  padding: var(--spacing-lg);
-  /* 不设固定 min-height：区域高度随图自适应，图占满区域并居中；
-     渲染前 .mermaid-source（源码 pre）可见，已提供初始高度，不会塌陷 */
-}
-
-.mermaid-content svg {
-  max-width: none; /* 缩放由 transform 控制，禁止被容器约束 */
-  margin-inline: auto; /* 默认居中：SVG 窄于容器时水平居中，宽于容器时 panzoom 平移 */
-  display: block;
-}
-
-.mermaid-viewer:fullscreen {
-  background: var(--color-canvas);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.mermaid-viewer:fullscreen .mermaid-content {
-  flex: 1;
-}
-
-.mermaid-source {
+.post-body figure.highlight table {
+  width: 100%;
   margin: 0;
-  padding: var(--spacing-md);
-  color: var(--color-muted);
-  font-size: 12px;
+  border: none;
 }
 
-/* 工具栏：悬浮于容器右上角，半透明不抢视线 */
-.mermaid-toolbar {
-  position: absolute;
-  top: var(--spacing-sm);
-  right: var(--spacing-sm);
-  display: flex;
-  gap: 2px;
-  background: var(--color-surface-card);
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--rounded-sm);
-  padding: 2px;
-  opacity: 0.85;
-  transition: opacity 0.15s;
-}
-
-.mermaid-viewer:hover .mermaid-toolbar {
-  opacity: 1;
-}
-
-.mermaid-toolbar button {
-  width: 28px;
-  height: 28px;
+.post-body figure.highlight td {
   padding: 0;
   border: none;
-  border-radius: var(--rounded-sm);
-  background: none;
-  color: var(--color-body);
-  font-size: 14px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s;
 }
 
-.mermaid-toolbar button:hover {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-/* ═══════════════════════════════════════════════
-   数学公式
-   ═══════════════════════════════════════════════ */
-
-/* 块级公式：居中 + 可横向滚动防溢出 */
-.math-block {
-  margin: var(--spacing-lg) 0;
-  padding: var(--spacing-md) 0;
-  text-align: center;
+.post-body figure.highlight pre {
+  margin: 0;
+  padding: var(--spacing-md) 18px;
   overflow-x: auto;
-  background: none;
-  border: none;
-  font-family: var(--font-body);
-  font-size: var(--text-body);
-  line-height: var(--leading-body);
+  font-family: var(--font-code);
+  font-size: var(--text-code);
+  line-height: 1.7;
+  color: var(--color-code-text);
 }
 
-/* 行内公式：剥离 code 的等宽/背景外观，融入正文 */
-.math-inline {
-  font-family: var(--font-body);
-  font-size: 0.95em;
-  background: none;
+.post-body figure.highlight .keyword,
+.post-body figure.highlight .built_in,
+.post-body figure.highlight .function { color: var(--hl-keyword); }
+
+.post-body figure.highlight .string { color: var(--hl-string); }
+
+.post-body figure.highlight .comment,
+.post-body figure.highlight .meta {
+  color: var(--hl-comment);
+  font-style: italic;
+}
+
+.post-body figure.highlight .number,
+.post-body figure.highlight .literal,
+.post-body figure.highlight .attr { color: var(--hl-number); }
+
+.post-body figure.highlight .type,
+.post-body figure.highlight .tag { color: var(--hl-type); }
+
+.post-body figure.highlight .punctuation,
+.post-body figure.highlight .params { color: var(--hl-punct); }
+
+/* ── 行内代码：墨色字 + 弱底，不用强调色（公式由下方 .math-* 覆盖）── */
+.post-body :not(pre) > code {
+  padding: 2px 5px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  font-family: var(--font-code);
+  font-size: 0.88em;
   color: var(--color-ink);
-  padding: 0;
-  border-radius: 0;
-  overflow-wrap: normal;
-  word-break: normal;
-}
-
-/* ═══════════════════════════════════════════════
-   GitHub 风格告警块
-   ═══════════════════════════════════════════════ */
-
-.alert {
-  margin: var(--spacing-lg) 0;
-  padding: var(--spacing-md) var(--spacing-lg);
-  border-left: 3px solid var(--color-primary);
+  background: var(--color-surface-subtle);
   border-radius: var(--rounded-sm);
-  background: var(--color-surface-card);
-  color: var(--color-body);
 }
 
-.alert p:last-child {
-  margin-bottom: 0;
+/* ── 表格：只有横线，窄屏由 .table-wrap 横向滚动 ── */
+.post-body table {
+  width: 100%;
+  margin: var(--spacing-lg) 0;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
-.alert-note {
-  border-left-color: var(--color-primary);
+.post-body th,
+.post-body td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-hairline);
 }
 
-.alert-tip {
-  border-left-color: var(--color-success);
+.post-body thead th {
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink);
+  border-bottom-color: var(--color-hairline-strong);
 }
 
-.alert-warning {
-  border-left-color: var(--color-warning);
+.post-body tbody tr:last-child td {
+  border-bottom-color: var(--color-hairline-strong);
 }
-
-.alert-danger {
-  border-left-color: var(--color-error);
-}
-
-/* ═══════════════════════════════════════════════
-   表格横向滚动容器（窄屏防挤压）
-   ═══════════════════════════════════════════════ */
 
 .table-wrap {
   margin: var(--spacing-lg) 0;
@@ -428,32 +266,150 @@ html[data-theme="dark"] .post-body tbody tr:nth-child(even) {
   margin: 0;
 }
 
-/* ═══════════════════════════════════════════════
-   图片放大遮罩（lightbox）
-   ═══════════════════════════════════════════════ */
-
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 400;
-  background: rgba(0, 0, 0, 0.75);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  cursor: zoom-in;
-}
-
-.lightbox img {
-  max-width: 90vw;
-  max-height: 90vh;
+/* ── 告警块：左侧色条 + 文字标签，不单靠颜色区分类型 ── */
+.alert {
+  margin: var(--spacing-lg) 0;
+  padding: 14px 18px;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-hairline);
+  border-left: 3px solid var(--color-primary);
   border-radius: var(--rounded-sm);
 }
 
-/* ═══════════════════════════════════════════════
-   任务列表
-   ═══════════════════════════════════════════════ */
+.alert::before {
+  display: block;
+  margin-bottom: 6px;
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  color: var(--color-ink);
+}
 
+.alert p:last-child {
+  margin-bottom: 0;
+}
+
+.alert-note { border-left-color: var(--color-primary); }
+.alert-note::before { content: "注意"; }
+
+.alert-tip { border-left-color: var(--color-success); }
+.alert-tip::before { content: "提示"; }
+
+.alert-warning { border-left-color: var(--color-warning); }
+.alert-warning::before { content: "警告"; }
+
+.alert-danger { border-left-color: var(--color-error); }
+.alert-danger::before { content: "危险"; }
+
+/* ── 数学公式 ── */
+.post-body pre.math-block {
+  margin: var(--spacing-lg) 0;
+  padding: var(--spacing-md) 0;
+  overflow-x: auto;
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  font-size: var(--text-lead);
+  line-height: var(--leading-body);
+  text-align: center;
+  color: var(--color-body);
+}
+
+.post-body code.math-inline {
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  overflow-wrap: normal;
+  word-break: normal;
+  font-family: var(--font-body);
+  font-size: 0.95em;
+  color: var(--color-ink);
+}
+
+/* ── Mermaid 图表 ──
+   .mermaid-content 的左右内边距固定 24px：mermaid-viewer.js 按此值计算初始缩放 */
+.mermaid-viewer {
+  position: relative;
+  margin: var(--spacing-lg) 0;
+  overflow: hidden;
+  background: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--rounded-md);
+  cursor: grab;
+}
+
+.mermaid-viewer:active {
+  cursor: grabbing;
+}
+
+.mermaid-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-lg);
+}
+
+.mermaid-content svg {
+  display: block;
+  max-width: none; /* 缩放由 transform 控制，不被容器约束 */
+  margin-inline: auto;
+}
+
+.mermaid-viewer:fullscreen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-canvas);
+}
+
+.mermaid-viewer:fullscreen .mermaid-content {
+  flex: 1;
+}
+
+.mermaid-source {
+  margin: 0;
+  padding: var(--spacing-md);
+  font-size: var(--text-small);
+  color: var(--color-muted);
+}
+
+.mermaid-toolbar {
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--rounded-sm);
+  opacity: 0.85;
+  transition: opacity var(--duration) var(--ease);
+}
+
+.mermaid-viewer:hover .mermaid-toolbar {
+  opacity: 1;
+}
+
+.mermaid-toolbar button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--rounded-sm);
+  color: var(--color-body);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mermaid-toolbar button:hover {
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+}
+
+/* ── 任务列表 ── */
 .post-body .task-list-item {
   display: flex;
   align-items: baseline;
@@ -462,9 +418,9 @@ html[data-theme="dark"] .post-body tbody tr:nth-child(even) {
 }
 
 .post-body .task-list-item input[type="checkbox"] {
+  flex-shrink: 0;
   accent-color: var(--color-primary);
   transform: translateY(1px);
-  flex-shrink: 0;
 }
 
 /* 勾选态：划线 + 弱化，由 CSS 驱动无需 JS */
@@ -473,32 +429,77 @@ html[data-theme="dark"] .post-body tbody tr:nth-child(even) {
   text-decoration: line-through;
 }
 
+/* ── 上下篇：两个 span 始终都输出（缺一篇时留空），
+   main.js 的 j/k 依赖「最后一个 span」定位下一篇 ── */
+.post-footer {
+  margin-top: var(--spacing-2xl);
+  padding-top: var(--spacing-xl);
+  border-top: 1px solid var(--color-hairline);
+}
+
+.post-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-xl);
+}
+
+.post-nav a {
+  display: block;
+}
+
+.post-nav a:hover {
+  text-decoration: none;
+}
+
+.post-nav-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: var(--text-small);
+  color: var(--color-muted);
+}
+
+.post-nav-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--color-ink);
+  transition: var(--transition);
+}
+
+.post-nav a:hover .post-nav-title {
+  color: var(--color-primary);
+}
+
+.post-nav span:last-of-type a {
+  text-align: right;
+}
+
 /* ═══════════════════════════════════════════════
    响应式
    ═══════════════════════════════════════════════ */
 
 @media (max-width: 768px) {
-  .post-header {
-    margin-bottom: var(--spacing-xl);
+  /* 触屏没有悬浮，标题锚点不显示 */
+  .post-body .headerlink::before {
+    display: none;
   }
 
-  /* 表格在小屏幕上减小字号 */
   .post-body table {
     font-size: var(--text-caption);
   }
 
   .post-body th,
   .post-body td {
-    padding: var(--spacing-xs) var(--spacing-sm);
+    padding: var(--spacing-sm);
   }
 
-  /* 上下篇导航：移动端堆叠 */
   .post-nav {
-    flex-direction: column;
-    gap: var(--spacing-sm);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-lg);
   }
 
-  .post-nav a {
-    max-width: 100%;
+  .post-nav span:last-of-type a {
+    text-align: left;
   }
 }

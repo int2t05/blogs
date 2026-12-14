@@ -5,25 +5,42 @@ const directory = byCategory ? config.category_dir : config.tag_dir;
 const selected = page[kind];
 const items = byCategory ? site.categories : site.tags;
 %>
-<h1 class="page-title"><%= selected ? label + ' · ' + taxonomy_name(kind, selected) : '文章' + label %></h1>
+<header class="page-header">
+  <h1 class="page-title"><%= selected ? label + ' · ' + taxonomy_name(kind, selected) : '文章' + label %></h1>
+  <% if (selected) { %>
+    <p class="page-subtitle"><a href="<%= url_for(directory + '/') %>">查看全部<%= label %></a></p>
+  <% } %>
+</header>
 
 <% if (selected) { %>
-  <p><a href="<%= url_for(directory + '/') %>">查看全部<%= label %></a></p>
-  <div class="tag-posts">
+  <!-- 条目结构与首页一致（见 post-list.css 的 .post-card） -->
+  <div class="post-list">
     <% page.posts.each(function(post) { %>
       <article class="post-card" data-permalink="<%= url_for(post.path) %>">
-        <h2 class="post-card-title"><a href="<%= url_for(post.path) %>"><%= post.title %></a></h2>
         <time class="post-card-date" datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
-        <% if (post.excerpt) { %><p class="post-card-excerpt"><%= post.excerpt %></p><% } %>
+        <div class="post-card-main">
+          <h2 class="post-card-title"><a href="<%= url_for(post.path) %>"><%= post.title %></a></h2>
+          <% if (post.excerpt) { %><p class="post-card-excerpt"><%= post.excerpt %></p><% } %>
+          <% if (post.tags.length) { %>
+            <div class="post-card-meta">
+              <% post.tags.slice(0, 4).each(function(t) { %>
+                <span class="tag-chip"><%= t.name %></span>
+              <% }); %>
+            </div>
+          <% } %>
+        </div>
       </article>
     <% }); %>
-    <%- partial('_partial/pagination') %>
   </div>
+  <%- partial('_partial/pagination') %>
 <% } else { %>
-  <div class="tag-cloud" aria-label="全部<%= label %>">
-    <% items.toArray().sort((a, b) => b.posts.length - a.posts.length || a.name.localeCompare(b.name, 'zh-CN'))
+  <ul class="taxonomy-cloud" aria-label="全部<%= label %>">
+    <% items.toArray().sort((a, b) => taxonomy_rank(kind, a.name) - taxonomy_rank(kind, b.name)
+      || b.posts.length - a.posts.length || a.name.localeCompare(b.name, 'zh-CN'))
       .forEach(function(item) { %>
-      <a class="tag-cloud-item" href="<%= url_for(item.path) %>"><%= taxonomy_name(kind, item.name) %>（<%= item.posts.length %>）</a>
+      <li>
+        <a class="taxonomy-item" href="<%= url_for(item.path) %>"><%= taxonomy_name(kind, item.name) %><span class="taxonomy-count"><%= item.posts.length %></span></a>
+      </li>
     <% }); %>
-  </div>
+  </ul>
 <% } %>

@@ -178,7 +178,7 @@ async function render(result, date, days, evidence, coverage, verifyTerm = read)
     ? '> 本期读到 ' + contributing.length + ' 个来源的内容：' + contributing.join('、') + '。' : '';
   const coverageNote = limits.length ? '> 读取覆盖未满七天：' + limits.join('、') + '。' : '';
   return ['---', 'title: ' + JSON.stringify(result.title), 'date: ' + date + ' 10:00:00',
-    'categories: tech', 'tags: [周报, AI, 科研]', 'slug: weekly-digest',
+    'categories: digest', 'tags: [周报, AI, 科研]', 'slug: weekly-digest',
     'excerpt: ' + JSON.stringify(result.excerpt), '---', '',
     '> 阅读窗口为北京时间 ' + days[0] + ' 至 ' + days.at(-1) + '。',
     ...[sourceNote, coverageNote].filter(Boolean).flatMap(note => ['>', note]), '',

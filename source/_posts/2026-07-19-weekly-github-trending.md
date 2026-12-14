@@ -7,7 +7,7 @@ tags:
   - 技能库
   - 本地化
   - 开源工具
-categories: tech
+categories: github-weekly
 excerpt: "本周 GitHub 大量新仓库叫 skills，开发者把 AI 编码代理从通用助手改造成按领域规则干活的工具。代码知识图谱和本地推理项目同步走热，代理正从云端落到本地。"
 ---
 

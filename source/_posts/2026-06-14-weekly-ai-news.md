@@ -9,7 +9,7 @@ tags:
   - inference
   - open-source
   - regulation
-categories: tech
+categories: ai-weekly
 excerpt: "Anthropic 隐形护栏被曝光，美国政府首次叫停前沿模型，开源推理性能大幅提升。本周 AI 在信任、性能与监管三方面同时发生变化。"
 ---
 

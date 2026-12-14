@@ -4,7 +4,7 @@ date: 2026-08-31
 tags:
   - blog
   - monthly
-categories: tech
+categories: monthly
 excerpt: 可以被跳过的校验终将被跳过。质量必须从"对模型的期望"翻译成"对流程的不可绕过的约束"。
 ---
 

@@ -5,7 +5,7 @@ tags:
   - blog
   - rss
   - llm
-categories: tech
+categories: ai
 excerpt: RSS 条目持久、按需消费、天然削峰，本身就是消息队列。以它为输入搭内网自持的 AI 学习系统，配本地 llama.cpp 小模型。
 ---
 

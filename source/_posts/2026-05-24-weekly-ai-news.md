@@ -3,7 +3,7 @@ title: AI周报：AI安全攻防新博弈——从DeepSeek泄密到Project Glass
 date: 2026-05-24
 tags:
   - news
-categories: tech
+categories: ai-weekly
 excerpt: 一周内，AI领域同时出现严重安全漏洞和强大防护突破。现实世界的漏洞攻击，撞上AI驱动的漏洞猎手，信任与防御的赛跑正在加速。
 ---
 

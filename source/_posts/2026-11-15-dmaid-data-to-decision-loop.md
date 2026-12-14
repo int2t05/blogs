@@ -4,7 +4,7 @@ date: 2026-11-15
 tags:
   - blog
   - data
-categories: tech
+categories: research
 excerpt: 课设沉淀出一个五环闭环框架。最关键的一句话：模型是"要解决什么关系"，算法是"怎么算出结果"。
 ---
 

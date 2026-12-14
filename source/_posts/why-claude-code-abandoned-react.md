@@ -5,7 +5,7 @@ tags:
   - blog
   - agent
   - LLM
-categories: tech
+categories: ai
 excerpt: 拆解 Claude Code 源码后发现，它放弃了 ReAct 的 Thought-Action-Observation 三步循环，改用更简洁的 Tool-Use Loop。这个选择背后是对强模型推理能力的信任，以及"把应用层做得尽可能简单"的设计哲学。
 ---
 

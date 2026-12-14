@@ -6,7 +6,7 @@ tags:
   - ai-agent
   - 开发工具
   - 开源
-categories: tech
+categories: github-weekly
 excerpt: 本周GitHub热点集中在给AI编程Agent补工程化短板：技能集、记忆库、上下文管理、安全框架，以及本地优先的罗技替代品、免费API清单和短视频自动化。
 ---
 

@@ -5,7 +5,7 @@ tags:
   - blog
   - workflow
   - knowledge
-categories: tech
+categories: research
 excerpt: 资料越攒越散，AI 写的教程读不下去？本周把科研工作站拆成信息入口、分层排版、模型分工与一键部署四步，顺带跑通课设基线。
 ---
 

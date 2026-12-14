@@ -7,7 +7,7 @@ tags:
   - AI Agent
   - 本地推理
   - 自托管
-categories: tech
+categories: github-weekly
 excerpt: 这周的 Trending 就两件事：AI 编程 Agent 从比谁聪明转向比谁守规矩，大模型推理从云端往消费级硬件上搬。
 ---
 

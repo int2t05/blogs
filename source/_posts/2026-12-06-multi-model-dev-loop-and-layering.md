@@ -5,7 +5,7 @@ tags:
   - blog
   - ai-engineering
   - architecture
-categories: tech
+categories: ai
 excerpt: 复盘 MarkSail 桌面端与移动端联调实践：用 Codex 与 Gemini 按阶段分工、Service-IPC-Store-UI 四层解耦及显式规则集收口 AI 工程失控。
 ---
 

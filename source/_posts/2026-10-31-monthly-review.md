@@ -4,7 +4,7 @@ date: 2026-10-31
 tags:
   - blog
   - monthly
-categories: tech
+categories: monthly
 excerpt: 给 AI 产出装人工关口——文档过审计清单、开发过里程碑门禁、行程过现场校准；可信度等于产出乘以验证。
 ---
 

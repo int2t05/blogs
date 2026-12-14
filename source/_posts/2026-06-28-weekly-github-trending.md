@@ -7,7 +7,7 @@ tags:
   - Claude Code
   - 开源趋势
   - 开发工具
-categories: tech
+categories: github-weekly
 excerpt: 本周 GitHub 热点：AI 代理不再只是代码补全，gstack 将 Claude Code 武装为 23 人虚拟团队，字节跳动超代理框架 DeerFlow 2.0 重装上阵，代理技能、设计规范、文档解析工具齐头并进，见证开发者生态向“代理即平台”跃迁。
 ---
 

@@ -8,7 +8,7 @@ tags:
   - ai-security
   - llm
   - ai-agents
-categories: tech
+categories: ai-weekly
 excerpt: 英伟达董事会准备换掉 CEO，Anthropic 发完最强模型就去上市，而 AI 生成的应用这周连续曝出护照信息和私信泄露。
 ---
 

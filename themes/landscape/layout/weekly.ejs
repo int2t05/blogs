@@ -5,8 +5,10 @@ const weeklyPosts = site.posts.sort('date', -1).toArray().filter(post =>
 );
 let year = '';
 %>
-<h1 class="page-title">科技与科研周报</h1>
-<p><%= page.excerpt %> 每周一汇总上周内容。<a href="<%= url_for(config.feed.path) %>">订阅全站 Atom</a></p>
+<header class="page-header">
+  <h1 class="page-title">科技与科研周报</h1>
+  <p class="page-subtitle"><%= page.excerpt %> 每周一汇总上周内容。<a href="<%= url_for(config.feed.path) %>">订阅全站 Atom</a></p>
+</header>
 <% weeklyPosts.forEach(function(post) {
   const currentYear = date(post.date, 'YYYY');
   if (currentYear !== year) {
@@ -20,5 +22,5 @@ let year = '';
   </div>
 <% }); %>
 <% if (!weeklyPosts.length) { %>
-  <p>周报发布后会显示在这里。</p>
+  <p class="post-list-empty">周报发布后会显示在这里。</p>
 <% } %>

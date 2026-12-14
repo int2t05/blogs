@@ -4,7 +4,7 @@ date: 2026-06-30
 tags:
   - blog
   - monthly
-categories: tech
+categories: monthly
 excerpt: '"正常"是数据分布的属性，不是常数：在线算原始分、离线算 P30/P70/P10 分位数，阈值随分布自适应。'
 ---
 

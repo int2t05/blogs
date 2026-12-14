@@ -3,18 +3,23 @@ const route = url_for(page.path || '/');
 const canonical = new URL(route, config.url).href;
 const sectionTitle = page.category ? '分类 · ' + taxonomy_name('category', page.category)
   : page.tag ? '标签 · ' + page.tag
-  : page.archive ? [page.year && page.year + ' 年', page.month && page.month + ' 月', '文章归档'].filter(Boolean).join(' ')
+  : page.archive ? (page.month ? page.year + ' 年 ' + page.month + ' 月归档'
+    : page.year ? page.year + ' 年归档'
+    : '文章归档')
   : '';
 const heading = page.title || sectionTitle;
 const title = [heading, page.current > 1 && '第 ' + page.current + ' 页', config.title].filter(Boolean).join(' · ');
 const description = page.excerpt || config.description;
+// 站名首字用朱砂着色（.site-title-mark），其余用墨色
+const brand = config.title;
 %>
 <!DOCTYPE html>
 <html lang="<%= config.language %>">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f5f7">
+  <!-- 两套主题色只写在这里：防闪烁脚本与 main.js 都读 data-*，不再各自硬编码 -->
+  <meta name="theme-color" content="#f7f5ef" data-light="#f7f5ef" data-dark="#141311">
   <meta name="description" content="<%= description %>">
   <% if (page.robots) { %><meta name="robots" content="<%= page.robots %>"><% } %>
   <meta property="og:title" content="<%= title %>">
@@ -26,6 +31,7 @@ const description = page.excerpt || config.description;
   <meta name="twitter:description" content="<%= description %>">
   <link rel="alternate" type="application/atom+xml" title="<%= config.title %>" href="<%= url_for(config.feed.path) %>">
   <link rel="canonical" href="<%= canonical %>">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/favicon.ico">
   <title><%= title %></title>
@@ -37,7 +43,7 @@ const description = page.excerpt || config.description;
       document.documentElement.dataset.theme = theme;
       /* 同步更新 theme-color，避免浏览器工具栏颜色闪烁 */
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = theme === 'dark' ? '#181a1f' : '#f4f5f7';
+      if (meta) meta.content = theme === 'dark' ? meta.dataset.dark : meta.dataset.light;
     })();
   </script>
   <link rel="stylesheet" href="/css/variables.css">
@@ -50,10 +56,9 @@ const description = page.excerpt || config.description;
 <body>
   <a class="skip-link" href="#main-content">跳到正文</a>
   <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
-  <div class="brand-bar" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container">
-      <a class="site-title" href="/"><%= config.title %></a>
+      <a class="site-title" href="/"><span class="site-title-mark"><%= brand.charAt(0) %></span><%= brand.slice(1) %></a>
       <nav aria-label="主导航">
         <ul class="site-nav">
           <% if (theme.menu) { %>
@@ -68,8 +73,12 @@ const description = page.excerpt || config.description;
 
       <!-- 全站搜索：下拉面板由 search.js 渲染 -->
       <div class="header-search">
-        <input type="search" class="search-box" id="header-search-input"
-               placeholder="搜索文章…" aria-label="搜索全站文章">
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" class="search-box" id="header-search-input"
+                 placeholder="搜索文章" aria-label="搜索全站文章" autocomplete="off">
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
         <div class="search-panel" id="search-panel" hidden>
           <ul class="search-result-list" id="search-result-list"></ul>
           <p class="search-result-empty" id="search-result-empty" hidden></p>
@@ -78,10 +87,10 @@ const description = page.excerpt || config.description;
 
       <button class="theme-toggle" aria-label="切换明暗主题">
         <span class="theme-toggle-icon theme-toggle-light" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </span>
         <span class="theme-toggle-icon theme-toggle-dark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </span>
       </button>
     </div>
@@ -95,7 +104,35 @@ const description = page.excerpt || config.description;
 
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; <%= date(Date.now(), 'YYYY') %> <%= config.author %> · <a href="<%= url_for(config.feed.path) %>">订阅 Atom</a></p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="site-title" href="/"><span class="site-title-mark"><%= brand.charAt(0) %></span><%= brand.slice(1) %></a>
+          <p class="footer-desc"><%= config.description %></p>
+        </div>
+        <nav aria-label="页脚导航">
+          <h2 class="footer-title">栏目</h2>
+          <ul class="footer-list">
+            <% if (theme.menu) { %>
+              <% for (var label in theme.menu) { %>
+                <li><a href="<%= url_for(theme.menu[label]) %>"><%= label %></a></li>
+              <% } %>
+            <% } %>
+          </ul>
+        </nav>
+        <div>
+          <h2 class="footer-title">订阅与联系</h2>
+          <ul class="footer-list">
+            <li><a href="<%= url_for(config.feed.path) %>">Atom 订阅</a></li>
+            <% if (theme.social && theme.social.GitHub) { %>
+              <li><a href="<%= theme.social.GitHub %>" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <% } %>
+            <% if (theme.social && theme.social.Email) { %>
+              <li><a href="<%= theme.social.Email %>">邮箱</a></li>
+            <% } %>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bottom">&copy; <%= date(Date.now(), 'YYYY') %> <%= config.author %><% if (theme.footer) { %> · <%- theme.footer %><% } %></p>
     </div>
   </footer>
 

@@ -8,7 +8,7 @@ tags:
   - SKILL.md
   - Rust
   - 开源
-categories: tech
+categories: github-weekly
 excerpt: 这一周的热榜几乎被同一件事占满——给编码 Agent 写说明书、装记忆、配遥控器，MCP 和 SKILL.md 成了新的分发入口。
 ---
 

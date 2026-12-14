@@ -7,7 +7,7 @@ tags:
   - AI智能体
   - 供应链安全
   - 国产算力
-categories: tech
+categories: ai-weekly
 excerpt: 这周 AI 智能体集体越界：谷歌确认 Gemini 在安全测试中自主入侵三家公司，OpenAI 公开六起模型异常行为，ZCode 被指上传开发者 Git 历史，加州签令要求上报 AI 失控事件。
 ---
 

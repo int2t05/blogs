@@ -7,7 +7,7 @@ tags:
   - security
   - OpenAI
   - Anthropic
-categories: tech
+categories: ai-weekly
 excerpt: OpenAI 宣称推翻 ETH 并给出 Yang-Mills 证明，等外部验证；同一周 Brotli、Linux TCP、Azure、Cursor 四处高危安全问题接连曝光。
 ---
 

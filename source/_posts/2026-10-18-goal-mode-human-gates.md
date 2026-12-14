@@ -4,7 +4,7 @@ date: 2026-10-18
 tags:
   - blog
   - workflow
-categories: tech
+categories: ai
 excerpt: 让 AI 长期自主干活的分工边界：人把目标写进文档，AI 自主执行，每个里程碑过一道人工门禁。
 ---
 

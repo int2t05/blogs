@@ -7,7 +7,7 @@ tags:
   - Linux
   - LLM
   - security
-categories: tech
+categories: ai-weekly
 excerpt: 本周 Linus 提交首个 LLM 辅助内核补丁，Gemini 4、Muse Spark、DeepSeek 新模型密集发布，同时日本企业和欧洲超市爆出网络攻击。
 ---
 

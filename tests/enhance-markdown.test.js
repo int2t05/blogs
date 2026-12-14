@@ -4,7 +4,7 @@
  * ============================================================ */
 const { test } = require('node:test');
 const assert = require('node:assert');
-const { wrapMath, wrapAlerts, wrapTables } = require('../scripts/enhance-markdown.js');
+const { wrapMath, wrapAlerts, wrapTables, labelHeaderLinks } = require('../scripts/enhance-markdown.js');
 
 /* ---------- 数学公式 ---------- */
 test('wrapMath：行内公式包 math-inline', () => {
@@ -65,4 +65,21 @@ test('wrapTables：table 外包横向滚动容器', () => {
 test('wrapTables：无表格内容不动', () => {
   const html = '<p>hello</p>';
   assert.strictEqual(wrapTables(html), html);
+});
+
+/* ---------- 标题锚点 ---------- */
+test('labelHeaderLinks：空锚点补名称并移出 Tab 顺序', () => {
+  const out = labelHeaderLinks('<h2 id="统一入口"><a class="headerlink" href="#统一入口"></a> 统一入口</h2>');
+  assert.ok(out.includes('<a class="headerlink" href="#统一入口" tabindex="-1" aria-label="本节链接"></a>'));
+  assert.ok(out.includes('统一入口</h2>'));
+});
+
+test('labelHeaderLinks：一次处理多个标题', () => {
+  const out = labelHeaderLinks('<h2 id="a"><a class="headerlink" href="#a"></a>A</h2><h2 id="b"><a class="headerlink" href="#b"></a>B</h2>');
+  assert.strictEqual((out.match(/aria-label="本节链接"/g) || []).length, 2);
+});
+
+test('labelHeaderLinks：正文链接不受影响', () => {
+  const html = '<p><a href="https://example.com/">example</a> 与 <a class="btn" href="#top">顶部</a></p>';
+  assert.strictEqual(labelHeaderLinks(html), html);
 });

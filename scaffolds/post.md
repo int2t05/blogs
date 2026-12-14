@@ -2,6 +2,6 @@
 title: {{ title }}
 date: {{ date }}
 tags:
-categories:
+categories:   # ai | tech | research | life | digest | ai-weekly | github-weekly | monthly
 excerpt:
 ---

@@ -7,7 +7,7 @@ tags:
   - 开源模型
   - 安全
   - 硬件
-categories: tech
+categories: ai-weekly
 excerpt: 英伟达130亿美元收购Hugging Face，腾讯Hy4 preview盲测领跑开源模型；同时MS Paint隐形水印和Claude Code提示注入等安全问题集中暴露。
 ---
 

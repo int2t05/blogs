@@ -4,7 +4,7 @@
  * ============================================================ */
 const { test } = require('node:test');
 const assert = require('node:assert');
-const { filterByTag, paginate, pageRange, collectTags } =
+const { filterByTag, paginate, pageRange, collectTags, escapeHtml, cardHTML } =
   require('../themes/landscape/source/js/list-core.js');
 
 /* 构造与 search.json 同结构的测试索引 */
@@ -102,4 +102,50 @@ test('collectTags：按文章数降序，同数按名字字母序', () => {
   // 约定：count 降序优先，同 count 按 name 小写字母序
   const names = tags.map((t) => t.name.toLowerCase());
   assert.strictEqual(names[0], 'agent'); // count 2, alpha first
+});
+
+/* ---------- 条目模板 ----------
+   结构必须与 index.ejs / taxonomy.ejs 的服务端首屏一致：
+   article.post-card > time.post-card-date + div.post-card-main
+   （标题、摘要、标签都在 .post-card-main 里）。 */
+test('cardHTML：输出日期栏 + 主体结构', () => {
+  const html = cardHTML(posts[0]);
+  assert.ok(html.startsWith('<article class="post-card" data-permalink="/a/" tabindex="0">'));
+  assert.ok(html.includes('<time class="post-card-date" datetime="2026-08-01">2026-08-01</time>'));
+  assert.ok(html.includes('<div class="post-card-main">'));
+  assert.ok(html.includes('<h2 class="post-card-title"><a href="/a/">A</a></h2>'));
+  assert.ok(html.endsWith('</div></article>'));
+});
+
+test('cardHTML：无摘要、无标签时省略对应块', () => {
+  const html = cardHTML({ title: 'T', url: '/t/', date: '2026-01-01' });
+  assert.ok(!html.includes('post-card-excerpt'));
+  assert.ok(!html.includes('post-card-meta'));
+});
+
+test('cardHTML：标签最多 4 个', () => {
+  const html = cardHTML({ title: 'T', url: '/t/', date: '2026-01-01', tags: ['a', 'b', 'c', 'd', 'e'] });
+  assert.strictEqual((html.match(/class="tag-chip"/g) || []).length, 4);
+  assert.ok(html.includes('<span class="tag-chip">d</span>'));
+  assert.ok(!html.includes('>e<'));
+});
+
+test('cardHTML：标题/标签/摘要中的 HTML 特殊字符被转义', () => {
+  const html = cardHTML({
+    title: '<img src=x onerror=alert(1)>',
+    url: '/x/?a=1&b="2"',
+    date: '2026-01-01',
+    tags: ['<b>', '&'],
+    excerpt: 'a < b & c',
+  });
+  assert.ok(!html.includes('<img'));
+  assert.ok(!html.includes('<b>'));
+  assert.ok(html.includes('&lt;img src=x onerror=alert(1)&gt;'));
+  assert.ok(html.includes('href="/x/?a=1&amp;b=&quot;2&quot;"'));
+  assert.ok(html.includes('&lt;b&gt;'));
+  assert.ok(html.includes('a &lt; b &amp; c'));
+});
+
+test('escapeHtml：只转义 & < > "', () => {
+  assert.strictEqual(escapeHtml(`a&b<c>d"e'f`), `a&amp;b&lt;c&gt;d&quot;e'f`);
 });

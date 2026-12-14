@@ -100,22 +100,27 @@ social:
 │   └── not-found.md         # 渲染为 /404.html，共用导航和搜索
 ├── themes/landscape/
 │   ├── layout/
-│   │   ├── layout.ejs       #   基础 HTML（SEO meta、快捷键面板）
-│   │   ├── index.ejs        #   首页（作者卡片 + 搜索 + 文章列表）
-│   │   ├── post.ejs         #   文章页（三列布局 + TOC + 相关文章）
+│   │   ├── layout.ejs       #   基础 HTML（SEO meta、页首、页脚、快捷键面板）
+│   │   ├── index.ejs        #   首页（作者名片 + 文章流 + 信息源与周报）
+│   │   ├── post.ejs         #   文章页（三列布局 + 相关文章 + 目录）
 │   │   ├── tag.ejs          #   标签入口与标签文章
 │   │   ├── category.ejs     #   分类入口与分类文章
 │   │   ├── archive.ejs      #   归档页（年/月分组）
-│   │   └── page.ejs         #   通用静态页面
+│   │   ├── weekly.ejs       #   周报归档
+│   │   ├── sources.ejs      #   信息源索引
+│   │   ├── page.ejs         #   通用静态页面
+│   │   └── _partial/        #   分页与分类/标签列表片段
 │   └── source/
 │       ├── css/
-│       │   ├── variables.css    # 设计令牌（靛蓝色板、字体、间距）
-│       │   ├── base.css         # 基础样式 + 所有页面组件样式
-│       │   ├── header.css       # 导航栏 + 主题切换
-│       │   ├── post-list.css    # 文章卡片
-│       │   └── post-detail.css  # 文章排版 + 代码块 + 表格
+│       │   ├── variables.css    # 设计令牌（墨与朱色板、字体、间距）
+│       │   ├── base.css         # 基础样式 + 布局骨架 + 浮层 + 页脚
+│       │   ├── header.css       # 页首（站名、导航、搜索、主题切换）
+│       │   ├── post-list.css    # 首页三栏、文章条目、分页、归档/分类/标签/信息源
+│       │   └── post-detail.css  # 文章排版 + 代码块 + 表格 + 告警 + 图表
 │       └── js/
 │           ├── main.js          # 基础交互（主题/标签/TOC/进度条/复制/键盘/图片放大）
+│           ├── list-core.js     # 列表过滤/分页/条目模板纯函数（node 可单测）
+│           ├── list.js          # 首页列表渲染（按需，仅首页加载）
 │           ├── search-core.js   # 搜索匹配纯函数（node 可单测）
 │           ├── search.js        # header 全站搜索 + 下拉面板
 │           ├── mermaid-viewer.js# 图表渲染 + 拖拽/缩放/全屏（按需加载）
@@ -145,7 +150,7 @@ social:
 - **告警块** — GitHub 风格 `> [!NOTE]` / `[!TIP]` / `[!WARNING]` / `[!DANGER]`
 - **图片点击放大** — 全屏遮罩查看，放大后可拖拽/缩放
 - **RSS 订阅** — `/atom.xml`，支持任意 RSS 阅读器
-- **靛蓝色板** — 石板冷灰底色 + 靛蓝点缀，浅色/深色模式
+- **墨与朱配色** — 暖纸底、墨色字、朱砂点缀，衬线标题，浅色/深色模式
 - **三列文章布局** — 左相关文章 / 中正文 / 右 TOC 大纲，宽屏自适应
 - **TOC 高亮** — IntersectionObserver 跟踪当前阅读位置
 - **相关文章** — 标签交集计分排序
@@ -155,7 +160,7 @@ social:
 - **键盘导航** — `j`/`k` 浏览文章，`/` 搜索，`?` 快捷键面板
 - **移动端** — 浮动面板、横滚导航、44px 触摸目标
 - **SEO** — Open Graph、Twitter Card、canonical URL
-- **纯静态** — 零前端框架，基础 JS < 12KB，图表/公式库按需加载
+- **纯静态** — 零前端框架，基础 JS < 25KB，图表/公式库按需加载
 - **无障碍** — 语义 HTML、prefers-reduced-motion、键盘可操作
 
 ## RSS 订阅

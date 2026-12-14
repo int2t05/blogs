@@ -5,7 +5,7 @@ tags:
   - blog
   - rag
   - confidence
-categories: tech
+categories: ai
 excerpt: RAG 系统的回答质量参差不齐，固定阈值无法适应不同知识库。本文设计了"在线计算原始分 + 离线分位数阈值"的架构，用近 7 天真实数据分布动态决定置信度分级。
 ---
 

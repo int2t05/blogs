@@ -5,7 +5,7 @@ tags:
   - blog
   - agent
   - prompt
-categories: tech
+categories: ai
 excerpt: 拆解 21 家厂商 421 份系统提示词，给自建 Agent 的四层提示词逐层重构，提炼可复用的技法清单。
 ---
 
