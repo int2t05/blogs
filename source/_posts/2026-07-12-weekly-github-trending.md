@@ -7,7 +7,7 @@ tags:
   - agent
   - 开发工具
   - 工程化
-categories: github-weekly
+categories: weekly
 excerpt: "本周 GitHub 热点集中在 AI 代理生态：开发者把工程最佳实践封装成技能包，沙箱、数据管道、办公工具同步跟上。趋势背后有技能标准化与星标泡沫的隐忧。"
 ---
 

@@ -6,7 +6,7 @@ tags:
   - AI Agent
   - 开源
   - trending
-categories: github-weekly
+categories: weekly
 excerpt: 本周热榜被同一件事占满——给 AI 编码 Agent 立规矩：管人、管钱、管记忆、管权限。
 ---
 

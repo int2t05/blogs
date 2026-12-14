@@ -8,7 +8,7 @@ tags:
   - open-source
   - 工程化
   - Rust
-categories: github-weekly
+categories: weekly
 excerpt: 本周 GitHub 趋势集中在 AI 代理的工程化：技能、标准与基础设施一起推进，Rust 与本地优先工具同步升温，异常星标提醒开发者甄别价值。
 ---
 

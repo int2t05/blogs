@@ -10,7 +10,7 @@ tags:
   - LLM
   - semiconductor
   - autonomous driving
-categories: ai-weekly
+categories: weekly
 excerpt: "本周，开源模型GLM-5.2首次在Terminal-Bench超越80%阈值，华为盘古2.0开启全面开源；美国政府以国家安全为由封禁Anthropic前沿模型，安全研究揭示LLM内部状态可被悄然篡改；SpaceX以600亿美元收购Cursor、DeepSeek拟融资超500亿。开源与闭源、创新与监管的多重博弈正在重塑AI权力格局。"
 ---
 

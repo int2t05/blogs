@@ -7,7 +7,7 @@ tags:
   - mcp
   - agent-skills
   - 开发工具
-categories: github-weekly
+categories: weekly
 excerpt: 本周热榜的主线从“Agent 会不会写代码”换成了“Agent 写的东西靠不靠谱”：技能包、审批门、代码审查和协议层集中上榜。
 ---
 

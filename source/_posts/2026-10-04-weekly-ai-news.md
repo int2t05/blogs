@@ -9,7 +9,7 @@ tags:
   - 大模型
   - AI安全
   - 开源
-categories: ai-weekly
+categories: weekly
 excerpt: 中国已交付算力超 24GW 但大厂现金流首次集体转负，模型价格战打到五分之一，澳洲传唤 OpenAI 与 Anthropic，Linux 内核一天收到约 33 个 CVE。
 ---
 

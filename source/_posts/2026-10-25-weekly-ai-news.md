@@ -7,7 +7,7 @@ tags:
   - open-source
   - llm
   - inference
-categories: ai-weekly
+categories: weekly
 excerpt: 本周 eMudhra 的 8 张中间证书私钥弱到只剩 256 种可能，逼得它退出全球 SSL/TLS 业务；LiteLLM、PHP、Node.js、Railway 接连出事。另一边 vLLM、DeepSeek、Moonshot 把推理栈和模型权重往前推了一格。
 ---
 

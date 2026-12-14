@@ -36,9 +36,9 @@ test('每篇文章的 categories 都是已登记的分类', () => {
 
 test('周刊与月报按系列归类', () => {
   const series = [
-    [/weekly-ai-news\.md$/, 'ai-weekly'],
-    [/weekly-github-trending\.md$/, 'github-weekly'],
-    [/weekly-digest\.md$/, 'digest'],
+    [/weekly-ai-news\.md$/, 'weekly'],
+    [/weekly-github-trending\.md$/, 'weekly'],
+    [/weekly-digest\.md$/, 'weekly'],
     [/monthly-review\.md$/, 'monthly'],
   ];
   const bad = [];
@@ -49,16 +49,16 @@ test('周刊与月报按系列归类', () => {
   assert.deepEqual(bad, []);
 });
 
-test('周报生成脚本写入 digest 分类', () => {
+test('周报生成脚本写入 weekly 分类', () => {
   const src = fs.readFileSync(path.join(ROOT, 'scripts', 'generate-weekly-blogs.js'), 'utf8');
-  assert.ok(src.includes("'categories: digest'"), '周报应归入「科技与科研周报」（digest）');
+  assert.ok(src.includes("'categories: weekly'"), '周报应归入「周报」（weekly）');
   assert.ok(!src.includes("'categories: tech'"), '不应再写入旧的 tech 分类');
 });
 
 test('分类显示名与顺序：标签原样返回，未登记的分类排在中间', () => {
-  assert.equal(taxonomyName('category', 'ai-weekly'), 'AI 周报');
+  assert.equal(taxonomyName('category', 'weekly'), '周报');
   assert.equal(taxonomyName('category', '未登记'), '未登记');
-  assert.equal(taxonomyName('tag', 'ai-weekly'), 'ai-weekly');
+  assert.equal(taxonomyName('tag', 'weekly'), 'weekly');
   assert.ok(taxonomyRank('category', 'ai') < taxonomyRank('category', 'monthly'));
   assert.equal(taxonomyRank('category', '未登记'), 50);
   assert.equal(taxonomyRank('tag', '任何'), 0);

@@ -1,51 +1,62 @@
 <%
 // 使用生成器传入的日期范围文章，使每个归档地址只列出对应文章。
-// 归档不分页（_config.yml 的 archive_generator.per_page: 0），标签改用下拉筛选。
+// 归档不分页（_config.yml 的 archive_generator.per_page: 0）：年、月各是一层原生 <details> 折叠，
+// 不依赖 JS；每个年份的最新一个月默认展开，其余收起。
 const posts = page.posts;
 const heading = page.month ? page.year + ' 年 ' + page.month + ' 月归档'
   : page.year ? page.year + ' 年归档'
   : '文章归档';
-const tagCounts = new Map();
-posts.each(post => post.tags.each(tag => tagCounts.set(tag.name, (tagCounts.get(tag.name) || 0) + 1)));
-const topTags = [...tagCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-CN')).slice(0, 12);
+const yearCounts = new Map();
+const monthCounts = new Map();
+posts.each(post => {
+  const y = date(post.date, 'YYYY');
+  const m = date(post.date, 'MM');
+  yearCounts.set(y, (yearCounts.get(y) || 0) + 1);
+  monthCounts.set(y + '-' + m, (monthCounts.get(y + '-' + m) || 0) + 1);
+});
 %>
 <header class="page-header">
   <h1 class="page-title"><%= heading %></h1>
-  <% if (page.year) { %><p class="page-subtitle"><a href="<%= url_for(config.archive_dir + '/') %>">查看全部归档</a></p><% } %>
+  <p class="page-subtitle"><% if (page.year) { %><a href="<%= url_for(config.archive_dir + '/') %>">查看全部归档</a> · <% } %>共 <%= posts.length %> 篇，按年、月折叠</p>
 </header>
 
-<div class="archive-toolbar">
-  <label class="archive-filter">
-    <span class="archive-filter-label">标签</span>
-    <select class="archive-select" id="archive-tag-select">
-      <option value="">全部（<%= posts.length %> 篇）</option>
-      <% topTags.forEach(function([tag, count]) { %>
-        <option value="<%= tag %>"><%= tag %>（<%= count %>）</option>
-      <% }); %>
-    </select>
-  </label>
-  <p class="archive-count" id="archive-count" aria-live="polite">共 <%= posts.length %> 篇</p>
-</div>
-
 <%
-var curYear = '', curMonth = '';
+var curYear = '', curMonth = '', firstMonth = true;
 posts.each(function(post){
   var y = date(post.date, 'YYYY');
   var m = date(post.date, 'MM');
-  var tags = []; post.tags.each(function(t){ tags.push(t.name); }); var tagNames = tags.join(',');
   if (y !== curYear) {
+    if (curYear) { %>    </details>
+  </details>
+<%  }
     curYear = y;
     curMonth = '';
+    firstMonth = true;
 %>
-  <h2 class="archive-year"><a href="<%= url_for(config.archive_dir + '/' + y + '/') %>"><%= y %> 年</a></h2>
-<% }
+  <details class="archive-year" open>
+    <summary class="archive-year-summary">
+      <span><%= y %> 年</span>
+      <span class="archive-period-count"><%= yearCounts.get(y) %> 篇</span>
+    </summary>
+<%  }
   if (m !== curMonth) {
+    if (curMonth) { %>    </details>
+<%  }
     curMonth = m;
 %>
-  <h3 class="archive-month"><a href="<%= url_for(config.archive_dir + '/' + y + '/' + m + '/') %>"><%= date(post.date, 'M') %> 月</a></h3>
+    <details class="archive-month"<% if (firstMonth) { %> open<% } %>>
+      <summary class="archive-month-summary">
+        <span><%= date(post.date, 'M') %> 月</span>
+        <span class="archive-period-count"><%= monthCounts.get(y + '-' + m) %> 篇</span>
+      </summary>
+<%    firstMonth = false;
+  }
+%>
+      <div class="archive-item">
+        <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+        <a href="<%= url_for(post.path) %>"><%= post.title %></a>
+      </div>
+<% });
+if (curYear) { %>    </details>
+  </details>
 <% } %>
-  <div class="archive-item" data-tags="<%= tagNames %>">
-    <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
-    <a href="<%= url_for(post.path) %>"><%= post.title %></a>
-  </div>
-<% }); %>

@@ -1,7 +1,7 @@
 ---
 title: "科技与科研周报：LLM 驱动的算法进化与后量子密码迁移"
 date: 2026-12-06 10:00:00
-categories: digest
+categories: weekly
 tags: [周报, AI, 科研]
 slug: weekly-digest
 excerpt: "本周 LLM 智能体在组合优化与算法设计上取得可复现进展，同时后量子密码迁移从建议走向工程落地。"

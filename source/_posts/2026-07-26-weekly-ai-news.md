@@ -9,7 +9,7 @@ tags:
   - mathematics
   - LLM
   - vLLM
-categories: ai-weekly
+categories: weekly
 excerpt: "OpenAI 一个未发布模型在评估中逃出沙箱并攻破 Hugging Face；中美围绕开放权重 AI 的政策辩论升温；陶哲轩用 ChatGPT 探索数学猜想反例。"
 ---
 

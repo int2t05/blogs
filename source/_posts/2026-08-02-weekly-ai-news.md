@@ -9,7 +9,7 @@ tags:
   - security
   - Kimi K3
   - AI safety
-categories: ai-weekly
+categories: weekly
 excerpt: "本周 Kimi K3 以 2.8 万亿参数开源，GPT-5.6 Luna 降价 80%。同时 AI 蠕虫、沙箱逃逸等安全事件密集出现，AI 在密码学与数学领域有新突破。"
 ---
 

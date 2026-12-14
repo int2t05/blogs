@@ -9,7 +9,7 @@ tags:
   - security
   - infrastructure
   - compilers
-categories: ai-weekly
+categories: weekly
 excerpt: "GPT-5.6 Sol 首次在 ARC-AGI-3 上取胜，TypeScript 7.0 用 Go 重写提速最高 12 倍。KVM 十六年老漏洞和欧盟聊天控制法案引发安全担忧，模型、编译器、基础软件安全三线都有大变化。"
 ---
 

@@ -43,49 +43,6 @@
     });
   }
 
-  /* ---------- 归档页标签过滤 ----------
-   * 归档不分页：按本页文章的 data-tags 过滤 .archive-item，
-   * 并隐藏过滤后无可见项的年/月标题。
-   * 首页列表过滤已由 list.js（数据层 filter→paginate）接管。 */
-  function filterArchiveByTag(tag) {
-    const matched = (el) => (el.dataset.tags || '').split(',').indexOf(tag) !== -1;
-    let visible = 0;
-    $$('.archive-item').forEach((item) => {
-      item.hidden = !!tag && !matched(item);
-      if (!item.hidden) visible++;
-    });
-    hideEmptyArchiveHeadings();
-    const count = document.getElementById('archive-count');
-    if (count) count.textContent = tag ? '「' + tag + '」下 ' + visible + ' 篇' : '共 ' + visible + ' 篇';
-  }
-
-  function hideEmptyArchiveHeadings() {
-    // 年标题（h2.archive-year）与其后到下一个年标题间的所有 item/月标题
-    const years = $$('.archive-year');
-    years.forEach((year, i) => {
-      const nextYear = years[i + 1];
-      const siblings = [];
-      let el = year.nextElementSibling;
-      while (el && el !== nextYear) { siblings.push(el); el = el.nextElementSibling; }
-      const hasVisible = siblings.some((s) =>
-        s.classList.contains('archive-item') && !s.hidden
-      );
-      year.hidden = !hasVisible;
-      // 月标题同理：其后到下一月/年标题间无可见 item 则隐藏
-      const months = siblings.filter((s) => s.classList.contains('archive-month'));
-      months.forEach((m, mi) => {
-        const nextMonth = months[mi + 1];
-        let me = m.nextElementSibling;
-        const items = [];
-        while (me && me !== nextMonth && me !== nextYear && !me.classList.contains('archive-year')) {
-          if (me.classList.contains('archive-item')) items.push(me);
-          me = me.nextElementSibling;
-        }
-        m.hidden = !items.some((it) => !it.hidden);
-      });
-    });
-  }
-
   /* ---------- TOC 高亮：当前阅读标题在目录中点亮 ---------- */
   /* Hexo 的 toc 助手用 encodeURI 编码链接地址（#%E7%BB%9F…），标题 id 是原文，
      两者直接比较永远不相等——必须先解码再比。 */
@@ -415,11 +372,6 @@
   /* ---------- 装配 ---------- */
   document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
-    // 归档页标签过滤（首页列表由 list.js 接管，此处只处理归档）
-    const archiveSelect = document.getElementById('archive-tag-select');
-    if (archiveSelect) {
-      archiveSelect.addEventListener('change', () => filterArchiveByTag(archiveSelect.value));
-    }
     initTOCHighlight();
     initReadingIndicator();
     initSidebarPanels();

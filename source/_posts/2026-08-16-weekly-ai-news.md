@@ -8,7 +8,7 @@ tags:
   - 大语言模型
   - AI 算力
   - 隐私
-categories: ai-weekly
+categories: weekly
 excerpt: 本周阿里 Qwen 2.4T、DeepSeek V4、GLM-5.3 密集发布，开源模型下载量超 30 亿；算力基地、月球工厂与隐私监控争议同时升级。
 ---
 

@@ -9,7 +9,7 @@ tags:
   - open-source
   - security
   - hardware
-categories: ai-weekly
+categories: weekly
 excerpt: "Bonsai 27B 通过 1 位量化在 iPhone 上本地运行，开源模型处理的 token 占比升到 63%，Kimi K3 以 2.8 万亿参数登顶编程竞技场。同时 Cursor 零日漏洞半年未修，Claude 的 web_fetch 被注入攻击。"
 ---
 

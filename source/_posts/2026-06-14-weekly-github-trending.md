@@ -8,7 +8,7 @@ tags:
   - 记忆系统
   - 本地优先
   - 工程化
-categories: github-weekly
+categories: weekly
 excerpt: "本周GitHub涌现大量AI代理技能框架与记忆系统项目，开发者正从“使用AI”迈向“治理AI”，本地优先与隐私成为核心诉求。同时，教材开源、提示泄露等现象折射社区深层需求。"
 ---
 

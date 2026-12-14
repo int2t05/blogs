@@ -7,7 +7,7 @@ tags:
   - Agent Skills
   - MCP
   - 开源
-categories: github-weekly
+categories: weekly
 excerpt: 这周热榜上几乎没人卷模型了，大家都在给 Agent 打包技能、定插件格式、加评测和审批。
 ---
 

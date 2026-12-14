@@ -9,7 +9,7 @@ tags:
   - 模型层商品化
   - 供应链安全
   - 本地模型
-categories: ai-weekly
+categories: weekly
 excerpt: 本周AI圈最热的是Stripe拟70亿美元收购OpenRouter，加上Anthropic营收超115亿美元、开源模型追平速度减半，模型层商品化正在加速。
 ---
 

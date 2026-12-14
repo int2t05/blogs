@@ -14,7 +14,7 @@ let year = '';
   if (currentYear !== year) {
     year = currentYear;
 %>
-  <h2 class="archive-year"><%= year %></h2>
+  <h2 class="weekly-year"><%= year %></h2>
 <% } %>
   <div class="archive-item">
     <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>

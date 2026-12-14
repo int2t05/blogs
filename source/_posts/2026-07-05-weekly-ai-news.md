@@ -9,7 +9,7 @@ tags:
   - distillation attack
   - quantization
   - 隐私
-categories: ai-weekly
+categories: weekly
 excerpt: "Anthropic 在 Claude Code 中嵌入隐写标记，并指控阿里发动大规模蒸馏攻击；华为提出“韬定律”，韩国斥资 800 万亿韩元扩建内存产能。本周安全攻防与产业自主同时升温。"
 ---
 

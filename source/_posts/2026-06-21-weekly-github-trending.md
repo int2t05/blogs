@@ -8,7 +8,7 @@ tags:
   - 工程化
   - 开发工具
   - 上下文压缩
-categories: github-weekly
+categories: weekly
 excerpt: 本周GitHub见证了AI代理工具链的工业化提速：超级方法论强制TDD，技能框架根治“代理不听话”，上下文压缩让token成本对折，代码智能把百万行仓库塞进毫秒查询。同时，Penpot、Plane、Twenty等开源替代品集体亮剑，设计、项目管理、CRM、语音合成全线突围。基础设施层，TimesFM 2.0重塑时序预测，Iroh用公钥取代IP，Pake将网页打包到6MB。开发者正在亲手组装一个更自主、更聪明、更便宜的技术世界。
 ---
 

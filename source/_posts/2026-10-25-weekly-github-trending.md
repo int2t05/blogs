@@ -6,7 +6,7 @@ tags:
   - ai-agent
   - 开源
   - 开发工具
-categories: github-weekly
+categories: weekly
 excerpt: 这一周的 GitHub 榜单，主角不是模型，是给编码 Agent 配的沙箱、审计流程、调度台和 token 压缩层。
 ---
 

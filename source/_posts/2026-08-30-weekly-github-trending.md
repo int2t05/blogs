@@ -8,7 +8,7 @@ tags:
   - codex
   - self-hosted
   - rust
-categories: github-weekly
+categories: weekly
 excerpt: 本周GitHub趋势榜被AI编程助手的周边项目占满：插件、技能库、省token规则、可验证架构图集中爆发。
 ---
 

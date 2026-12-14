@@ -7,7 +7,7 @@ tags:
   - dev-tools
   - claude-code
   - trend
-categories: github-weekly
+categories: weekly
 excerpt: 本周GitHub热门项目大多围绕AI编程代理的周边工具，开发者从“让AI写代码”转向“给AI定规矩、省成本、接数据”。
 ---
 

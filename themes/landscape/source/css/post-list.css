@@ -22,6 +22,15 @@
   scrollbar-width: thin;
 }
 
+/* 右栏内容超出视口时仍可用滚轮滚动，但不显示滚动条 */
+.home-rail--right {
+  scrollbar-width: none;
+}
+
+.home-rail--right::-webkit-scrollbar {
+  display: none;
+}
+
 .rail-section {
   min-width: 0;
 }
@@ -509,56 +518,8 @@ a.tag-chip:hover {
   color: var(--color-muted);
 }
 
-/* ── 归档与周报：年作大标题，月作小标题，条目与首页同一条日期栏 ── */
-/* ── 归档工具栏：标签下拉 + 当前条数 ── */
-.archive-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-md);
-  margin-bottom: var(--spacing-lg);
-}
-
-.archive-filter {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-}
-
-.archive-filter-label {
-  font-size: var(--text-caption);
-  color: var(--color-muted);
-}
-
-.archive-select {
-  height: 36px;
-  padding: 0 var(--spacing-sm);
-  font-family: var(--font-body);
-  font-size: 14px;
-  color: var(--color-ink);
-  background-color: var(--color-surface-card);
-  border: 1px solid var(--color-hairline-strong);
-  border-radius: var(--rounded-sm);
-  cursor: pointer;
-}
-
-.archive-select:hover {
-  border-color: var(--color-primary);
-}
-
-.archive-count {
-  margin: 0;
-  font-family: var(--font-code);
-  font-size: var(--text-small);
-  color: var(--color-muted);
-}
-
-/* 工具栏已经和第一个年份标题隔开，年份不再另加上间距 */
-.archive-toolbar + .archive-year {
-  margin-top: 0;
-}
-
-.archive-year {
+/* ── 周报页：年作大标题，条目与首页同一条日期栏 ── */
+.weekly-year {
   margin: var(--spacing-2xl) 0 var(--spacing-sm);
   padding-bottom: var(--spacing-sm);
   border-bottom: 1px solid var(--color-hairline-strong);
@@ -566,21 +527,79 @@ a.tag-chip:hover {
   line-height: 1.2;
 }
 
-.archive-year a {
+/* ── 归档页：年、月各是一层折叠（原生 details，不依赖 JS）──
+   年份默认展开，每个年份的最新一个月默认展开，其余收起。 */
+.archive-year {
+  margin-top: var(--spacing-xl);
+}
+
+.page-header + .archive-year {
+  margin-top: 0;
+}
+
+.archive-year-summary,
+.archive-month-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none; /* 去掉浏览器默认的三角，统一用下面的箭头 */
+}
+
+.archive-year-summary::-webkit-details-marker,
+.archive-month-summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 折叠箭头：收起时指向右，展开时指向下 */
+.archive-year-summary::before,
+.archive-month-summary::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--color-primary);
+  border-bottom: 1.5px solid var(--color-primary);
+  transform: translateY(-1px) rotate(-45deg);
+  transition: transform var(--duration) var(--ease);
+}
+
+.archive-year[open] > .archive-year-summary::before,
+.archive-month[open] > .archive-month-summary::before {
+  transform: translateY(2px) rotate(45deg);
+}
+
+.archive-year-summary {
+  padding: var(--spacing-xs) 0 var(--spacing-sm);
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.2;
   color: var(--color-ink);
 }
 
-.archive-month {
-  margin: var(--spacing-lg) 0 var(--spacing-xs);
-  font-family: var(--font-body);
-  font-size: var(--text-caption);
+.archive-month-summary {
+  padding: 12px 0 8px;
+  border-top: 1px solid var(--color-hairline);
+  font-size: 14px;
   font-weight: var(--weight-semibold);
-  letter-spacing: 0.06em;
   color: var(--color-muted);
 }
 
-.archive-month a {
-  color: inherit;
+.archive-month-summary:hover {
+  color: var(--color-ink);
+}
+
+.archive-period-count {
+  margin-left: auto;
+  font-family: var(--font-code);
+  font-size: var(--text-small);
+  font-weight: var(--weight-normal);
+  color: var(--color-muted);
+}
+
+/* 条目缩进到月份标题的文字起点 */
+.archive-month > .archive-item {
+  padding-left: 19px;
 }
 
 .archive-item {
@@ -788,6 +807,11 @@ a.tag-chip:hover {
   .post-card,
   .archive-item {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 窄屏不再给条目留缩进 */
+  .archive-month > .archive-item {
+    padding-left: 0;
   }
 
   .post-card-date,

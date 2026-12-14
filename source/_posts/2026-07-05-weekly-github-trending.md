@@ -8,7 +8,7 @@ tags:
   - 标准化
   - 开源趋势
   - 工具链
-categories: github-weekly
+categories: weekly
 excerpt: "本周 GitHub 热门项目集中在 AI Agent 工具链：技能标准化、多代理安全渗透、终端管理器、浏览器控制。隐私通信和自托管照片项目也上榜，指向开发者对可控、隐私与效率的需求。"
 ---
 

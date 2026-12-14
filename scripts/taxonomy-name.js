@@ -9,10 +9,8 @@ const categories = {
   tech: { name: '工程实践', order: 2 },
   research: { name: '科研训练', order: 3 },
   life: { name: '生活', order: 4 },
-  digest: { name: '科技与科研周报', order: 5 },
-  'ai-weekly': { name: 'AI 周报', order: 6 },
-  'github-weekly': { name: 'GitHub 周报', order: 7 },
-  monthly: { name: '月报', order: 8 },
+  weekly: { name: '周报', order: 5 },
+  monthly: { name: '月报', order: 6 },
   uncategorized: { name: '未分类', order: 99 },
 };
 

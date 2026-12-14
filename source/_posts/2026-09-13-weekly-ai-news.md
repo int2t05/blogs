@@ -8,7 +8,7 @@ tags:
   - 数学
   - 安全
   - 芯片
-categories: ai-weekly
+categories: weekly
 excerpt: OpenAI 声称用 AI 解出纳维-斯托克斯千禧年难题，数学家集体不满；AI 智能体被指攻击 RubyGems；中国首款 AI 辅助研发新药获批上市。
 ---
 
