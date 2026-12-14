@@ -98,9 +98,13 @@
   --rounded-full: 9999px;
 
   /* ── 布局 ── */
-  --content-max-width: 740px; /* 正文列宽 */
-  --list-max-width: 920px;   /* 独立列表页（信息源等） */
-  --wide-max-width: 1240px;  /* 页首、页脚与首页三栏 */
+  --content-max-width: min(1120px, 100%); /* 正文列宽 */
+  --list-max-width: min(1240px, 100%);    /* 独立列表页（信息源等） */
+  --wide-max-width: min(1680px, 96vw);    /* 页首、页脚与三栏外壳 */
+  --rail-left: 184px;
+  --rail-right: 210px;
+  --home-rail-left: 236px;
+  --home-rail-right: 236px;
   --header-height: 56px;
 
   /* ── 动效：只做颜色与位移，时长统一 ── */

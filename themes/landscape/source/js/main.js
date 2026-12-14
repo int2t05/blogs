@@ -369,6 +369,68 @@
     });
   }
 
+  /* ---------- 左右栏拖拽调宽：双击恢复默认，宽度写入 localStorage ---------- */
+  function initRailResize() {
+    const root = document.documentElement;
+    function attach(rail, side, cssVar, storageKey, defaultWidth) {
+      if (!rail) return;
+      const MIN = 140;
+      const MAX = 380;
+      const clamp = (v) => Math.max(MIN, Math.min(MAX, Math.round(v)));
+      const apply = (v) => root.style.setProperty(cssVar, clamp(v) + 'px');
+
+      try {
+        const saved = Number(localStorage.getItem(storageKey));
+        if (saved >= MIN && saved <= MAX) apply(saved);
+      } catch (e) {}
+
+      const handle = document.createElement('div');
+      handle.className = 'rail-resizer rail-resizer--' + side;
+      handle.setAttribute('role', 'separator');
+      handle.setAttribute('aria-orientation', 'vertical');
+      handle.title = '拖动调整宽度，双击恢复默认';
+      rail.appendChild(handle);
+
+      handle.addEventListener('dblclick', () => {
+        apply(defaultWidth);
+        try { localStorage.removeItem(storageKey); } catch (e) {}
+      });
+
+      handle.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        const startX = e.clientX;
+        const startW = rail.getBoundingClientRect().width;
+        handle.classList.add('is-dragging');
+        document.body.classList.add('is-resizing-rail');
+        handle.setPointerCapture(e.pointerId);
+
+        const onMove = (ev) => {
+          const dx = ev.clientX - startX;
+          apply(side === 'left' ? startW + dx : startW - dx);
+        };
+        const onUp = () => {
+          handle.classList.remove('is-dragging');
+          document.body.classList.remove('is-resizing-rail');
+          handle.removeEventListener('pointermove', onMove);
+          handle.removeEventListener('pointerup', onUp);
+          handle.removeEventListener('pointercancel', onUp);
+          try {
+            localStorage.setItem(storageKey, String(Math.round(rail.getBoundingClientRect().width)));
+          } catch (err) {}
+        };
+        handle.addEventListener('pointermove', onMove);
+        handle.addEventListener('pointerup', onUp);
+        handle.addEventListener('pointercancel', onUp);
+      });
+    }
+
+    attach($('.post-sidebar-left'), 'left', '--rail-left', 'blog-rail-left', 184);
+    attach($('.post-layout > .post-sidebar:last-of-type'), 'right', '--rail-right', 'blog-rail-right', 210);
+    attach($('.home-grid > .home-rail:not(.home-rail--right)'), 'left', '--home-rail-left', 'blog-home-left', 236);
+    attach($('.home-grid > .home-rail--right'), 'right', '--home-rail-right', 'blog-home-right', 236);
+  }
+
   /* ---------- 装配 ---------- */
   document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
@@ -381,6 +443,7 @@
     initHeaderFold();
     initImageLightbox();
     initTaskLists();
+    initRailResize();
   });
 
   /* 工具集：mermaid-viewer.js 等按需脚本经此获取 panzoom，避免重复实现 */

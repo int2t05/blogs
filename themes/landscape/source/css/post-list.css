@@ -2,11 +2,11 @@
    列表页：首页三栏、文章流、标签筛选、分页、归档、分类/标签、信息源
    ═══════════════════════════════════════════════ */
 
-/* ── 首页三栏：左 252 作者与分类 | 中 文章流 | 右 252 信息源与周报 ── */
+/* ── 首页三栏：左 作者与分类卡片 | 中 宽幅文章流 | 右 信息源与周报卡片 ── */
 .home-grid {
   display: grid;
-  grid-template-columns: 252px minmax(0, 1fr) 252px;
-  gap: 0 40px;
+  grid-template-columns: var(--home-rail-left) minmax(0, 1fr) var(--home-rail-right);
+  gap: 0 24px;
   align-items: start;
 }
 
@@ -20,6 +20,11 @@
   overflow-y: auto;
   min-width: 0;
   scrollbar-width: thin;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-hairline);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: var(--shadow-xs);
 }
 
 /* 右栏内容超出视口时仍可用滚轮滚动，但不显示滚动条 */

@@ -216,18 +216,23 @@ main.container:has(.post-layout) {
 }
 
 /* ═══════════════════════════════════════════════
-   文章页三栏：左 160 相关文章 | 中 740 正文 | 右 220 目录
+   文章页三栏：左 相关文章卡片 | 中 宽幅正文卡片 | 右 目录卡片（支持拖拽调宽）
    ═══════════════════════════════════════════════ */
 
 .post-layout {
   display: grid;
-  grid-template-columns: minmax(140px, 160px) minmax(0, 740px) minmax(170px, 220px);
-  gap: 0 36px;
+  grid-template-columns: var(--rail-left) minmax(0, 1fr) var(--rail-right);
+  gap: 0 24px;
   align-items: start;
 }
 
 .post-body-wrapper {
   min-width: 0; /* 防止代码块等宽内容撑开 grid 列 */
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-hairline);
+  border-radius: 12px;
+  padding: clamp(20px, 3vw, 36px) clamp(20px, 3.6vw, 44px);
+  box-shadow: var(--shadow-xs);
 }
 
 .post-sidebar {
@@ -237,6 +242,49 @@ main.container:has(.post-layout) {
   overflow-y: auto;
   min-width: 0;
   scrollbar-width: thin;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-hairline);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--shadow-xs);
+}
+
+.rail-resizer {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  width: 10px;
+  cursor: col-resize;
+  z-index: 6;
+  touch-action: none;
+}
+
+.rail-resizer--left { right: 0; }
+.rail-resizer--right { left: 0; }
+
+.rail-resizer::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 3px;
+  height: 36px;
+  border-radius: 99px;
+  background: var(--color-hairline);
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.rail-resizer:hover::after,
+.rail-resizer.is-dragging::after {
+  opacity: 1;
+  background: var(--color-primary);
+}
+
+body.is-resizing-rail {
+  cursor: col-resize;
+  user-select: none;
 }
 
 .sidebar-heading {
@@ -628,6 +676,10 @@ main.container:has(.post-layout) {
   }
 
   .post-sidebar {
+    display: none;
+  }
+
+  .rail-resizer {
     display: none;
   }
 
