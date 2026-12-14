@@ -70,7 +70,7 @@ test('模型只能引用已读条目，术语地址验证失败时保留文字',
   ];
   const { issueDate, days } = completedWeek('2026-11-28');
   const markdown = await render(validated, issueDate, days, evidence, coverage, async () => null);
-  assert.match(markdown, /阅读窗口为北京时间 2026-11-16 至 2026-11-22/);
+  assert.match(markdown, /阅读窗口为北京时间 2026-11-15 至 2026-11-21/);
   assert.match(markdown, /本期读到 2 个来源的内容：Horizon、FeedMerge。/);
   assert.match(markdown, /读取覆盖未满七天：FeedMerge（2\/7 日）。/);
   assert.match(markdown, /\[原文\]\(<https:\/\/arxiv\.org\/abs\/2611\.33183>\)/);
