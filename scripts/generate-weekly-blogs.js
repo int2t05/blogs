@@ -134,21 +134,24 @@ async function callModel(prompt, data) {
   if (!key) throw new Error('缺少 OPENAI_API_KEY');
   const url = (process.env.OPENAI_BASE_URL || 'https://api.deepseek.com').replace(/\/+$/, '');
   const model = process.env.OPENAI_MODEL || 'deepseek-flash';
+  // DeepSeek / 火山网关默认开启 thinking，思考 token 计入 max_tokens 易导致 JSON 被截断。
+  const disableThinking = url === 'https://api.deepseek.com' || url === 'https://api.deepseek.com/v1' ||
+    /volceapi\.com/i.test(url) || /deepseek/i.test(model);
   const response = await fetch(url + '/chat/completions', {
     method: 'POST',
     signal: AbortSignal.timeout(240000),
     headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model, temperature: 0.3, max_tokens: 7000,
+    body: JSON.stringify({ model, temperature: 0.3, max_tokens: 8192,
       response_format: { type: 'json_object' },
-      ...(url === 'https://api.deepseek.com' || url === 'https://api.deepseek.com/v1'
-        ? { thinking: { type: 'disabled' } } : {}),
+      ...(disableThinking ? { thinking: { type: 'disabled' } } : {}),
       messages: [{ role: 'system', content: prompt }, { role: 'user', content: JSON.stringify(data) }] }),
   });
   if (!response.ok) throw new Error('模型接口 HTTP ' + response.status);
   const { choices, usage } = await response.json();
   const answer = choices?.[0];
   if (answer?.finish_reason !== 'stop' || typeof answer.message?.content !== 'string') {
-    throw new Error('模型未完整输出周报');
+    const tokens = usage?.completion_tokens ?? 'unknown';
+    throw new Error(`模型未完整输出周报（finish_reason=${answer?.finish_reason || 'none'}, completion_tokens=${tokens}）`);
   }
   if (usage) console.error('模型用量', usage.prompt_tokens, '输入', usage.completion_tokens, '输出');
   try {
