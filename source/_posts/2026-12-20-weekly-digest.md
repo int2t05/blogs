@@ -23,7 +23,14 @@ OpenAI 向 ChatGPT 与 Codex 桌面端推送 Skydive，可依据实时屏幕视�
 
 另一项针对编码智能体的研究提出 EvoGraph，用演化历史图记录技能版本与适用仓库范围，在 [SWE-bench](<https://www.swebench.com/>) Verified 与 Pro 上使解决率相对全部基线平均提升 6.90% 至 14.04%。其思路是把智能体知识当作需要版本管理的资产，而非一次性提示词。
 
-来源 [OpenAI 推送 Skydive 语音操控电脑升级](<https://openai.com/index/meet-skydive/>) · [OpenAI 为 ChatGPT 的 macOS 应用推出 Skydive，基于 GPT-6.1 Terra 模型可自动操作用户电脑完成任务。](<https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use>) · [You can now control your computer in real time with Skydive in ChatGPT and Codex. Watch it work and jump in at any point with your voice or…](<https://x.com/OpenAIDevs/status/2132559140262416852>) · [Google 向所有符合条件的用户免费开放新版 Gemini 智能体，可跨日程、任务与对话代用户完成任务。](<https://x.com/GeminiApp/status/2133298338791645281>) · [What Do Additional Agents Buy? A Controlled Comparison of Single- & Multi-Agent Systems](<https://arxiv.org/abs/2612.28759>) · [History-Aware and Scope-Constrained Skill Evolution for Coding Agents](<https://arxiv.org/abs/2612.28888>)。
+来源：
+
+- [OpenAI 推送 Skydive 语音操控电脑升级](<https://openai.com/index/meet-skydive/>)
+- [OpenAI 为 ChatGPT 的 macOS 应用推出 Skydive，基于 GPT-6.1 Terra 模型可自动操作用户电脑完成任务。](<https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use>)
+- [You can now control your computer in real time with Skydive in ChatGPT and Codex. Watch it work and jump in at any point with your voice or…](<https://x.com/OpenAIDevs/status/2132559140262416852>)
+- [Google 向所有符合条件的用户免费开放新版 Gemini 智能体，可跨日程、任务与对话代用户完成任务。](<https://x.com/GeminiApp/status/2133298338791645281>)
+- [What Do Additional Agents Buy? A Controlled Comparison of Single- & Multi-Agent Systems](<https://arxiv.org/abs/2612.28759>)
+- [History-Aware and Scope-Constrained Skill Evolution for Coding Agents](<https://arxiv.org/abs/2612.28888>)
 
 ## 科研工作流：可复现性与验证工具
 
@@ -33,7 +40,13 @@ Google 提出 ReproBridge 基准与工作流，通过标准化实验产物，使
 
 面向实际科研流程，WiScientist 以现成 LLM 编码代理为执行器，配合预注册基准与结果核验，在 6 个 6G 主题上完成 40 项研究，全部结果可追溯且重跑代码可复现。该工作把预注册、追溯和复现机制嵌入智能体研究流程，对关注自动化科研的读者有参考价值。
 
-来源 [机器之心](<https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw%3D%3D&idx=3&mid=2651080768&sn=374471481690576f3dc3eed9e4c8ce42>) · [MIT 数学家 Sutherland 独立验证，Alpöge 与 Claude 提出的 41 个数学命题在 Lean 中全部通过证明检查。](<https://dev.to/jimclydegm/lean-accepts-proofs-for-all-41-alpoge-claude-statements-4f8e>) · [研究相关：论文用运行时分析证明三个以上目标时 NSGA-II 无法在次指数时间求出完整 Pareto 前沿。](<https://arxiv.org/abs/2211.13084>) · [研究相关：该论文通过构造冲突程度可控的 OneMaxMin_k 问题，从理论上证明多目标进化算法在冲突目标优化上优于标量化和 ε-约束方法。](<https://arxiv.org/abs/2408.04207>) · [An AI scientist for verifiable wireless communications research](<https://arxiv.org/abs/2612.23943>)。
+来源：
+
+- [机器之心](<https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw%3D%3D&idx=3&mid=2651080768&sn=374471481690576f3dc3eed9e4c8ce42>)
+- [MIT 数学家 Sutherland 独立验证，Alpöge 与 Claude 提出的 41 个数学命题在 Lean 中全部通过证明检查。](<https://dev.to/jimclydegm/lean-accepts-proofs-for-all-41-alpoge-claude-statements-4f8e>)
+- [研究相关：论文用运行时分析证明三个以上目标时 NSGA-II 无法在次指数时间求出完整 Pareto 前沿。](<https://arxiv.org/abs/2211.13084>)
+- [研究相关：该论文通过构造冲突程度可控的 OneMaxMin_k 问题，从理论上证明多目标进化算法在冲突目标优化上优于标量化和 ε-约束方法。](<https://arxiv.org/abs/2408.04207>)
+- [An AI scientist for verifiable wireless communications research](<https://arxiv.org/abs/2612.23943>)
 
 ## 安全与基础设施：本周必须关注的漏洞
 
@@ -43,4 +56,11 @@ RustSec 披露 [ECDSA](<https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Sig
 
 在基础设施侧，Redis 确认 26 个客户数据库的 8.4 MB 备份被窃取，攻击者通过劫持工程师 GitHub 账号推送窃取密钥的工作流；使用入门级 Redis 数据库的客户应视为备份数据已泄露并轮换凭据。PostgreSQL 19 将 REPACK 并入核心并支持并发非阻塞模式，可替代 VACUUM FULL 与 CLUSTER，避免大表维护窗口，对数据库运维是实用改进。
 
-来源 [DirtyWrap 漏洞影响 Linux 4.20 以来的所有内核，可在本地提权至 root 权限。](<https://seclists.org/oss-sec/2026/q4/1214>) · [Linux kTLS “Dirty Wrap” 漏洞公开利用代码，可本地提权至 root](<https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html?hl=zh-CN&amp;m=1>) · [RustSec 披露 ecdsa crate 的 P-521 预哈希签名会复用 RFC 6979 随机数，从而泄露私钥。](<https://rustsec.org/advisories/RUSTSEC-2026-0675.html>) · [联发科 mt_wifi 驱动被指可绕过 WPA2/WPA3 认证](<https://www.openwall.com/lists/oss-security/2026/12/12/5>) · [Redis 确认 26 个客户数据库的 8.4 MB 备份被窃取](<https://redis.io/blog/security-incident-redis-development-systems-122026/>) · [PostgreSQL 19 将 REPACK 并入核心并支持并发非阻塞模式，可替代 VACUUM FULL 与 CLUSTER，避免大表维护窗口。](<https://postgr.es/p/9HY>)。
+来源：
+
+- [DirtyWrap 漏洞影响 Linux 4.20 以来的所有内核，可在本地提权至 root 权限。](<https://seclists.org/oss-sec/2026/q4/1214>)
+- [Linux kTLS “Dirty Wrap” 漏洞公开利用代码，可本地提权至 root](<https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html?hl=zh-CN&amp;m=1>)
+- [RustSec 披露 ecdsa crate 的 P-521 预哈希签名会复用 RFC 6979 随机数，从而泄露私钥。](<https://rustsec.org/advisories/RUSTSEC-2026-0675.html>)
+- [联发科 mt_wifi 驱动被指可绕过 WPA2/WPA3 认证](<https://www.openwall.com/lists/oss-security/2026/12/12/5>)
+- [Redis 确认 26 个客户数据库的 8.4 MB 备份被窃取](<https://redis.io/blog/security-incident-redis-development-systems-122026/>)
+- [PostgreSQL 19 将 REPACK 并入核心并支持并发非阻塞模式，可替代 VACUUM FULL 与 CLUSTER，避免大表维护窗口。](<https://postgr.es/p/9HY>)

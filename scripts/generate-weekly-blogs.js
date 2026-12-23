@@ -80,7 +80,7 @@ function assembleResult(result, evidence) {
     const references = ids.filter(id => !prose.includes(`](@${id})`))
       .map(id => `[${sourceLabel(sources.get(id))}](@${id})`);
     return `## ${heading.trim()}\n\n${prose}` +
-      (references.length ? `\n\n来源 ${references.join(' · ')}。` : '');
+      (references.length ? `\n\n来源：\n\n${references.map(ref => `- ${ref}`).join('\n')}` : '');
   });
   return { title, excerpt, body: [opening.trim(), ...blocks].join('\n\n') };
 }

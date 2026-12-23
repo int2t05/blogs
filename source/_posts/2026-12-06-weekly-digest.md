@@ -25,7 +25,14 @@ excerpt: "本周 LLM 智能体在组合优化与算法设计上取得可复现�
 
 工程侧也有对应进展。EvoScore 在在线二维条带装箱上把平均利用率做到 0.8472，胜过 11 个经典基线与标准 FunSearch；ReAPO 则论证简单的 ReAct 智能体循环在提示优化上可匹敌 GEPA 等进化方法，且评估 rollout 少 2 至 7 倍。对预算有限的团队，后者意味着不必先搭复杂进化框架。
 
-来源 [EpicCO: Evolving Frontier Solvers for Combinatorial Optimization with LLM Agents](<https://arxiv.org/abs/2612.02477>) · [Automatic Generation of Multi-Objective Optimization Benchmark Problems via Evolutionary Algorithms and Large Language Models](<https://arxiv.org/abs/2611.40474>) · [研究相关：arXiv 新论文筛查 330 个 LLM 自动设计的优化算法，发现基准中心偏置会诱发算法中心偏好并损害泛化性能。](<https://arxiv.org/abs/2611.35819>) · [研究相关：arXiv 新论文指出符号回归中误差与复杂度的评估指标与实际成功标准错位，可能误导遗传规划搜索方向。](<https://arxiv.org/abs/2612.00395>) · [EvoScore: LLM-Guided Evolutionary Program Search for Online Two-Dimensional Strip-Packing Heuristics](<https://arxiv.org/abs/2611.35655v1>) · [Simplicity is Enough: ReAct Agents for Prompt Optimization](<https://arxiv.org/abs/2611.36061v1>)。
+来源：
+
+- [EpicCO: Evolving Frontier Solvers for Combinatorial Optimization with LLM Agents](<https://arxiv.org/abs/2612.02477>)
+- [Automatic Generation of Multi-Objective Optimization Benchmark Problems via Evolutionary Algorithms and Large Language Models](<https://arxiv.org/abs/2611.40474>)
+- [研究相关：arXiv 新论文筛查 330 个 LLM 自动设计的优化算法，发现基准中心偏置会诱发算法中心偏好并损害泛化性能。](<https://arxiv.org/abs/2611.35819>)
+- [研究相关：arXiv 新论文指出符号回归中误差与复杂度的评估指标与实际成功标准错位，可能误导遗传规划搜索方向。](<https://arxiv.org/abs/2612.00395>)
+- [EvoScore: LLM-Guided Evolutionary Program Search for Online Two-Dimensional Strip-Packing Heuristics](<https://arxiv.org/abs/2611.35655v1>)
+- [Simplicity is Enough: ReAct Agents for Prompt Optimization](<https://arxiv.org/abs/2611.36061v1>)
 
 ## 科研自动化：智能体做研究，验证仍是瓶颈
 
@@ -35,7 +42,14 @@ Anthropic 的形式化数学项目是本周最受关注也最需谨慎的案例�
 
 对读者而言，可迁移的经验是验证分层：脚本断言、独立审稿与形式化证明各管一段，验证器放在智能体控制之外。LAIF 框架按此思路在两个月内发布 264 项结果，覆盖 44 个领域，其中 148 项含 Lean 部分，作者自己声明未经同行评审、可能含错。这类自研究产出的可信度，取决于验证链是否独立于生成者。
 
-来源 [BAIR 发布 FrontierCS 2 基准，让 AI 智能体重写论文核心贡献，最强智能体在 48 项任务中完成 28 项。](<http://bair.berkeley.edu/blog/2026/12/02/fcs2/>) · [研究相关：微软研究员杨一帆称自进化智能体尚未学会自主发现问题，仍缺少科研品味。](<https://www.infoq.cn/article/v7090quJBfSSgYkqXKNU>) · [Think Again: Self-challenging Interventions for Autonomous ML Research](<https://arxiv.org/abs/2612.01040>) · [Anthropic 内部模型连发4篇论文，385个定理全部通过 Lean 验证，直指后量子密码。](<https://www.qbitai.com/2026/12/514115.html>) · [CIRG 评估 Anthropic 格密码发现，呼吁公钥方案多样化](<https://cirg.org/statements/1/?dedupe>) · [LAIF: Autoresearch for the Rest of Us. A Framework for Open Computational Problems, with its Results of October and November 2026](<https://arxiv.org/abs/2612.01141>)。
+来源：
+
+- [BAIR 发布 FrontierCS 2 基准，让 AI 智能体重写论文核心贡献，最强智能体在 48 项任务中完成 28 项。](<http://bair.berkeley.edu/blog/2026/12/02/fcs2/>)
+- [研究相关：微软研究员杨一帆称自进化智能体尚未学会自主发现问题，仍缺少科研品味。](<https://www.infoq.cn/article/v7090quJBfSSgYkqXKNU>)
+- [Think Again: Self-challenging Interventions for Autonomous ML Research](<https://arxiv.org/abs/2612.01040>)
+- [Anthropic 内部模型连发4篇论文，385个定理全部通过 Lean 验证，直指后量子密码。](<https://www.qbitai.com/2026/12/514115.html>)
+- [CIRG 评估 Anthropic 格密码发现，呼吁公钥方案多样化](<https://cirg.org/statements/1/?dedupe>)
+- [LAIF: Autoresearch for the Rest of Us. A Framework for Open Computational Problems, with its Results of October and November 2026](<https://arxiv.org/abs/2612.01141>)
 
 ## 后量子密码：从建议走向工程落地
 
@@ -45,7 +59,15 @@ Anthropic 的形式化数学项目是本周最受关注也最需谨慎的案例�
 
 需要区分信号与事实。NSA 公告没有提供 RSA 或 ECDSA 已被破解的技术证据，措辞是迁移与优先实施，而非立即停用。OpenAI 与 Anthropic 的联合声明称在测试未发布模型时发现互联网加密的数学弱点，但未公布算法、影响范围或验证细节，并明确不影响 NIST 后量子标准。对运维团队，可执行的动作是清点依赖、安排混合方案，并确认客户端与服务器版本兼容。
 
-来源 [NSA 建议立即启动后量子密码迁移](<https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/>) · [八家科技公司支持后量子密码迁移](<https://www.anthropic.com/news/joint-statement-post-quantum-cryptography>) · [Chrome 计划 2027 年停止信任 ECDSA P-256 证书](<https://blog.google/security/keeping-https-connections-safe-in-chrome/>) · [Cloudflare 计划 2027 年实现全面后量子化](<https://blog.cloudflare.com/project-quantum-leap/>) · [Tailscale v1.106 引入后量子密钥交换](<https://tailscale.com/blog/pqc-key-exchange>) · [OpenSSH 新增复合 ML-DSA 87 与 ECDSA p384 后量子签名支持。](<https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94>) · [Anthropic 与 OpenAI 联合声明：发现互联网加密的数学弱点](<https://www.anthropic.com/news/joint-statement-cryptography>)。
+来源：
+
+- [NSA 建议立即启动后量子密码迁移](<https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/>)
+- [八家科技公司支持后量子密码迁移](<https://www.anthropic.com/news/joint-statement-post-quantum-cryptography>)
+- [Chrome 计划 2027 年停止信任 ECDSA P-256 证书](<https://blog.google/security/keeping-https-connections-safe-in-chrome/>)
+- [Cloudflare 计划 2027 年实现全面后量子化](<https://blog.cloudflare.com/project-quantum-leap/>)
+- [Tailscale v1.106 引入后量子密钥交换](<https://tailscale.com/blog/pqc-key-exchange>)
+- [OpenSSH 新增复合 ML-DSA 87 与 ECDSA p384 后量子签名支持。](<https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94>)
+- [Anthropic 与 OpenAI 联合声明：发现互联网加密的数学弱点](<https://www.anthropic.com/news/joint-statement-cryptography>)
 
 ## 工具与工程：本地推理与数据探索的小步改进
 
@@ -55,4 +77,11 @@ Anthropic 的形式化数学项目是本周最受关注也最需谨慎的案例�
 
 评测方法学上，一项审计 62 个多 LoRA 服务论文的研究发现，27 篇中的「[vLLM](<https://docs.vllm.ai/en/latest/>) 基线」至少指五种配置，增益从百分之几到 57.9 倍不可排序，仅 24 个系统工件可查。这提醒读者：看到推理加速数字时，先确认基线配置与工件是否公开，再决定是否复测。
 
-来源 [ggml-org/llama.cpp](<https://github.com/ggml-org/llama.cpp>) · [千问开源 Qwen4-35B-A3B 多模态 MoE 模型](<https://mp.weixin.qq.com/s/Mbuj_B5_cB-M-ZEtW_3_Ug>) · [Datasette 1.0a45 支持多对多关系展示与编辑](<https://simonwillison.net/2026/Dec/1/datasette/>) · [Simon Willison 发布 datasette-charts 0.5a0，为 Datasette 新增日历热力图、箱线图等三种图表类型。](<https://simonwillison.net/2026/Nov/28/datasette-charts/>) · [Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)](<https://simonwillison.net/2026/Dec/5/datasette-agent/>) · [How Are Multi-Adapter LLM Serving Systems Evaluated? An Empirical Study of Baselines, Workloads and Artifacts in 62 Multi-LoRA Serving Papers](<https://arxiv.org/abs/2611.35270v1>)。
+来源：
+
+- [ggml-org/llama.cpp](<https://github.com/ggml-org/llama.cpp>)
+- [千问开源 Qwen4-35B-A3B 多模态 MoE 模型](<https://mp.weixin.qq.com/s/Mbuj_B5_cB-M-ZEtW_3_Ug>)
+- [Datasette 1.0a45 支持多对多关系展示与编辑](<https://simonwillison.net/2026/Dec/1/datasette/>)
+- [Simon Willison 发布 datasette-charts 0.5a0，为 Datasette 新增日历热力图、箱线图等三种图表类型。](<https://simonwillison.net/2026/Nov/28/datasette-charts/>)
+- [Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)](<https://simonwillison.net/2026/Dec/5/datasette-agent/>)
+- [How Are Multi-Adapter LLM Serving Systems Evaluated? An Empirical Study of Baselines, Workloads and Artifacts in 62 Multi-LoRA Serving Papers](<https://arxiv.org/abs/2611.35270v1>)

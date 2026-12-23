@@ -23,7 +23,10 @@ excerpt: "本周 Agent 技能包与插件规范加速标准化，AI 辅助数学
 
 对读者的影响是：如果你在搭 Agent 工作流，技能清单与插件清单正在成为可复用资产，但要注意这些项目的效果多为作者自述，缺少独立基准。适合先用一个小任务试装，观察触发是否稳定，再决定是否纳入日常流程。
 
-来源 [GitHub Trending 日报 · 2026-11-23](<https://int2t05.github.io/auto-trend/daily/2026-11-23.html>) · [GitHub Trending 日报 · 2026-11-28](<https://int2t05.github.io/auto-trend/daily/2026-11-28.html>)。
+来源：
+
+- [GitHub Trending 日报 · 2026-11-23](<https://int2t05.github.io/auto-trend/daily/2026-11-23.html>)
+- [GitHub Trending 日报 · 2026-11-28](<https://int2t05.github.io/auto-trend/daily/2026-11-28.html>)
 
 ## AI 数学证明密集出现，验证仍是瓶颈
 
@@ -33,7 +36,12 @@ excerpt: "本周 Agent 技能包与插件规范加速标准化，AI 辅助数学
 
 对关注 [Lean 形式化证明助手](<https://lean-lang.org/>) 的读者，本周真正可检验的问题是这些证明能否被机器逐行复核，以及其中多少来自 LLM 而非算力与形式化库。建议把“机器检查通过”与“数学成立”分开看待，前者是必要条件而非充分条件。
 
-来源 [开发者将广义黎曼猜想的 Lean 4 形式化证明从约 1700 万行压缩至 7.6 万行并开源。](<https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Cleaning.20up.20the.20proof/near/643702366>) · [OpenAI 发布数学预印本，据称证明矩阵乘法复杂度为 Θ\(n^2.25\)，显著优于现有最优算法。](<https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf>) · [Aaronson 称 AI 加速数学进展，社区质疑证明验证](<https://scottaaronson.blog/?p=10379>) · [Lean、Metamath 的健全性缺陷与假证明风险](<https://cr.yp.to/proofs/falseccp.html>)。
+来源：
+
+- [开发者将广义黎曼猜想的 Lean 4 形式化证明从约 1700 万行压缩至 7.6 万行并开源。](<https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Cleaning.20up.20the.20proof/near/643702366>)
+- [OpenAI 发布数学预印本，据称证明矩阵乘法复杂度为 Θ\(n^2.25\)，显著优于现有最优算法。](<https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf>)
+- [Aaronson 称 AI 加速数学进展，社区质疑证明验证](<https://scottaaronson.blog/?p=10379>)
+- [Lean、Metamath 的健全性缺陷与假证明风险](<https://cr.yp.to/proofs/falseccp.html>)
 
 ## 进化计算与大模型交叉：可复测的方法线索
 
@@ -43,7 +51,13 @@ excerpt: "本周 Agent 技能包与插件规范加速标准化，AI 辅助数学
 
 复测建议：优先选有公开实例集与消融的条目，例如 Green ACO 使用 SAT 2024 基准集，先用小规模实例验证能耗与质量的权衡是否复现，再考虑扩展。注意这些均为预印本或作者自报结果，尚无独立复现。
 
-来源 [Agentic Optimization: LLM Agents Select and Configure Algorithms for Engineering Design](<https://arxiv.org/abs/2611.31275>) · [Green ACO: An Energy-Aware Ant Colony Optimisation for the MAX-SAT Problem with EI/J Scheduling and Thompson Sampling](<https://arxiv.org/abs/2611.28109>) · [研究相关：研究提出LLM辅助的IG-DOE框架，通过多破坏算子协同演化提升流水车间调度求解性能。](<https://arxiv.org/abs/2606.15334>) · [研究相关：研究者提出 Transformer 语义遗传编程 TSGP，在 24 个符号回归数据集上全面超越现有进化方法。](<https://arxiv.org/abs/2511.09416>) · [AutoSECO: Automated Skill Evolution for Cross-Problem Combinatorial Optimization with General-Purpose LLM Agents](<https://arxiv.org/abs/2611.30139>)。
+来源：
+
+- [Agentic Optimization: LLM Agents Select and Configure Algorithms for Engineering Design](<https://arxiv.org/abs/2611.31275>)
+- [Green ACO: An Energy-Aware Ant Colony Optimisation for the MAX-SAT Problem with EI/J Scheduling and Thompson Sampling](<https://arxiv.org/abs/2611.28109>)
+- [研究相关：研究提出LLM辅助的IG-DOE框架，通过多破坏算子协同演化提升流水车间调度求解性能。](<https://arxiv.org/abs/2606.15334>)
+- [研究相关：研究者提出 Transformer 语义遗传编程 TSGP，在 24 个符号回归数据集上全面超越现有进化方法。](<https://arxiv.org/abs/2511.09416>)
+- [AutoSECO: Automated Skill Evolution for Cross-Problem Combinatorial Optimization with General-Purpose LLM Agents](<https://arxiv.org/abs/2611.30139>)
 
 ## 工具与基础设施的实质变化
 
@@ -53,4 +67,9 @@ excerpt: "本周 Agent 技能包与插件规范加速标准化，AI 辅助数学
 
 这些变化的共同点是降低试用门槛，但性能数字多为厂商自报。建议先用小样本对照自己的任务，再决定是否切换。
 
-来源 [OpenAI 发布 GPT-6.2 Astra，性能提升的同时 API 价格下调 20%，单任务成本接近减半。](<https://www.leiphone.com/category/ai/MR1Osv9r2Rtr4V7F.html>) · [百度开源文心 5.5 Flash Preview：280B MoE、Apache 2.0](<https://x.com/Baidu_Inc/status/2125077484442190137>) · [GLM-5.4 发布：首个循环 Transformer 瞄准通用编程](<https://z.ai/blog/glm-5.4>) · [Nari Labs 发布 NariQ 量化方案，将 Qwen3.8-27B 压缩至 10 GB 且性能接近 BF16 水平。](<https://huggingface.co/nari-labs/Qwen3.8-27B-NariQ-GGUF>)。
+来源：
+
+- [OpenAI 发布 GPT-6.2 Astra，性能提升的同时 API 价格下调 20%，单任务成本接近减半。](<https://www.leiphone.com/category/ai/MR1Osv9r2Rtr4V7F.html>)
+- [百度开源文心 5.5 Flash Preview：280B MoE、Apache 2.0](<https://x.com/Baidu_Inc/status/2125077484442190137>)
+- [GLM-5.4 发布：首个循环 Transformer 瞄准通用编程](<https://z.ai/blog/glm-5.4>)
+- [Nari Labs 发布 NariQ 量化方案，将 Qwen3.8-27B 压缩至 10 GB 且性能接近 BF16 水平。](<https://huggingface.co/nari-labs/Qwen3.8-27B-NariQ-GGUF>)

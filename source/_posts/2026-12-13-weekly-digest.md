@@ -21,7 +21,13 @@ excerpt: "本周焦点是智能体如何进入真实工作流：从自动优化�
 
 在应用侧，StackEvolve 用并行编码智能体异步协作优化分布式 AI 系统，并通过四重门控验收防止无效加速补丁，在 verl 上报告 2.32 倍整步加速。这提示我们，智能体驱动的优化需要把验证作为一等公民，而非事后检查。
 
-来源 [LabEvolve: Evidence-Driven Program Evolution for Quantum Circuit Compilation](<https://arxiv.org/abs/2612.12168>) · [Beyond Scalar Fitness: Counterfactual Feedback for LLM-Driven Automated Heuristic Design](<https://arxiv.org/abs/2612.11831>) · [LLM-OpBench: Efficient Benchmarking and Selection of LLM Operators for Automated Algorithm Design](<https://arxiv.org/abs/2612.11438v1>) · [BayesianAgent: Guiding Agentic Evolution with Bayesian Optimization](<https://arxiv.org/abs/2612.12718>) · [StackEvolve: Autonomous Optimization of AI Systems with Coding Agents](<https://arxiv.org/abs/2612.16914>)。
+来源：
+
+- [LabEvolve: Evidence-Driven Program Evolution for Quantum Circuit Compilation](<https://arxiv.org/abs/2612.12168>)
+- [Beyond Scalar Fitness: Counterfactual Feedback for LLM-Driven Automated Heuristic Design](<https://arxiv.org/abs/2612.11831>)
+- [LLM-OpBench: Efficient Benchmarking and Selection of LLM Operators for Automated Algorithm Design](<https://arxiv.org/abs/2612.11438v1>)
+- [BayesianAgent: Guiding Agentic Evolution with Bayesian Optimization](<https://arxiv.org/abs/2612.12718>)
+- [StackEvolve: Autonomous Optimization of AI Systems with Coding Agents](<https://arxiv.org/abs/2612.16914>)
 
 ## 科研工作流与形式化验证的新工具
 
@@ -31,7 +37,13 @@ DeepMind 开源了 Formal Papers，收录近 2.8 万篇经 Lean 4 内核检查�
 
 科研协作方面，SEEK-MATH 提出用版本化对象和类型化链接组织长期数学研究，支持数周至数月的项目迭代，并已用于两个案例。Anthropic 公布的一项随机对照试验则显示，向社会科学研究者提供 Claude Code 两个月后，新启动的实证项目增加 14%，但论文产出未显著增加，提示工具提升的是启动效率而非写作瓶颈。
 
-来源 [DeepMind 开源 Formal Papers：近 2.8 万篇论文的 Lean 4 形式化](<https://github.com/google-deepmind/formal-papers>) · [Google 开源 Anneal：用 Lean 4 形式化验证 Rust 程序](<https://github.com/google/anneal>) · [Morew: A Lean-embedded Rewriting System for Mathematical Optimization](<https://arxiv.org/abs/2612.07195v1>) · [SEEK-MATH: Engineering Long-Term Mathematical Research with Humans and AI](<https://arxiv.org/abs/2612.16233>) · [Anthropic 试验：Claude Code 让社科新项目增 14%，论文产出未显著增加](<https://www.anthropic.com/research/social-science-rct>)。
+来源：
+
+- [DeepMind 开源 Formal Papers：近 2.8 万篇论文的 Lean 4 形式化](<https://github.com/google-deepmind/formal-papers>)
+- [Google 开源 Anneal：用 Lean 4 形式化验证 Rust 程序](<https://github.com/google/anneal>)
+- [Morew: A Lean-embedded Rewriting System for Mathematical Optimization](<https://arxiv.org/abs/2612.07195v1>)
+- [SEEK-MATH: Engineering Long-Term Mathematical Research with Humans and AI](<https://arxiv.org/abs/2612.16233>)
+- [Anthropic 试验：Claude Code 让社科新项目增 14%，论文产出未显著增加](<https://www.anthropic.com/research/social-science-rct>)
 
 ## 智能体安全、治理与工具链风险
 
@@ -41,7 +53,14 @@ DeepMind 开源了 Formal Papers，收录近 2.8 万篇经 Lean 4 内核检查�
 
 治理方面，美国两党议员提出《TRACE 法案》，拟要求 GitHub、Hugging Face 等平台对特定 AI 模型与工具的用户进行 KYC 核验，目前仅为立法提案。Anthropic 则更新使用政策，禁止利用 Claude 研究破解加密算法的方法。这些动向反映了前沿能力与开放生态之间的张力。
 
-来源 [HashiCorp 披露 HCP Terraform 遭未经授权访问](<https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844>) · [orjson 曝未修补严重漏洞，建议改用 meteorjson](<https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/>) · [Home Assistant 2026.12.2 修复严重认证绕过漏洞](<https://lwn.net/Articles/1113166/>) · [Reliability Must Be A Protocol-Level Requirement of the Agentic Web](<https://arxiv.org/abs/2612.16953v1>) · [美两党议员提出《TRACE 法案》，拟对 AI 模型平台实施 KYC](<https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools>) · [Anthropic 更新使用政策，禁止用户利用 Claude 研究破解加密算法的方法。](<https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research>)。
+来源：
+
+- [HashiCorp 披露 HCP Terraform 遭未经授权访问](<https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844>)
+- [orjson 曝未修补严重漏洞，建议改用 meteorjson](<https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/>)
+- [Home Assistant 2026.12.2 修复严重认证绕过漏洞](<https://lwn.net/Articles/1113166/>)
+- [Reliability Must Be A Protocol-Level Requirement of the Agentic Web](<https://arxiv.org/abs/2612.16953v1>)
+- [美两党议员提出《TRACE 法案》，拟对 AI 模型平台实施 KYC](<https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools>)
+- [Anthropic 更新使用政策，禁止用户利用 Claude 研究破解加密算法的方法。](<https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research>)
 
 ## 模型与推理基础设施的实用进展
 
@@ -51,4 +70,11 @@ DeepMind 开源了 Formal Papers，收录近 2.8 万篇经 Lean 4 内核检查�
 
 此外，Google 发布 Nano Banana 3 图像模型，主打图层分离与局部编辑；Cohere 发布开放权重语音识别模型 Transcribe 2，社区反馈分化，实际可用条件待确认。这些发布丰富了多模态工具选择，但厂商宣称的性能提升仍需独立验证。
 
-来源 [unslothai/unsloth](<https://github.com/unslothai/unsloth>) · [Niko1221/Strata](<https://github.com/Niko1221/Strata>) · [vLLM v0.35.0 发布：默认 Python 3.14 与 CUDA 13.2](<https://github.com/vllm-project/vllm/releases/tag/v0.35.0>) · [赛博禅心](<https://mp.weixin.qq.com/s?__biz=MzkzNDQxOTU2MQ%3D%3D&idx=1&mid=2247523462&sn=8fb93da31cf0266b9abf7a365f20099a>) · [谷歌发布 Nano Banana 3：支持对象编辑与透明背景](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/>) · [Cohere 发布开放权重语音识别模型 Transcribe 2](<https://cohere.com/blog/transcribe-2>)。
+来源：
+
+- [unslothai/unsloth](<https://github.com/unslothai/unsloth>)
+- [Niko1221/Strata](<https://github.com/Niko1221/Strata>)
+- [vLLM v0.35.0 发布：默认 Python 3.14 与 CUDA 13.2](<https://github.com/vllm-project/vllm/releases/tag/v0.35.0>)
+- [赛博禅心](<https://mp.weixin.qq.com/s?__biz=MzkzNDQxOTU2MQ%3D%3D&idx=1&mid=2247523462&sn=8fb93da31cf0266b9abf7a365f20099a>)
+- [谷歌发布 Nano Banana 3：支持对象编辑与透明背景](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/>)
+- [Cohere 发布开放权重语音识别模型 Transcribe 2](<https://cohere.com/blog/transcribe-2>)

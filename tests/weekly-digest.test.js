@@ -57,8 +57,10 @@ test('模型只能引用已读条目，术语地址验证失败时保留文字',
   const [opening, content] = result.body.split('\n\n## ');
   const [heading, markdownWithoutCitation] = content.replace('[原文](@s1)', '原文').split('\n\n');
   const assembled = assembleResult({ title: result.title, excerpt: result.excerpt, opening,
-    sections: [{ heading, markdown: markdownWithoutCitation, sources: ['s1'] }] }, evidence);
-  assert.match(validateResult(assembled, evidence).body, /来源 \[公开基准\]\(@s1\)/);
+    sections: [{ heading, markdown: markdownWithoutCitation, sources: ['s1', 's2'] }] },
+  [...evidence, { id: 's2', title: '实验记录', url: 'https://arxiv.org/abs/2611.33184' }]);
+  assert.match(validateResult(assembled, [...evidence, { id: 's2', title: '实验记录', url: 'https://arxiv.org/abs/2611.33184' }]).body,
+    /来源：\n\n- \[公开基准\]\(@s1\)\n- \[实验记录\]\(@s2\)/);
   assert.throws(() => validateResult({ ...result, body: result.body.replace('@s1', '@s99') }, evidence), /未授权/);
   assert.throws(() => validateResult({ ...result, body: result.body.replace('@s1', 'https://example.org/') }, evidence), /原始网址/);
   assert.throws(() => validateResult({ ...result, body: result.body + '\n\n## 无引用主题\n\n正文。' }, evidence), /引用证据/);
